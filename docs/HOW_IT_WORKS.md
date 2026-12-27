@@ -66,6 +66,10 @@ parts one after the other while you browse), it makes the engine:
 The changes come from the car's own list if it has one, else from its family's: one list for all the engines of a kind (`v8`,
 `i4-turbo`, `rotary`, `bike`...).
 
+A turbo bought for an engine that had none brings its own manifold, which replaces the headers. So the turbo has a `headers` list:
+its manifold with the stock headers, then with level 1. With level 2 it has the one in its own `set`. Without that list, headers
+could not be heard on a car with a turbo.
+
 Each set of parts is made once. There is room for 2000 in a session. After that, new sets sound like the stock car.
 An engine chosen in the ini (`[Vehicles]`) stays as it is, whatever the parts.
 

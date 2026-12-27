@@ -77,6 +77,8 @@ and `tail` with the five tailpipes. This list replaces the family's.
 - `scale` multiplies the numbers of the engine's sheet, `set` replaces them, `add` adds to them. They apply in that order.
 - `line` frees the exhaust: the fields of a change of the stock line (`pipeScale`, `drop`, `mufflerType`...).
 - `many`: how many decibels to add for each level fitted (the exhaust does not count) past the first `from`.
+- `headers`, in a level of `turbo`: the changes made on top of it with the stock headers, then with level 1. Needed when the turbo
+  sets a manifold of its own, or the headers are not heard with it.
 - A part that is not there changes nothing.
 
 Give the headers slightly different lengths (`primaryLens`), as real ones have. All equal, every cylinder sounds the same, and a

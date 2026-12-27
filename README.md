@@ -29,7 +29,7 @@ This is a separate project: it is not part of LARecomp, nor endorsed by its auth
 | Part | What you hear |
 |---|---|
 | Exhaust system | freer and louder. The tailpipe model fitted counts too |
-| Exhaust headers | clearer, with more growl at level 2 |
+| Exhaust headers | clearer and sharper, more so at level 2. Also with a turbo fitted |
 | Cold air intake | more induction noise when you accelerate |
 | Forced induction | a turbocharged engine: another tone, more bass. On an engine that has a turbo or a supercharger, a bigger one |
 | Engine upgrade | more aggressive, a rougher idle at level 2 |

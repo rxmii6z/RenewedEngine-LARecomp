@@ -144,6 +144,11 @@ int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit) {
   Value sheet = cat.profiles[size_t(from)].raw;
   for (const auto& p : list)
     if (const Value& levels = Levels(veh.name, p.name); p.level > 0 && levels.size()) Apply(sheet, levels[std::min(size_t(p.level), levels.size()) - 1]);
+  // a turbo fitted to an engine that had none comes on a manifold of its own: the headers' level says which
+  if (const Value& turbo = Levels(veh.name, "turbo"); fit.turbo > 0 && turbo.size()) {
+    const Value& manifolds = turbo[std::min(size_t(fit.turbo), turbo.size()) - 1]["headers"];
+    if (size_t(fit.headers) < manifolds.size()) Apply(sheet, manifolds[size_t(fit.headers)]);
+  }
   // every part is set to be heard alone: a car with all of them would come out far too loud
   const Value& many = Levels(veh.name, "many");
   const double over = std::max(0.0, sum - many["from"].number(0));
@@ -152,6 +157,8 @@ int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit) {
     Value& v = Child(voice, k);
     v.num = v.number(0) + over * many[k].number(0), v.type = Value::Type::Number;
   }
+  // (the car stays the same car: its own small differences do not change with what is fitted to it)
+  Child(sheet, "ownId") = Str(cat.profiles[size_t(veh.stock)].id.c_str());
   Child(sheet, "id").str += what;
   // (the slot is filled before anything can name it: the sound's threads only read the ones they were given)
   cat.profiles[g_next] = grw::carFromJson(sheet);
