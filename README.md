@@ -3,6 +3,7 @@
 **Simulated engine sounds, played live, in *Midnight Club: Los Angeles*.**
 
 [Download](https://github.com/rxmii6z/RenewedEngine-LARecomp/releases) &middot;
+[Install](#install) &middot;
 [Changelog](CHANGELOG.md) &middot;
 [How it works](docs/HOW_IT_WORKS.md) &middot;
 [Vehicles](docs/VEHICLES.md) &middot;
@@ -41,17 +42,47 @@ One part alone is a mild change, above all with the stock exhaust, which muffles
 
 ## Install
 
-1. You need [LARecomp](https://github.com/mzzvxm/LARecomp), installed and working. This mod contains no file of the game.
-2. Download the zip from the [releases](https://github.com/rxmii6z/RenewedEngine-LARecomp/releases).
-3. Close the game, then extract the zip into LARecomp's `game` folder, next to `larecomp.exe`.
+**You need** a Windows PC with [LARecomp](https://github.com/mzzvxm/LARecomp) installed, and the game starting from its launcher. If you
+do not have it yet, follow [its own guide](https://github.com/mzzvxm/LARecomp/wiki/Getting-Started) first. This mod contains no file of the game.
 
-To check that it works, drive any car. If you hear no difference, look in `RenewedEngine.log`, in the same folder: it says
-what the mod found. If LARecomp or the game is not a version it knows, the mod says so there and changes nothing.
+1. **Download** `RenewedEngine-LARecomp-<version>.zip` from the [releases](https://github.com/rxmii6z/RenewedEngine-LARecomp/releases)
+   (not "Source code").
+2. **Close the game.**
+3. **Open LARecomp's `game` folder**: it is in the folder you chose when you installed LARecomp, for example `C:\LARecomp\game`. You are in
+   the right place if you see `larecomp.exe`.
+4. **Extract everything in the zip there**, next to `larecomp.exe`. You should now have:
 
-To update, extract the new zip over the old files. It replaces `RenewedEngine.ini`: keep yours if you changed it.
+   ```text
+   LARecomp\game\
+     larecomp.exe            (already there)
+     MFReadWrite.dll         starts the mod
+     RenewedEngine.asi       the mod
+     RenewedEngine.ini       its settings
+     RenewedEngine\          the engines
+   ```
 
-To uninstall, delete `MFReadWrite.dll`, `RenewedEngine.asi`, `RenewedEngine.ini`, `RenewedEngine.log` and the
-`RenewedEngine` folder from the `game` folder. Do not touch the `MFReadWrite.dll` of Windows itself.
+5. **Play** from the launcher, as usual, and drive any car. There is nothing to turn on.
+
+To hear what tuning does, buy parts on the PERFORMANCE page of a garage, then drive.
+
+### If you hear no difference
+
+Open `RenewedEngine.log`, in the same `game` folder:
+
+| What you find | What it means |
+|---|---|
+| no such file | the mod did not start. Check that the files are next to `larecomp.exe`, and not in a folder of their own |
+| `hook player's car: on` | the mod is running. Check `Volume` in `RenewedEngine.ini`, and the sound volume in the game |
+| `not supported`, or `not the version of the game the mod knows` | this version of LARecomp or of the game is not known to the mod, which changed nothing. Look for a newer version of the mod |
+
+Still stuck? [Open an issue](https://github.com/rxmii6z/RenewedEngine-LARecomp/issues) with that file and your version of LARecomp.
+
+### Update, or uninstall
+
+- **A new version of the mod**: extract the new zip over the old files. It replaces `RenewedEngine.ini`: keep yours if you changed it.
+- **LARecomp was updated**: if the original sound is back, extract the zip again.
+- **Uninstall**: delete `MFReadWrite.dll`, `RenewedEngine.asi`, `RenewedEngine.ini`, `RenewedEngine.log` and the `RenewedEngine` folder from the
+  `game` folder. Do not touch the `MFReadWrite.dll` of Windows itself.
 
 ## Settings
 
@@ -95,13 +126,15 @@ powershell -ExecutionPolicy Bypass -File tools\install.ps1
 LARecomp is looked for in `C:\LARecomp`: add `-LARecomp <folder>` to both scripts if yours is elsewhere.
 `tools\install.ps1 -Remove` uninstalls, and `tools\package.ps1` makes the zip of a release.
 
-RenewedEngine itself is a submodule, used unmodified. To take its latest version:
+RenewedEngine itself is a submodule, used unmodified: its code is not copied here. Once a day a
+[workflow](.github/workflows/sync-renewedengine.yml) looks for a new version of it, builds the mod with it, tests every vehicle, and takes it if
+all is well. To get it on your side, then build again:
 
 ```powershell
-git submodule update --remote external/RenewedEngine
+git pull --recurse-submodules
 ```
 
-then build again. More about this in [How it works](docs/HOW_IT_WORKS.md).
+More about this in [How it works](docs/HOW_IT_WORKS.md#taking-a-new-version-of-renewedengine).
 
 ## Credits and licence
 

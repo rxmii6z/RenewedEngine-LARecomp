@@ -1,0 +1,95 @@
+# Keeps external/RenewedEngine at the latest version of https://github.com/rxmii6z/RenewedEngine.
+# Every day (or by hand: Actions > Sync RenewedEngine > Run workflow): when something this mod uses has changed there, the mod is
+# built with it and tested. If all is well the new version is committed here; if not, the old one stays and the run is red.
+name: Sync RenewedEngine
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+concurrency: sync-renewedengine-${{ github.ref }}
+
+permissions:
+  contents: write
+
+env:
+  # the compiler and the headers of LARecomp 1.0.6
+  LLVM_MINGW: '20261202'
+  LLVM_MINGW_SHA256: 89853ceeae5863c9e69b13576d0da910b586aff5b250a3a4c2951cd71b497158
+  LARECOMP_SDK: 24177e73cf0b20b4a6fc5a34997673df610b6a59
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    outputs:
+      to: ${{ steps.look.outputs.to }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - id: look
+        run: |
+          cd external/RenewedEngine
+          git fetch -q --unshallow origin main || git fetch -q origin main
+          from=$(git rev-parse HEAD) to=$(git rev-parse FETCH_HEAD)
+          # what the mod is made of: a change of the GTA SA side alone is not worth a new version
+          if git diff --quiet $from $to -- core data/Realistic windows/audio_xaudio2.cpp tests/offline.cpp; then
+            echo "Nothing new for this mod ($from, RenewedEngine is at $to)" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "RenewedEngine $from -> $to" >> $GITHUB_STEP_SUMMARY
+            echo "to=$to" >> $GITHUB_OUTPUT
+          fi
+
+  update:
+    needs: look
+    if: needs.look.outputs.to
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Take the new version
+        run: |
+          cd external/RenewedEngine
+          git fetch -q origin ${{ needs.look.outputs.to }}
+          git checkout -q ${{ needs.look.outputs.to }}
+      - name: Get the compiler and the headers LARecomp uses
+        run: |
+          mkdir -p "$RUNNER_TEMP/lar/tools" && cd "$RUNNER_TEMP/lar"
+          name=llvm-mingw-$LLVM_MINGW-ucrt-x86_64
+          curl -sSfL -o llvm.zip https://github.com/mstorsjo/llvm-mingw/releases/download/$LLVM_MINGW/$name.zip
+          echo "$LLVM_MINGW_SHA256 *llvm.zip" | sha256sum -c
+          7z x -y -otools llvm.zip > /dev/null
+          git init -q sdk && cd sdk
+          git remote add origin https://github.com/mzzvxm/LAR-RXSDK
+          git fetch -q --depth 1 origin $LARECOMP_SDK && git checkout -q FETCH_HEAD
+          git submodule update -q --init --depth 1 thirdparty/simde
+          cp -r thirdparty/simde/simde include/simde
+      - name: Build
+        run: |
+          lar=$(cygpath -m "$RUNNER_TEMP/lar")
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=$lar/tools/llvm-mingw-$LLVM_MINGW-ucrt-x86_64/bin/clang++.exe -DLARECOMP_SDK=$lar/sdk
+          cmake --build build
+      - name: Test the reverb and the gearbox
+        run: |
+          cd build
+          ./RoomTest.exe
+          ./NoGearboxTest.exe dist/RenewedEngine
+      - name: Test every part on every vehicle
+        run: |
+          cd build && mkdir -p log
+          seq 0 64 | xargs -P $(nproc) -I{} sh -c './PartsTest.exe dist/RenewedEngine all {} 65 > log/{}.txt || { grep -H "^vp\|BAD\|bad" log/{}.txt; exit 1; }'
+          cat log/*.txt | awk '/sets, /{n += $1} END {print n " sets of parts, none bad"; exit !n}' | tee -a $GITHUB_STEP_SUMMARY
+      - name: Commit it
+        run: |
+          to=$(git -C external/RenewedEngine log -1 --format='%h %s')
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add external/RenewedEngine
+          git commit -m "RenewedEngine updated: $to"
+          git push

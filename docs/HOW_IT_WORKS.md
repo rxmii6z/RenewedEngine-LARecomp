@@ -83,6 +83,11 @@ mod reads both (`0x8286CF24`, `0x8286CF28`) and runs its own copy of that reverb
 
 ## Taking a new version of RenewedEngine
 
+`.github/workflows/sync-renewedengine.yml` does it every day at 4:17 UTC, or at once from the Actions page (Sync RenewedEngine, Run workflow).
+It only looks at what this mod uses: `core/`, `data/Realistic`, `windows/audio_xaudio2.cpp` and the offline test. The new version is committed if the
+mod builds with it and passes the tests below on the 65 vehicles. If not, the run is red and the old version stays: take the new one by
+hand and adapt this mod to it.
+
 ```powershell
 git submodule update --remote external/RenewedEngine
 powershell -ExecutionPolicy Bypass -File tools\build.ps1
@@ -90,6 +95,7 @@ powershell -ExecutionPolicy Bypass -File tools\build.ps1
 
 - If `core/audio.h` changed, `src/main.cpp` is the file to adapt.
 - If the build says that a name "now exists in RenewedEngine too", rename or drop ours in `data/Realistic`.
+- If a set of parts is now `BAD`, too loud most of the time, adjust `level` in `data/Realistic/parts.json` (`many` when everything is fitted).
 - Then run the tests, and commit the submodule's new version.
 
 ## Tests
