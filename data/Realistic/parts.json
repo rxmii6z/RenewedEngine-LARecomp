@@ -1,0 +1,41 @@
+{
+  "_readme": "What each part of the garage's PERFORMANCE page does to a car's engine, level 1 then level 2. The exhaust is in vehicles.json and exhausts.json. 'scale' multiplies the numbers of the engine's sheet, 'set' replaces them, 'add' adds to them (docs/DATA_FORMAT.md in external/RenewedEngine). The game gives power figures, not hardware: the sizes are what such parts usually are, the levels were set by hand. The game plays the turbo's whistle and blow-off, the intake's hiss and the nitrous itself, so soundTone.turbo is 0 here. 'many': dB for each level fitted (exhaust apart) past the first ones, or a car with everything would be too loud.",
+
+  "vp_nsn_240sx_98": {
+    "many": {"from": 2, "level": -0.45, "idleLevel": -0.8},
+    "headers": [
+      {"set": {"acoustics": {"manifold": {"layout": "4-2-1", "primary": [0.42, 41], "primaryLens": [0.47, 0.37, 0.4, 0.5], "secondary": [0.4, 48], "dump": [0.4, 57]}}},
+       "add": {"voice": {"full": [0, 0, 0.5, 1, 1, 0.5, 0], "level": 0.2}}},
+      {"set": {"acoustics": {"manifold": {"layout": "4-1", "primary": [0.62, 43], "primaryLens": [0.68, 0.48, 0.54, 0.76], "dump": [0.45, 60]}}},
+       "add": {"voice": {"full": [1, 1.5, 0, 0, 0.5, 0.5, 0], "level": -1.2, "idleLevel": 2.5}}}
+    ],
+    "intake": [
+      {"set": {"acoustics": {"intake": {"filter": "cone"}}},
+       "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}},
+       "add": {"detail": {"intake": 1.7}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "idleLevel": 2.5}}},
+      {"set": {"acoustics": {"intake": {"filter": "cone"}}},
+       "scale": {"acoustics": {"intake": {"tb": 1.12, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}},
+       "add": {"detail": {"intake": 2.6}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "idleLevel": 3.5, "level": -0.3}}}
+    ],
+    "engine": [
+      {"set": {"acoustics": {"compression": 10.5, "exCam": 246, "inCam": 246, "lobeSeparation": 109}, "soundTone": {"lope": 0.08}},
+       "scale": {"engineInertia": 0.9, "acoustics": {"intake": {"runner": [1, 1.05]}}},
+       "add": {"voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0}}},
+      {"set": {"acoustics": {"compression": 11.5, "exCam": 264, "inCam": 264, "lobeSeparation": 106}, "soundTone": {"lope": 0.2}},
+       "scale": {"engineInertia": 0.75, "acoustics": {"intake": {"tb": 1.08, "runner": [0.9, 1.1]}}},
+       "add": {"voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -1.2, "idleLevel": -1}}}
+    ],
+    "chip": [
+      {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}},
+       "add": {"voice": {"full": [0, 0, 0.3, 0.6, 0.6, 0.3, 0], "liftLevel": 0.8}}},
+      {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}},
+       "add": {"voice": {"full": [0, 0, 0.6, 1.2, 1.2, 0.6, 0], "liftLevel": 1.8}}}
+    ],
+    "turbo": [
+      {"set": {"turbo": true, "turboSpool": [2800, 1500], "turboBoost": 0.5, "turboSpec": {"inducer": 44, "blades": [6, 6], "valve": "recirc", "piping": 6}, "soundTone": {"turbo": 0}, "acoustics": {"compression": 9, "manifold": {"layout": "4-1-turbo", "primary": [0.3, 40], "primaryLens": [0.36, 0.2, 0.26, 0.42], "uppipe": [0.2, 48], "dump": [0.5, 64]}}},
+       "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -2.4, "idleLevel": -5.5}}},
+      {"set": {"turbo": true, "turboSpool": [3300, 1700], "turboBoost": 1.0, "turboSpec": {"inducer": 54, "blades": [6, 6], "valve": "recirc", "piping": 9, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"compression": 8.8, "manifold": {"layout": "4-1-turbo", "primary": [0.4, 42], "primaryLens": [0.5, 0.32, 0.37, 0.56], "uppipe": [0.25, 52], "dump": [0.5, 72]}}},
+       "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -3.0, "idleLevel": -4.5}}}
+    ]
+  }
+}

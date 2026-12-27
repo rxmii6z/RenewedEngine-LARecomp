@@ -1,0 +1,3 @@
+[submodule "external/RenewedEngine"]
+	path = external/RenewedEngine
+	url = https://github.com/rxmii6z/RenewedEngine

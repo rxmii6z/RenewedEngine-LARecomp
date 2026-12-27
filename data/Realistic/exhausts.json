@@ -1,0 +1,9 @@
+{
+  "_readme": "Exhaust lines added by this port, on top of the pack of the same name in external/RenewedEngine.",
+
+  "s14-coupe-stock": {
+    "name": "Stock 2-inch line: cat, resonator, muffler, one tip",
+    "line": [{"k": "pipe", "len": 0.4, "d": 51}, {"k": "cat", "len": 0.3, "d": 110}, {"k": "pipe", "len": 1.0, "d": 51}, {"k": "res", "len": 0.35, "d": 100}, {"k": "pipe", "len": 1.1, "d": 51}, {"k": "muffler", "len": 0.45, "d": 200}],
+    "tips": {"n": 1, "len": 0.12, "d": 60}
+  }
+}

@@ -1,0 +1,108 @@
+# RenewedEngine for LARecomp
+
+**Simulated engine sounds, played live, in *Midnight Club: Los Angeles*.**
+
+[Download](https://github.com/rxmii6z/RenewedEngine-LARecomp/releases) &middot;
+[Changelog](CHANGELOG.md) &middot;
+[How it works](docs/HOW_IT_WORKS.md) &middot;
+[Add a car](docs/ADD_A_CAR.md) &middot;
+[Report a bug](https://github.com/rxmii6z/RenewedEngine-LARecomp/issues)
+
+[RenewedEngine](https://github.com/rxmii6z/RenewedEngine) gives the cars of GTA San Andreas a simulated engine instead of
+a recording: the cylinders fire, the pressure runs through the exhaust, and you hear what comes out of the tailpipe.
+This mod brings it to *Midnight Club: Los Angeles*, played on PC with [LARecomp](https://github.com/mzzvxm/LARecomp).
+
+**One car for now: the 1998 Nissan 240SX.** The others keep the game's sound.
+
+This is a separate project: it is not part of LARecomp, nor endorsed by its authors.
+
+## What you get
+
+- **A live 2.4 twin-cam four-cylinder** in place of the 240SX's engine loops. It follows the revs, the pedal and the load.
+- **Tuning you can hear**: the parts of the garage's PERFORMANCE page change the engine, alone or together.
+- **The game's own reverb** on the new engine: under a bridge or in a tunnel, it echoes like the rest.
+- **The rest of the game stays the same**: the gearbox, the driving, and every other sound.
+
+| Part | What you hear |
+|---|---|
+| Exhaust system | freer and louder. The tailpipe model fitted counts too |
+| Exhaust headers | clearer, with more growl at level 2 |
+| Cold air intake | more induction noise when you accelerate |
+| Forced induction | a turbocharged engine: another tone, more bass |
+| Engine upgrade | more aggressive, a rougher idle at level 2 |
+| On-board computer | more presence when you lift. At level 2 with the level 2 exhaust, it pops |
+| Nitrous, clutch, gear kit, suspension | nothing on the engine. The nitrous keeps the game's sound |
+
+One part alone is a mild change, above all with the stock exhaust, which muffles a lot. Together they are easy to hear.
+
+## Install
+
+1. You need [LARecomp](https://github.com/mzzvxm/LARecomp), installed and working. This mod contains no file of the game.
+2. Download the zip from the [releases](https://github.com/rxmii6z/RenewedEngine-LARecomp/releases).
+3. Close the game, then extract the zip into LARecomp's `game` folder, next to `larecomp.exe`.
+
+To check that it works, drive a 240SX. If you hear no difference, look in `RenewedEngine.log`, in the same folder: it says
+what the mod found. If LARecomp or the game is not a version it knows, the mod says so there and changes nothing.
+
+To update, extract the new zip over the old files. It replaces `RenewedEngine.ini`: keep yours if you changed it.
+
+To uninstall, delete `MFReadWrite.dll`, `RenewedEngine.asi`, `RenewedEngine.ini`, `RenewedEngine.log` and the
+`RenewedEngine` folder from the `game` folder. Do not touch the `MFReadWrite.dll` of Windows itself.
+
+## Settings
+
+In `RenewedEngine.ini`, read when the game starts:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `Pack` | `Realistic` | the folder of `RenewedEngine` the engines come from |
+| `Volume` | `0.6` | engine volume, from 0 to 2. The game's own volume sliders apply too |
+| `MuteGameEngine` | `1` | mutes the game's engine sound, only for the cars that have a new one |
+| `Reverb` | `1` | the game's reverb on the new engines: `0` = none, up to `3` |
+| `Debug` | `0` | `1` = writes what the game reports to `RenewedEngine.log`, once a second |
+| `[Opponents] Enabled`, `Cars`, `Volume` | `1`, `4`, `1.0` | the other racers' cars: on or off, how many near you (4 more further away), how loud |
+| `[Vehicles]` | | another engine for a car (`vp_nsn_240sx_98=real-i4-2.0-turbo-coupe`, a name of the pack's `engines.json`), or `off` for the game's sound. The garage's parts do not change an engine chosen here |
+
+## Good to know
+
+- **Tested with** LARecomp 1.0.6 on Windows 11. Later versions may need an update of the mod.
+- **Performance**: your car takes 8 to 12 % of one core of a Core i5-13420H. When the opponents get too heavy, the mod plays
+  fewer of them by itself.
+- **Not checked in the game yet**: an opponent's 240SX, and the different tailpipe models.
+- **The sounds of the parts are choices.** The game gives a power figure for each part, not a description of it. They are easy to
+  change in `RenewedEngine\Realistic\parts.json`.
+- **Why a `MFReadWrite.dll`?** LARecomp has no plugin folder, but it uses this Windows file, and Windows looks for it beside the exe first.
+  This one passes every call on to Windows' own, and loads the mod. If another mod already uses that name, the two cannot be
+  installed together.
+
+## Build it
+
+You need LARecomp installed: the scripts use its compiler, CMake and headers.
+
+```powershell
+git clone --recurse-submodules https://github.com/rxmii6z/RenewedEngine-LARecomp
+cd RenewedEngine-LARecomp
+powershell -ExecutionPolicy Bypass -File tools\build.ps1
+powershell -ExecutionPolicy Bypass -File tools\install.ps1
+```
+
+LARecomp is looked for in `C:\LARecomp`: add `-LARecomp <folder>` to both scripts if yours is elsewhere.
+`tools\install.ps1 -Remove` uninstalls, and `tools\package.ps1` makes the zip of a release.
+
+RenewedEngine itself is a submodule, used unmodified. To take its latest version:
+
+```powershell
+git submodule update --remote external/RenewedEngine
+```
+
+then build again. More about this in [How it works](docs/HOW_IT_WORKS.md).
+
+## Credits and licence
+
+- [RenewedEngine](https://github.com/rxmii6z/RenewedEngine), by rxmii6z: the simulation and most of the engines.
+- [LARecomp](https://github.com/mzzvxm/LARecomp), by its authors: the game on PC.
+- Licence: [AGPL-3.0](LICENSE), like RenewedEngine. The other code the release contains is listed in
+  [licenses](licenses/README.md).
+
+*Midnight Club: Los Angeles* belongs to Rockstar Games and Take-Two. The car names belong to their makers. This is a fan project,
+with no link to them.
