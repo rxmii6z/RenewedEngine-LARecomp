@@ -59,15 +59,18 @@ The tailpipe model is the byte at 2144 + 23, 0 to 5.
 Twice a second the mod reads those levels. When they change, and stay the same for two readings in a row (the garage tries the
 parts one after the other while you browse), it makes the engine:
 
-1. the car with its exhaust, from `vehicles.json`;
-2. then the changes of `parts.json` on its sheet, in this order: headers, intake, engine, chip, turbo;
+1. the car from `vehicles.json`. If it has an entry for this exhaust (`<car>+l<level>_t<tailpipe>`, as the 240SX), that one;
+2. then the changes of `parts.json` on its sheet, in this order: exhaust, tailpipe, headers, intake, engine, chip, turbo;
 3. then `many`, a few decibels less for each level fitted, or a car with everything would be too loud.
 
-Each set of parts is made once. There is room for 600 in a session. After that, only the exhaust changes the sound.
+The changes come from the car's own list if it has one, else from its family's: one list for all the engines of a kind (`v8`,
+`i4-turbo`, `rotary`, `bike`...).
+
+Each set of parts is made once. There is room for 2000 in a session. After that, new sets sound like the stock car.
 An engine chosen in the ini (`[Vehicles]`) stays as it is, whatever the parts.
 
-The game plays its own turbo whistle, blow-off, intake and nitrous sounds, and the mod leaves them. This is why our turbo has
-`soundTone.turbo` at 0: it would be heard twice.
+The game plays its own turbo whistle, blow-off, intake and nitrous sounds, and the mod leaves them. This is why a turbo
+bought in the garage has `soundTone.turbo` at 0: it would be heard twice. The game has no whistle for a factory turbo, so ours plays then.
 
 ## The reverb
 
@@ -91,9 +94,10 @@ They run without the game, from the `build` folder:
 
 | Command | What it checks |
 |---|---|
-| `.\PartsTest.exe dist\RenewedEngine` | each part alone, then a few sets: level, peaks, tone against the stock engine |
-| `.\PartsTest.exe dist\RenewedEngine 0 5` | one fifth (0 to 4) of 120 sets spread over all the combinations. Run the five at once |
-| `.\PartsTest.exe dist\RenewedEngine wav 2220200 car.wav` | writes one set of parts to a wav, to listen to it. The levels: exhaust, headers, intake, turbo, engine, chip, tailpipe |
+| `.\PartsTest.exe dist\RenewedEngine vp_mzd_rx8_06` | one car, each part alone, then a few sets: level, peaks, tone against its stock engine |
+| `.\PartsTest.exe dist\RenewedEngine all 0 13` | the same for one car in 13 (0 to 12). All the cars take several minutes: run a few shares at once |
+| `.\PartsTest.exe dist\RenewedEngine vp_mzd_rx8_06 0 5` | one fifth (0 to 4) of 120 sets spread over all the combinations |
+| `.\PartsTest.exe dist\RenewedEngine wav vp_mzd_rx8_06 2220200 car.wav` | writes one set of parts to a wav, to listen to it. The levels: exhaust, headers, intake, turbo, engine, chip, tailpipe |
 | `.\RoomTest.exe` | the reverb: it fades, grows with its settings, and costs little |
 | `.\NoGearboxTest.exe dist\RenewedEngine` | no gearbox sound comes out of the synth |
 | `.\RenewedEngineTest.exe dist\RenewedEngine vp_nsn_240sx_98 <folder> drive` | RenewedEngine's own test: renders a car to a wav in that folder, to listen to it |

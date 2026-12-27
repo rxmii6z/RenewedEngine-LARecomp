@@ -9,7 +9,7 @@ namespace parts {
 namespace {
 
 using grw::json::Value;
-constexpr size_t kRoom = 600;  // engines a session can make: every one costs a sheet (a few kB), its synth comes and goes
+constexpr size_t kRoom = 2000;  // engines a session can make: every one costs a sheet (a few kB), its synth comes and goes
 
 Value g_parts;
 size_t g_next = 0;
@@ -42,18 +42,76 @@ void Change(Value& to, const Value& by, bool add) {
     else if (to.isNumber()) to.num *= by.num;
   }
 }
+Value Str(const char* s) { return Value{.type = Value::Type::String, .str = s}; }
+
+/** "line": what a freer exhaust does to the one there, the fields of a change of the stock line in RenewedEngine's
+ *  exhausts.json. Two differences, as a tail pipe comes on top of a system: a muffler never gets more muffled by it,
+ *  and "tips": n is at least that many. */
+void ChangeLine(Value& sheet, const Value& by) {
+  Value& ac = Child(sheet, "acoustics");
+  Value& line = Child(ac, "line");
+  const auto kind = [](const Value& e) { return e["k"].string(); };
+  const auto free = [](const std::string& type) { return type == "straight" ? 2 : type == "turbo" ? 1 : 0; };
+  const auto drop = [&](const char* k) {
+    return std::any_of(by["drop"].arr.begin(), by["drop"].arr.end(), [&](const Value& d) { return d.string() == k; });
+  };
+  size_t last = line.arr.size();  // the last muffler stays
+  for (size_t i = 0; i < line.arr.size(); i++)
+    if (kind(line.arr[i]) == "muffler") last = i;
+  double bore = 0;  // of the pipe in front of the part, or of the first one after it
+  for (const Value& e : line.arr)
+    if (kind(e) == "pipe") { bore = e["d"].number(); break; }
+  bool closed = false;
+  for (size_t i = 0; i < line.arr.size(); i++) {
+    Value& e = line.arr[i];
+    if (kind(e) == "pipe") bore = e["d"].number();
+    else if (bore > 0 && ((kind(e) == "cat" && drop("cat")) || (kind(e) == "res" && drop("res")) ||
+                          (kind(e) == "muffler" && i != last && drop("premuffler")))) {
+      Child(e, "k") = Str("pipe");
+      Child(e, "d").num = bore;
+      std::erase_if(e.obj, [](const auto& f) { return f.first == "type"; });
+    }
+    if (kind(e) == "pipe") Child(e, "d").num *= by["pipeScale"].number(1);
+    if (kind(e) != "muffler") continue;
+    if (const std::string type = by["mufflerType"].string(); free(type) > free(e["type"].string())) Child(e, "type") = Str(type.c_str());
+    if (const Value& k = by["mufflerScale"]; k.size() == 2) Child(e, "len").num *= k[0].num, Child(e, "d").num *= k[1].num;
+    closed |= e["type"].string() != "straight";
+  }
+  Value& tips = Child(ac, "tips");
+  for (const char* k : {"n", "d"}) {
+    Value& v = Child(tips, k);
+    v.num = *k == 'n' ? std::max(v.number(1), by["tips"]["n"].number(1)) : v.number(45) * by["tipScale"].number(1);
+    v.type = Value::Type::Number;
+  }
+  // (a stock line with a silencer comes with the factory's clean fuelling: with a straight-through one it is over)
+  if (Value* f = !closed && sheet.find("afterfire") ? &Child(sheet, "afterfire") : nullptr)
+    std::erase_if(f->obj, [](const auto& v) { return v.first == "factory"; });
+}
 void Apply(Value& sheet, const Value& part) {
+  if (part["line"].isObject()) ChangeLine(sheet, part["line"]);
   Change(sheet, part["scale"], false);
   Set(sheet, part["set"].isObject() ? part["set"] : Value{.type = Value::Type::Object});
   Change(sheet, part["add"], true);
 }
 
+/** the exhaust as an entry of its own in vehicles.json ("<car>+l<level>_t<model>"), -1 if the pack has none */
 int WithExhaust(const re::Catalog& cat, const re::CatalogVehicle& veh, int level, int tail) {
   for (const int t : {tail, 0})  // (a model the pack does not know sounds like the stock one)
     if (const auto v = cat.vehicles.find(veh.name + "+l" + std::to_string(level) + "_t" + std::to_string(t)); v != cat.vehicles.end())
       return v->second.stock;
-    else if (level == 0 && t == 0) break;
-  return veh.stock;
+  return -1;
+}
+
+/** what a part does on this car: from the car's own list, else from its family's, else from the family that one is based on */
+const Value& Levels(const std::string& car, const char* part) {
+  static const Value none;
+  const Value* from = g_parts.find(car);
+  if (!from) from = g_parts["families"].find(g_parts["cars"][car].string());
+  for (int i = 0; from && i < 4; i++) {
+    if (const Value* p = from->find(part)) return *p;
+    from = g_parts["families"].find((*from)["base"].string());
+  }
+  return none;
 }
 
 }  // namespace
@@ -68,26 +126,26 @@ void Load(re::Catalog& cat, const std::filesystem::path& file, re::CatalogLog lo
 }
 
 int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit) {
-  const int from = WithExhaust(cat, veh, fit.exhaust, fit.tail);
-  const Value& mine = g_parts[veh.name];
-  struct { const char* name; int level; } const list[] = {
-      {"headers", fit.headers}, {"intake", fit.intake}, {"engine", fit.engine}, {"chip", fit.chip}, {"turbo", fit.turbo}};
+  const int entry = WithExhaust(cat, veh, fit.exhaust, fit.tail), from = entry < 0 ? veh.stock : entry;
+  const struct { const char* name; int level; } list[] = {
+      {"exhaust", entry < 0 ? fit.exhaust : 0}, {"tail", entry < 0 ? fit.tail : 0}, {"headers", fit.headers},
+      {"intake", fit.intake}, {"engine", fit.engine}, {"chip", fit.chip}, {"turbo", fit.turbo}};
   std::string what;
   int sum = 0;
   for (const auto& p : list)
-    if (p.level > 0 && mine[p.name].size()) sum += p.level, what += std::string(1, '+') + p.name + std::to_string(p.level);
+    if (p.level > 0 && Levels(veh.name, p.name).size()) sum += p.name == std::string("tail") ? 1 : p.level, what += std::string(1, '+') + p.name + std::to_string(p.level);
   if (what.empty()) return from;
   auto [it, isNew] = g_made.try_emplace({veh.name, fit}, from);
   if (!isNew) return it->second;
   if (g_next >= cat.profiles.size()) {
-    g_log("too many different engines in one session: '%s' keeps its exhaust's sound only", what.c_str());
+    g_log("too many different engines in one session: '%s' of %s is not heard", what.c_str(), veh.name.c_str());
     return from;
   }
   Value sheet = cat.profiles[size_t(from)].raw;
   for (const auto& p : list)
-    if (const Value& levels = mine[p.name]; p.level > 0 && levels.size()) Apply(sheet, levels[std::min(size_t(p.level), levels.size()) - 1]);
+    if (const Value& levels = Levels(veh.name, p.name); p.level > 0 && levels.size()) Apply(sheet, levels[std::min(size_t(p.level), levels.size()) - 1]);
   // every part is set to be heard alone: a car with all of them would come out far too loud
-  const Value& many = mine["many"];
+  const Value& many = Levels(veh.name, "many");
   const double over = std::max(0.0, sum - many["from"].number(0));
   Value& voice = Child(sheet, "voice");
   for (const char* k : {"level", "idleLevel"}) {
@@ -98,6 +156,20 @@ int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit) {
   // (the slot is filled before anything can name it: the sound's threads only read the ones they were given)
   cat.profiles[g_next] = grw::carFromJson(sheet);
   return it->second = int(g_next++);
+}
+
+Places Where(const std::string& car) {
+  Places p;
+  for (const auto& [kind, place] : g_parts["places"].obj) {
+    const Value& cars = place["cars"];
+    if (std::none_of(cars.arr.begin(), cars.arr.end(), [&](const Value& c) { return c.string() == car; })) continue;
+    int i = 0;
+    for (const char* what : {"exhaust", "intake", "engine"}) {
+      if (const Value& at = place[what]; at.size() == 3) p.at[i] = {at[0].num, at[1].num, at[2].num};
+      i++;
+    }
+  }
+  return p;
 }
 
 }  // namespace parts

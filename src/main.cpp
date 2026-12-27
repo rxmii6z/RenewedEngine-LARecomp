@@ -160,6 +160,7 @@ struct Car {
   std::string name;
   const re::CatalogVehicle* veh = nullptr;
   int prof = -1;
+  parts::Places places;
   parts::Fit fit, asked;  // the parts it is heard with, and those seen at the last look
   double seen = -10, checked = -10, dist = 1e9;
   bool voiced = false, light = false;  // opponents: chosen among the nearest
@@ -207,6 +208,7 @@ void Identify(Car& c, uint32_t owner, uint32_t engine) {
   if (name != c.name) {
     c.name = name;
     c.veh = FindVehicle(name);
+    if (c.veh) c.places = parts::Where(c.veh->name);
     c.prof = -1;
     Log("car '%s': %s", name.c_str(), c.veh ? c.veh->engine.c_str() : "no engine in the pack, the game's sound stays");
   }
@@ -359,9 +361,7 @@ void AfterUpdate(uint32_t ent, bool player) {
       ps.back = {b.x / l, 0, b.z / l};
       ps.right = {ps.back.z, 0, -ps.back.x};
     }
-    ps.src[0] = {0.45, -0.25, 2.1};  // exhaust, intake, engine: a front-engined car
-    ps.src[1] = {0, 0.25, -1.8};
-    ps.src[2] = {0, 0.1, -1.3};
+    for (int i = 0; i < 3; i++) ps.src[i] = c.places.at[i];  // exhaust, intake, engine
   }
   c.heard = re::AudioPush(f) >= 0 && re::AudioRunning();
 }

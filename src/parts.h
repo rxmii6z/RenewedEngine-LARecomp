@@ -2,6 +2,7 @@
 #pragma once
 #include <filesystem>
 
+#include "audio.h"
 #include "catalog.h"
 
 namespace parts {
@@ -17,5 +18,9 @@ struct Fit {
 void Load(re::Catalog& cat, const std::filesystem::path& file, re::CatalogLog log);
 /** the profile of this car with these parts, made if it is new; the car's stock one when there is no more room */
 int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit);
+
+/** where the exhaust, the intake and the engine are heard from: right, up and back of the car's middle, in metres */
+struct Places { re::V3 at[3] = {{0.45, -0.25, 2.1}, {0, 0.25, -1.8}, {0, 0.1, -1.3}}; };  // a front-engined car
+Places Where(const std::string& car);
 
 }  // namespace parts

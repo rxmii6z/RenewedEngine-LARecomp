@@ -5,5 +5,50 @@
     "name": "Stock 2-inch line: cat, resonator, muffler, one tip",
     "line": [{"k": "pipe", "len": 0.4, "d": 51}, {"k": "cat", "len": 0.3, "d": 110}, {"k": "pipe", "len": 1.0, "d": 51}, {"k": "res", "len": 0.35, "d": 100}, {"k": "pipe", "len": 1.1, "d": 51}, {"k": "muffler", "len": 0.45, "d": 200}],
     "tips": {"n": 1, "len": 0.12, "d": 60}
+  },
+
+  "turbo-six-dual": {
+    "name": "Stock turbo six of the 80s: cat, one long pipe, a muffler across the back, twin tips",
+    "line": [{"k": "pipe", "len": 0.5, "d": 63}, {"k": "cat", "len": 0.35, "d": 130}, {"k": "pipe", "len": 1.8, "d": 63}, {"k": "muffler", "len": 0.5, "d": 210}],
+    "tips": {"n": 2, "len": 0.25, "d": 57}
+  },
+
+  "v8-early-dual": {
+    "name": "Stock V8 of the 50s and 60s: two pipes, two long mufflers, turned-down tips",
+    "dual": "true",
+    "line": [{"k": "pipe", "len": 1.1, "d": 51}, {"k": "muffler", "len": 0.6, "d": 150, "type": "oem"}, {"k": "pipe", "len": 1.6, "d": 48}],
+    "tips": {"n": 2, "len": 0.2, "d": 50}
+  },
+
+  "classic-supercar-quad": {
+    "name": "Stock 60s mid-engined V12: short pipes, a box across the back, four thin tips",
+    "dual": "true",
+    "line": [{"k": "pipe", "len": 0.5, "d": 55}, {"k": "muffler", "len": 0.45, "d": 170, "type": "turbo"}],
+    "tips": {"n": 4, "len": 0.2, "d": 42}
+  },
+
+  "v8-modern-true-dual": {
+    "name": "Stock modern muscle: cats, two pipes that never meet, two sports mufflers, twin tips",
+    "dual": "true",
+    "line": [{"k": "pipe", "len": 0.5, "d": 66}, {"k": "cat", "len": 0.3, "d": 125}, {"k": "pipe", "len": 1.6, "d": 66}, {"k": "muffler", "len": 0.45, "d": 165, "type": "turbo"}, {"k": "pipe", "len": 0.8, "d": 64}],
+    "tips": {"n": 2, "len": 0.15, "d": 85}
+  },
+
+  "bike-v2-side-cans": {
+    "name": "Naked V-twin: 2-1-2, two stacked cans on the right",
+    "line": [{"k": "pipe", "len": 0.4, "d": 50}, {"k": "muffler", "len": 0.4, "d": 115, "type": "turbo"}],
+    "tips": {"n": 2, "len": 0.05, "d": 42}
+  },
+
+  "bike-v2-underseat": {
+    "name": "V-twin superbike: a long pipe up to a box under the seat, twin tips",
+    "line": [{"k": "pipe", "len": 0.9, "d": 57}, {"k": "muffler", "len": 0.35, "d": 150, "type": "turbo"}],
+    "tips": {"n": 2, "len": 0.05, "d": 45}
+  },
+
+  "bike-i4-twin-cans": {
+    "name": "Hyper sport tourer: 4-2-1-2, a collector box, one can on each side",
+    "line": [{"k": "pipe", "len": 0.3, "d": 55}, {"k": "muffler", "len": 0.25, "d": 140}, {"k": "pipe", "len": 0.5, "d": 50}, {"k": "muffler", "len": 0.5, "d": 120, "type": "turbo"}],
+    "tips": {"n": 2, "len": 0.05, "d": 50}
   }
 }
