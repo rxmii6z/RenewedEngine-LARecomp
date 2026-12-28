@@ -100,7 +100,7 @@ In `RenewedEngine.ini`, read when the game starts:
 
 ## Good to know
 
-- **Tested with** LARecomp 1.0.6 on Windows 11. Later versions may need an update of the mod.
+- **Tested with** LARecomp 1.0.9 on Windows 11. Later versions may need an update of the mod.
 - **Performance**: the 240SX takes 8 to 12 % of one core of a Core i5-13420H, a V12 up to twice that. When the opponents get too heavy, the mod plays
   fewer of them by itself.
 - **What was checked**: every vehicle and its parts were tested outside the game, for levels and errors. In the game, only the 240SX
