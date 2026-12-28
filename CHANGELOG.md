@@ -3,7 +3,7 @@
 ## 0.1.0
 
 First version, with RenewedEngine 0.5.0 and the fixes that followed it: clean cockpit view,
-muffled pops inside, idles that differ from car to car.
+muffled pops inside, deep idles that differ from car to car.
 
 - The 65 vehicles of the game, and the Nissan GT-R that LARecomp adds, have a simulated engine ([list](docs/VEHICLES.md)): 44 engines made for this port, the others from
   RenewedEngine. The game's engine loops are muted.
