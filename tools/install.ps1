@@ -9,7 +9,7 @@ if ((Test-Path $loader) -and -not (Select-String -Path $loader -Pattern 'Renewed
   throw "$loader belongs to another mod"
 }
 if ($Remove) {
-  foreach ($f in 'MFReadWrite.dll', 'RenewedEngine.asi', 'MFReadWrite.dll.old', 'RenewedEngine.asi.old', 'RenewedEngine.ini', 'RenewedEngine.log', 'RenewedEngine\Realistic', 'RenewedEngine\licenses') {
+  foreach ($f in 'MFReadWrite.dll', 'RenewedEngine.asi', 'MFReadWrite.dll.old', 'RenewedEngine.asi.old', 'RenewedEngine.ini', 'RenewedEngine.log', 'Play with RenewedEngine.bat', 'RenewedEngine\Realistic', 'RenewedEngine\licenses') {
     if (Test-Path "$game\$f") { Remove-Item "$game\$f" -Recurse -Force }
   }
   if ((Test-Path "$game\RenewedEngine") -and -not (Get-ChildItem "$game\RenewedEngine")) { Remove-Item "$game\RenewedEngine" }
@@ -27,6 +27,7 @@ foreach ($f in 'MFReadWrite.dll', 'RenewedEngine.asi') {
   Copy-Item "$dist\$f" $game
 }
 if (-not (Test-Path "$game\RenewedEngine.ini")) { Copy-Item "$dist\RenewedEngine.ini" $game }
+Copy-Item "$dist\Play with RenewedEngine.bat" $game -Force
 New-Item -ItemType Directory -Force "$game\RenewedEngine" | Out-Null
 Copy-Item "$dist\RenewedEngine\*" "$game\RenewedEngine" -Recurse -Force
-"RenewedEngine installed in $game"
+"RenewedEngine installed in $game. Start the game with 'Play with RenewedEngine.bat'"

@@ -17,6 +17,10 @@ For those who want to change the mod, or keep it working after an update.
 
 ## Getting into the game
 
+The game must be started directly (`Play with RenewedEngine.bat`, or `larecomp.exe` itself). LARecomp's launcher runs with the
+`PreferSystem32Images` mitigation, which its child processes inherit: Windows then takes `MFReadWrite.dll` from `System32`, and nothing
+of the mod is loaded, not even its log.
+
 LARecomp runs the game's code recompiled for the PC. The game's indirect calls go through a table of functions, in the
 memory of the emulated console. The mod changes four entries of that table and patches no code:
 

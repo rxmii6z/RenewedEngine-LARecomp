@@ -12,3 +12,4 @@ muffled pops inside, deep idles that differ from car to car.
 - The game's reverb applies to the new engine.
 - Each kind of car has its own idle level: a big V8 is loud, a luxury V12 almost silent.
 - The gearbox and all the other sounds stay the game's.
+- `Play with RenewedEngine.bat` starts the game with the mod. From LARecomp's launcher (seen with 1.360.1066), the mod is not loaded.

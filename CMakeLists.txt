@@ -54,7 +54,7 @@ set_target_properties(PartsTest PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED
 set(DIST ${CMAKE_BINARY_DIR}/dist)
 add_custom_target(dist ALL
   COMMAND ${CMAKE_COMMAND} -E make_directory ${DIST}
-  COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:RenewedEngine> $<TARGET_FILE:loader> ${CMAKE_SOURCE_DIR}/data/RenewedEngine.ini ${DIST}
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:RenewedEngine> $<TARGET_FILE:loader> ${CMAKE_SOURCE_DIR}/data/RenewedEngine.ini "${CMAKE_SOURCE_DIR}/data/Play with RenewedEngine.bat" ${DIST}
   COMMAND ${CMAKE_COMMAND} -DUPSTREAM=${UPSTREAM}/data/Realistic -DOWN=${CMAKE_SOURCE_DIR}/data/Realistic -DOUT=${DIST}/RenewedEngine/Realistic -P ${CMAKE_SOURCE_DIR}/tools/make_pack.cmake
   COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/licenses ${DIST}/RenewedEngine/licenses
   COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_SOURCE_DIR}/LICENSE ${DIST}/RenewedEngine/licenses/LICENSE.txt

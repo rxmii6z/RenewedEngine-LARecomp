@@ -42,7 +42,7 @@ One part alone is a mild change, above all with the stock exhaust, which muffles
 
 ## Install
 
-**You need** a Windows PC with [LARecomp](https://github.com/mzzvxm/LARecomp) installed, and the game starting from its launcher. If you
+**You need** a Windows PC with [LARecomp](https://github.com/mzzvxm/LARecomp) installed, and the game already working. If you
 do not have it yet, follow [its own guide](https://github.com/mzzvxm/LARecomp/wiki/Getting-Started) first. This mod contains no file of the game.
 
 1. **Download** `RenewedEngine-LARecomp-<version>.zip` from the [releases](https://github.com/rxmii6z/RenewedEngine-LARecomp/releases)
@@ -54,16 +54,23 @@ do not have it yet, follow [its own guide](https://github.com/mzzvxm/LARecomp/wi
 
    ```text
    LARecomp\game\
-     larecomp.exe            (already there)
-     MFReadWrite.dll         starts the mod
-     RenewedEngine.asi       the mod
-     RenewedEngine.ini       its settings
-     RenewedEngine\          the engines
+     larecomp.exe                  (already there)
+     Play with RenewedEngine.bat   starts the game with the mod
+     MFReadWrite.dll               loads the mod
+     RenewedEngine.asi             the mod
+     RenewedEngine.ini             its settings
+     RenewedEngine\                the engines
    ```
 
    (`MFReadWrite.dll` has the name of a Windows file: [here is why](#what-is-mfreadwritedll).)
 
-5. **Play** from the launcher, as usual, and drive any car. There is nothing to turn on.
+5. **Play**: double-click `Play with RenewedEngine.bat`, in that same folder, and drive any car. There is nothing to turn on.
+
+> [!IMPORTANT]
+> **Do not start the game with the launcher's Play button**: the mod would not load, and you would hear the original sound
+> ([why](#why-not-from-the-launcher)). Keep the launcher for its updates and settings.
+
+To start it from the desktop, right-click `Play with RenewedEngine.bat` and make a shortcut to it.
 
 To hear what tuning does, buy parts on the PERFORMANCE page of a garage, then drive.
 
@@ -73,9 +80,12 @@ Open `RenewedEngine.log`, in the same `game` folder:
 
 | What you find | What it means |
 |---|---|
-| no such file | the mod did not start. Check that the files are next to `larecomp.exe`, and not in a folder of their own |
+| no such file | the mod did not start. Start the game with `Play with RenewedEngine.bat`, not from the launcher. Check also that the files are next to `larecomp.exe`, and not in a folder of their own |
 | `hook player's car: on` | the mod is running. Check `Volume` in `RenewedEngine.ini`, and the sound volume in the game |
 | `not supported`, or `not the version of the game the mod knows` | this version of LARecomp or of the game is not known to the mod, which changed nothing. Look for a newer version of the mod |
+
+If the game started with the `.bat` does not find its own files, tell it where they are: open the `.bat` with Notepad and add
+`--game_data_root="C:\your\folder"` at the end of its last line.
 
 Still stuck? [Open an issue](https://github.com/rxmii6z/RenewedEngine-LARecomp/issues) with that file and your version of LARecomp.
 
@@ -83,7 +93,7 @@ Still stuck? [Open an issue](https://github.com/rxmii6z/RenewedEngine-LARecomp/i
 
 - **A new version of the mod**: extract the new zip over the old files. It replaces `RenewedEngine.ini`: keep yours if you changed it.
 - **LARecomp was updated**: if the original sound is back, extract the zip again.
-- **Uninstall**: delete `MFReadWrite.dll`, `RenewedEngine.asi`, `RenewedEngine.ini`, `RenewedEngine.log` and the `RenewedEngine` folder from the
+- **Uninstall**: delete `Play with RenewedEngine.bat`, `MFReadWrite.dll`, `RenewedEngine.asi`, `RenewedEngine.ini`, `RenewedEngine.log` and the `RenewedEngine` folder from the
   `game` folder. Do not touch the `MFReadWrite.dll` of Windows itself.
 
 ## Settings
@@ -127,6 +137,11 @@ it starts, for custom music. Windows looks in the game's folder first, so it fin
 2. it passes everything the game asks for on to the real file in `System32`, so custom music works as before.
 
 The Windows file is never changed or replaced, and other programs keep using it: only the game sees the one in its folder.
+
+<a id="why-not-from-the-launcher"></a>
+**Why not from the launcher?** LARecomp's launcher (seen with version 1.360.1066) runs with a Windows protection that looks for DLLs in
+`System32` before the program's own folder, and the game it starts inherits it. The game then gets the real file of Windows, and the mod is
+never loaded. `Play with RenewedEngine.bat` starts `larecomp.exe` directly, as a double-click on it does. It changes no setting.
 
 **Why this one?** A file can play this part only if the game already asks Windows for it. `larecomp.exe` asks for several, and this one is the
 best fit:
