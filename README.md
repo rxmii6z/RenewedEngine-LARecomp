@@ -61,6 +61,8 @@ do not have it yet, follow [its own guide](https://github.com/mzzvxm/LARecomp/wi
      RenewedEngine\          the engines
    ```
 
+   (`MFReadWrite.dll` has the name of a Windows file: [here is why](#what-is-mfreadwritedll).)
+
 5. **Play** from the launcher, as usual, and drive any car. There is nothing to turn on.
 
 To hear what tuning does, buy parts on the PERFORMANCE page of a garage, then drive.
@@ -109,9 +111,34 @@ In `RenewedEngine.ini`, read when the game starts:
 - **Some engines are a guess**, when the game does not say which one a car has: they are listed in [the vehicles](docs/VEHICLES.md).
 - **The sounds of the parts are choices.** The game gives a power figure for each part, not a description of it. They are easy to
   change in `RenewedEngine\Realistic\parts.json`.
-- **Why a `MFReadWrite.dll`?** LARecomp has no plugin folder, but it uses this Windows file, and Windows looks for it beside the exe first.
-  This one passes every call on to Windows' own, and loads the mod. If another mod already uses that name, the two cannot be
-  installed together.
+
+## What is MFReadWrite.dll?
+
+**What it does.** It starts the mod. LARecomp has no plugin folder, so something has to load `RenewedEngine.asi` into the game: that is
+all this small file is for. Without it, the mod does nothing.
+
+**Where it comes from.** It was written for this mod. It has the name of a Windows file, but it is not a copy of it, and it was not
+downloaded from anywhere. Its whole source is [one short file](loader/mfreadwrite.cpp), which you can read and [build yourself](#build-it).
+
+**How it works.** Windows has a file of that name in `System32`, which programs use to read and write audio and video. LARecomp asks for it when
+it starts, for custom music. Windows looks in the game's folder first, so it finds the mod's file, which then does two things:
+
+1. it loads `RenewedEngine.asi`;
+2. it passes everything the game asks for on to the real file in `System32`, so custom music works as before.
+
+The Windows file is never changed or replaced, and other programs keep using it: only the game sees the one in its folder.
+
+**Why this one?** A file can play this part only if the game already asks Windows for it. `larecomp.exe` asks for several, and this one is the
+best fit:
+
+- it is tiny: 7 functions to pass on, and the game uses only one of them;
+- other tools rarely need it. The better known choices, such as `dxgi.dll` or `d3d12.dll`, are the ones graphics mods like ReShade use, and
+  two mods cannot share one name;
+- nothing in LARecomp has to be modified: no file of the game is touched, and deleting this one is enough to turn the mod off.
+
+**Good to know.** An antivirus may be wary of it, because malware sometimes uses the same method. If yours is, check that your zip comes from
+[the releases of this page](https://github.com/rxmii6z/RenewedEngine-LARecomp/releases), or build the mod yourself. If another mod already
+has a `MFReadWrite.dll` in the `game` folder, do not overwrite it: the two cannot be installed together.
 
 ## Build it
 
