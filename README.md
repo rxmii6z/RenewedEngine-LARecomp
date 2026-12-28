@@ -14,7 +14,7 @@
 a recording: the cylinders fire, the pressure runs through the exhaust, and you hear what comes out of the tailpipe.
 This mod brings it to *Midnight Club: Los Angeles*, played on PC with [LARecomp](https://github.com/mzzvxm/LARecomp).
 
-**Every vehicle of the game has its engine**: 65 of them, from the 1.8 of the 1983 Golf to the V12s, with the rotaries, the
+**Every vehicle of the game has its engine**: 65 of them and the Nissan GT-R that LARecomp adds, from the 1.8 of the 1983 Golf to the V12s, with the rotaries, the
 motorcycles, the police cars and the city bus. See [the list](docs/VEHICLES.md).
 
 This is a separate project: it is not part of LARecomp, nor endorsed by its authors.
@@ -105,6 +105,7 @@ In `RenewedEngine.ini`, read when the game starts:
   fewer of them by itself.
 - **What was checked**: every vehicle and its parts were tested outside the game, for levels and errors. In the game, only the 240SX
   was driven at length.
+- **Cars added by other mods** keep the sound they come with. You can [give them an engine](docs/ADD_A_CAR.md).
 - **Some engines are a guess**, when the game does not say which one a car has: they are listed in [the vehicles](docs/VEHICLES.md).
 - **The sounds of the parts are choices.** The game gives a power figure for each part, not a description of it. They are easy to
   change in `RenewedEngine\Realistic\parts.json`.

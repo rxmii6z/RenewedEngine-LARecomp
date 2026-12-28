@@ -85,7 +85,7 @@ mod reads both (`0x8286CF24`, `0x8286CF28`) and runs its own copy of that reverb
 
 `.github/workflows/sync-renewedengine.yml` does it every day at 4:17 UTC, or at once from the Actions page (Sync RenewedEngine, Run workflow).
 It only looks at what this mod uses: `core/`, `data/Realistic`, `windows/audio_xaudio2.cpp` and the offline test. The new version is committed if the
-mod builds with it and passes the tests below on the 65 vehicles. If not, the run is red and the old version stays: take the new one by
+mod builds with it and passes the tests below on every vehicle. If not, the run is red and the old version stays: take the new one by
 hand and adapt this mod to it.
 
 ```powershell

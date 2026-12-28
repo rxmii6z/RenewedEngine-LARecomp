@@ -1,6 +1,6 @@
 # The vehicles
 
-The 65 vehicles of the game and the engine each one gets. The `_dub` versions of the Camaro, Challenger, S600 and Murciélago
+The 65 vehicles of the game, the Nissan GT-R that LARecomp adds, and the engine each one gets. The `_dub` versions of the Camaro, Challenger, S600 and Murciélago
 use the same engine as the normal ones. The names are read from the game's own file names.
 
 The bore, stroke, compression, firing order and power are the published ones where they could be found: `_sources` in
@@ -65,6 +65,7 @@ figure is given, the shape of the torque curve) is an estimate. Engines without 
 | Mitsubishi Lancer Evolution X (2008) | `vpd_mit_evox_08` | 2.0 all-alloy turbo inline-four, all-wheel-drive sports sedan | new |
 | Nissan 240SX (1998) | `vp_nsn_240sx_98` | 2.4 16-valve twin-cam inline-four, Japanese rear-drive coupe | new |
 | Nissan 350Z (2006) | `vp_nsn_350z_06` | 3.5 V6, Japanese rear-drive coupe | new |
+| Nissan GT-R (2008), added by LARecomp | `vp_nsn_gtr_08` | 3.8 twin-turbo V6, Japanese all-wheel-drive supercar | new |
 | Nissan Skyline GT-R (1999) | `vp_nsn_skyline_99` | 2.6 twin-turbo inline-six with six throttles, Japanese GT coupe | new |
 | Pontiac GTO (1966) | `vpd_pon_gto_66` | 6.4 V8 with three two-barrel carburettors, American muscle car of the mid 60s | new |
 | Pontiac Solstice (2006) | `vp_pon_solstice_06` | 2.4 16-valve inline-four, American roadster | new |

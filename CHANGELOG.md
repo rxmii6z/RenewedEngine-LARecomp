@@ -5,7 +5,7 @@
 First version, with RenewedEngine 0.5.0 and the fixes that followed it: clean cockpit view,
 muffled pops inside, idles that differ from car to car.
 
-- The 65 vehicles of the game have a simulated engine ([list](docs/VEHICLES.md)): 43 engines made for this port, the others from
+- The 65 vehicles of the game, and the Nissan GT-R that LARecomp adds, have a simulated engine ([list](docs/VEHICLES.md)): 44 engines made for this port, the others from
   RenewedEngine. The game's engine loops are muted.
 - The sound changes with the garage's exhaust, headers, intake, forced induction, engine and on-board computer,
   and with the tailpipe model.
