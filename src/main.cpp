@@ -53,7 +53,7 @@ void Log(const char* fmt, ...) {
 // ---- the settings ------------------------------------------------------------------------------------------------
 struct Settings {
   std::string pack = re::kDefaultPack;
-  double volume = 0.45, opponentVolume = 0.5, reverb = 1;
+  double volume = 0.45, opponentVolume = 1, reverb = 1;
   bool mute = true, debug = false, opponents = true;
   int opponentCars = 4;
   std::map<std::string, std::string> engines;  // [Vehicles]
@@ -372,8 +372,9 @@ void AfterUpdate(uint32_t ent, bool player) {
   const float slider = F32(player ? kVolPlayerCar : kVolEffects);
   f.gain = slider >= 0 && slider <= 1 ? double(slider) * slider : 1;  // squared, as LARecomp does for the music
   if (!player) {
-    // no louder beside the camera than at 8 m: at the start of a race they are all around it
-    f.gain *= std::min(1.0, c.dist / 8);
+    // as loud beside the camera as at 8 m, no more: at the start of a race they are all around it. (The core makes a near car
+    // louder down to 3.75 m, which is what 0.49 stands for)
+    f.gain *= std::clamp(c.dist / 8, 0.49, 1.0);
     const double u = std::clamp((c.dist / 150 - 0.65) / 0.35, 0.0, 1.0);
     f.gain *= g_opponentVolume * (1 - u) * (1 - u) * (1 + 2 * u);
     f.soft = true;

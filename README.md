@@ -111,7 +111,7 @@ when the game starts.
 | `MuteGameEngine` | `1` | mutes the game's engine sound, only for the cars that have a new one |
 | `Reverb` | `1` | the game's reverb on the new engines: `0` = none, up to `3` |
 | `Debug` | `0` | `1` = writes what the game reports to `RenewedEngine.log`, once a second |
-| `[Opponents] Enabled`, `Cars`, `Volume` | `1`, `4`, `0.5` | the other racers and the police: on or off, how many near you (4 more further away), how loud against yours, from 0 to 2 (`1` = as loud as your car). The traffic always keeps the game's sound |
+| `[Opponents] Enabled`, `Cars`, `Volume` | `1`, `4`, `1` | the other racers and the police: on or off, how many near you (4 more further away), how loud, from 0 to 2. The traffic always keeps the game's sound |
 | `[Vehicles]` | | another engine for a car (`vp_nsn_240sx_98=real-v12-6.2`, a name of the pack's `engines.json`), or `off` for the game's sound. The garage's parts do not change an engine chosen here |
 
 ## Good to know

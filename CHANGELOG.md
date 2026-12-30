@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (not released yet)
+## 0.2.0
 
 **A clearer, deeper and more detailed engine**, on 65 of the 66 vehicles. The city bus, a diesel, sounds as in 0.1.0.
 
@@ -17,7 +17,7 @@
   computer alone are now subtle.
 - **A settings file you can read.** `RenewedEngine.ini` explains each setting, and lists every car by its real name.
 - **Settings you can change while you play.** Save `RenewedEngine.ini`, and you hear the two volumes and the reverb within a second.
-- **Quieter opponents**: half the volume of your car, and never louder than at 8 m, even when they are all around you at the start of a race.
+- **Opponents that no longer cover your car**: they are never louder than at 8 m, even when they are all around you at the start of a race.
 - **Quieter overall**: the engines were too loud for the game. They play at half their level, and the default `Volume` is now `0.45`. It was `0.6`.
 
 ### Technical changes

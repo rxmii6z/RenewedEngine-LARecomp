@@ -49,8 +49,8 @@ load, limiter, speed, and the positions of the car and the camera. A few choices
 - **Volume**: the game's sliders apply. When the game silences the car (menus, loading), so does the mod.
 - **Traffic**: never touched. The game plays it with another class (`mcAmbientVehicleAudioEntity`), which the mod does not hook.
 - **Opponents** (the other racers and the police, `mcOpponentAudioEntity`): the nearest get the full simulation, the next ones a lighter one. When the sound takes more than 55 % of a core, more of them get the
-  lighter one, then the furthest are left out (`SelectOpponents`). They play at `[Opponents] Volume` (0.5) against the player's car,
-  and never louder than at 8 m: at the start of a race they are all around the camera.
+  lighter one, then the furthest are left out (`SelectOpponents`). They play at `[Opponents] Volume` (1),
+  and never louder than at 8 m: at the start of a race they are all around the camera. At 0.5, the player's engine covered them from 20 m on.
 - **Settings**: a thread looks at `RenewedEngine.ini` twice a second. When it was saved, the two volumes and the reverb are read again and
   used at once (`WatchSettings`). The rest needs a restart.
 
