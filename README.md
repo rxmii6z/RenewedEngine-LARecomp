@@ -107,11 +107,11 @@ when the game starts.
 | Setting | Default | What it does |
 |---|---|---|
 | `Pack` | `Realistic` | the folder of `RenewedEngine` the engines come from |
-| `Volume` | `0.45` | engine volume, from 0 to 2: your car's and the opponents'. The game's own volume sliders apply too |
+| `Volume` | `0.45` | engine volume, from 0 to 2: your car's, the other racers' and the police's. The game's own volume sliders apply too |
 | `MuteGameEngine` | `1` | mutes the game's engine sound, only for the cars that have a new one |
 | `Reverb` | `1` | the game's reverb on the new engines: `0` = none, up to `3` |
 | `Debug` | `0` | `1` = writes what the game reports to `RenewedEngine.log`, once a second |
-| `[Opponents] Enabled`, `Cars`, `Volume` | `1`, `4`, `0.5` | the other racers' cars: on or off, how many near you (4 more further away), how loud against yours, from 0 to 2 (`1` = as loud as your car) |
+| `[Opponents] Enabled`, `Cars`, `Volume` | `1`, `4`, `0.5` | the other racers and the police: on or off, how many near you (4 more further away), how loud against yours, from 0 to 2 (`1` = as loud as your car). The traffic always keeps the game's sound |
 | `[Vehicles]` | | another engine for a car (`vp_nsn_240sx_98=real-v12-6.2`, a name of the pack's `engines.json`), or `off` for the game's sound. The garage's parts do not change an engine chosen here |
 
 ## Good to know

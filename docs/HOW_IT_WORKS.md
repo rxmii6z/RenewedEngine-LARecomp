@@ -47,7 +47,8 @@ load, limiter, speed, and the positions of the car and the camera. A few choices
 - **Gearbox**: the game's. RenewedEngine's is off (`synthGear = -1`): no whine, no shift noise. The engine only follows the revs and
   the torque.
 - **Volume**: the game's sliders apply. When the game silences the car (menus, loading), so does the mod.
-- **Opponents**: the nearest get the full simulation, the next ones a lighter one. When the sound takes more than 55 % of a core, more of them get the
+- **Traffic**: never touched. The game plays it with another class (`mcAmbientVehicleAudioEntity`), which the mod does not hook.
+- **Opponents** (the other racers and the police, `mcOpponentAudioEntity`): the nearest get the full simulation, the next ones a lighter one. When the sound takes more than 55 % of a core, more of them get the
   lighter one, then the furthest are left out (`SelectOpponents`). They play at `[Opponents] Volume` (0.5) against the player's car,
   and never louder than at 8 m: at the start of a race they are all around the camera.
 - **Settings**: a thread looks at `RenewedEngine.ini` twice a second. When it was saved, the two volumes and the reverb are read again and
