@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(RenewedEngineLARecomp VERSION 0.1.0 LANGUAGES CXX)
+project(RenewedEngineLARecomp VERSION 0.2.0 LANGUAGES CXX)
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
   message(FATAL_ERROR "LARecomp is a 64-bit program: build this as 64-bit")
 endif()

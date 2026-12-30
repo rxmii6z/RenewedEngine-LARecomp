@@ -15,8 +15,7 @@
       "manifold": {"layout": "4-2-1", "primary": [0.34, 38], "primaryLens": [0.36, 0.32, 0.32, 0.36], "secondary": [0.35, 45], "dump": [0.4, 51]},
       "intake": {"throttle": "single", "tb": 60, "runner": [0.36, 38], "plenum": [0.3, 90], "duct": [0.6, 65], "airbox": [0.25, 165], "snorkel": [0.2, 60]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.1, "roar": 0.3, "pulse": 0.0008, "noise": 0.28, "intake": 1.4}, "voice": {"level": -1},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.1, "intake": 1.4}, "voice": {"level": -1},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.382, 0, 3.321, 1.902, 1.308, 1.0, 0.838], "finalDrive": 4.083, "wheelRadius": 0.31,
     "gearbox": {"shafts": 2, "fd": [12, 49]},
@@ -49,8 +48,7 @@
       "manifold": {"layout": "4-2-1", "primary": [0.36, 35], "primaryLens": [0.34, 0.4, 0.41, 0.35], "secondary": [0.45, 45], "dump": [0.4, 48]},
       "intake": {"throttle": "single", "tb": 56, "runner": [0.36, 35], "plenum": [0.3, 85], "duct": [0.6, 65], "airbox": [0.25, 160], "snorkel": [0.2, 60]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.15, "roar": 0.3, "pulse": 0.0008, "noise": 0.28, "intake": 2.5},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.15, "intake": 2.5},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.0, 0, 3.23, 2.1, 1.52, 1.16, 0.94],
     "finalDrive": 4.4,
@@ -85,8 +83,8 @@
       "manifold": {"layout": "4-2-1", "primary": [0.42, 38], "primaryLens": [0.4, 0.46, 0.44, 0.38], "secondary": [0.4, 46], "dump": [0.4, 55]},
       "intake": {"throttle": "single", "tb": 62, "runner": [0.38, 38], "plenum": [0.3, 85], "duct": [0.6, 65], "airbox": [0.25, 160], "snorkel": [0.2, 60]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.15, "roar": 0.3, "pulse": 0.0008, "noise": 0.28, "intake": 2.5},
-    "detail": {"jet": 0.6, "intake": 1.3},
+    "soundTone": {"gain": 1.0, "bright": 1.15, "intake": 2.5},
+    "detail": {"intake": 1.3},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.0, 0, 3.23, 2.1, 1.52, 1.16, 0.94],
     "finalDrive": 4.4,
@@ -121,8 +119,7 @@
       "manifold": {"layout": "4-1", "primary": [0.32, 39], "primaryLens": [0.42, 0.3, 0.24, 0.36], "dump": [0.45, 57]},
       "intake": {"throttle": "single", "tb": 65, "runner": [0.36, 38], "plenum": [0.25, 70], "duct": [0.6, 55], "airbox": [0.25, 140], "snorkel": [0.2, 50]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.1, "roar": 0.25, "pulse": 0.0009, "noise": 0.3, "intake": 1.3},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.1, "intake": 1.3},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.2, 0, 3.0, 1.9, 1.35, 1.05, 0.88],
     "finalDrive": 3.9,
@@ -158,8 +155,7 @@
       "intake": {"throttle": "single", "tb": 68, "runner": [0.2, 39], "plenum": [0.3, 95], "duct": [0.6, 55], "airbox": [0.25, 140], "snorkel": [0.2, 50]},
       "blower": {"ratio": 2.32, "lobes": 3, "gain": 0.5}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.1, "roar": 0.25, "pulse": 0.0009, "noise": 0.3, "intake": 1.8},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.1, "intake": 1.8},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.2, 0, 3.0, 1.9, 1.35, 1.05, 0.88],
     "finalDrive": 3.9,
@@ -198,8 +194,7 @@
       "manifold": {"layout": "4-1-turbo", "primary": [0.28, 39.5], "primaryLens": [0.34, 0.24, 0.22, 0.38], "uppipe": [0.2, 48], "dump": [0.5, 67]},
       "intake": {"throttle": "single", "tb": 63, "runner": [0.28, 40.6], "plenum": [0.3, 85], "duct": [1.0, 60], "airbox": [0.3, 160], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.05, "roar": 0.3, "pulse": 0.0008, "noise": 0.3, "turbo": 0.6},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.05, "turbo": 0.6},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "ignition", "shiftCut": "fuel"},
     "gears": [-3.3, 0, 3.15, 1.95, 1.4, 1.08, 0.86],
     "finalDrive": 4.1,
@@ -238,8 +233,7 @@
       "manifold": {"layout": "4-1-turbo", "primary": [0.24, 41], "primaryLens": [0.31, 0.2, 0.25, 0.17], "uppipe": [0.2, 48], "dump": [0.5, 70]},
       "intake": {"throttle": "single", "tb": 64, "runner": [0.28, 41.4], "plenum": [0.3, 85], "duct": [1.0, 60], "airbox": [0.3, 160], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.0, "roar": 0.3, "pulse": 0.0008, "noise": 0.3, "turbo": 0.6},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.0, "turbo": 0.6},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "ignition", "shiftCut": "fuel"},
     "gears": [-3.3, 0, 3.15, 1.95, 1.4, 1.08, 0.86],
     "finalDrive": 4.1,
@@ -274,8 +268,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.3, 38], "primaryLens": [0.24, 0.3, 0.37, 0.36, 0.31, 0.23], "dump": [0.7, 47]},
       "intake": {"throttle": "single", "tb": 50, "runner": [0.3, 37], "plenum": [0.3, 80], "duct": [0.7, 70], "airbox": [0.3, 180], "snorkel": [0.25, 65]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.05, "roar": 0.35, "pulse": 0.0009, "noise": 0.24, "intake": 2.5, "lope": 0.05},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.05, "intake": 2.5, "lope": 0.05},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.4, 0, 3.0, 1.95, 1.4, 1.1, 0.9],
     "finalDrive": 3.45,
@@ -315,7 +308,7 @@
       "manifold": {"layout": "3-1x2-turbo", "primary": [0.24, 41], "primaryLens": [0.21, 0.27, 0.24, 0.28, 0.22, 0.26], "dump": [0.45, 66]},
       "intake": {"throttle": "itb", "tb": 45, "runner": [0.2, 45], "plenum": [0.4, 95], "duct": [1.0, 70], "airbox": [0.3, 200], "snorkel": [0.25, 75]}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.15, "roar": 0.36, "pulse": 0.0008, "noise": 0.28, "turbo": 0.6},
+    "soundTone": {"gain": 1.05, "bright": 1.15, "turbo": 0.6},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "ignition", "shiftCut": "fuel"},
     "gears": [-3.0, 0, 3.25, 1.95, 1.4, 1.08, 0.86],
     "finalDrive": 3.9,
@@ -350,16 +343,14 @@
       "manifold": {"layout": "3-1x2", "primary": [0.3, 40], "primaryLens": [0.22, 0.36, 0.21, 0.38, 0.23, 0.35], "cross": [0.2, 50], "dump": [0.55, 56]},
       "intake": {"throttle": "single", "tb": 74, "runner": [0.5, 40], "plenum": [0.35, 90], "duct": [0.8, 70], "airbox": [0.3, 170], "snorkel": [0.25, 65]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.85, "roar": 0.35, "pulse": 0.001, "noise": 0.25, "intake": 2},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.85, "intake": 2},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.4, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.8, 1.55, 1.0, 0.7],
     "finalDrive": 3.29,
     "wheelRadius": 0.32,
     "gearbox": {"shafts": 2, "fd": [12, 40]},
     "transmission": {"type": "converter", "upTime": 0.42, "downTime": 0.3, "style": "normal"},
-    "stockExhaust": "i6-sedan-twin",
-    "voice": {"full": [1, 2, 1, 0, 0, 0, 0], "idle": [1, 1, 0, 0, 0, 0, 0], "level": 0}
+    "stockExhaust": "i6-sedan-twin"
   },
 
   "real-v6-3.5-coupe": {
@@ -387,16 +378,14 @@
       "manifold": {"layout": "3-1x2", "primary": [0.34, 42], "primaryLens": [0.26, 0.42, 0.29, 0.45, 0.31, 0.4], "cross": [0.22, 58], "dump": [0.5, 58]},
       "intake": {"throttle": "single", "tb": 75, "runner": [0.35, 43], "plenum": [0.35, 90], "duct": [0.8, 70], "airbox": [0.3, 170], "snorkel": [0.25, 65]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.05, "roar": 0.35, "pulse": 0.001, "noise": 0.25, "intake": 2.2},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.05, "intake": 2.2},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.4, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.8, 1.55, 1.0, 0.7],
     "finalDrive": 3.29,
     "wheelRadius": 0.32,
     "gearbox": {"shafts": 2, "fd": [12, 40]},
     "transmission": {"type": "converter", "upTime": 0.42, "downTime": 0.3, "style": "normal"},
-    "stockExhaust": "v8-sport-dual",
-    "voice": {"full": [0, 1, 2, 1.5, 0, 0, 0], "idle": [0, 1, 1, 0, 0, 0, 0], "level": 0}
+    "stockExhaust": "v8-sport-dual"
   },
 
   "real-v6-3.8-sport-coupe": {
@@ -424,8 +413,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.26, 42], "primaryLens": [0.18, 0.31, 0.21, 0.33, 0.24, 0.3], "cross": [0.35, 55], "dump": [0.6, 57]},
       "intake": {"throttle": "single", "tb": 68, "runner": [0.38, 43], "plenum": [0.35, 90], "duct": [0.8, 70], "airbox": [0.3, 170], "snorkel": [0.25, 65]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.85, "roar": 0.35, "pulse": 0.001, "noise": 0.25},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.85},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.4, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.8, 1.55, 1.0, 0.7],
     "finalDrive": 3.29,
@@ -460,8 +448,7 @@
       "manifold": {"layout": "4-1-turbo", "primary": [0.4, 40], "primaryLens": [0.25, 0.62, 0.3, 0.55, 0.36, 0.48], "dump": [0.6, 66], "uppipe": [0.25, 54]},
       "intake": {"throttle": "single", "tb": 62, "runner": [0.45, 39.6], "plenum": [0.35, 90], "duct": [1.3, 65], "airbox": [0.3, 170], "snorkel": [0.25, 65]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.85, "roar": 0.35, "pulse": 0.001, "noise": 0.25, "turbo": 0.8},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.85, "turbo": 0.8},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.4, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.8, 1.55, 1.0, 0.7],
     "finalDrive": 3.29,
@@ -500,8 +487,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.26, 36.8], "primaryLens": [0.22, 0.24, 0.3, 0.32, 0.34, 0.36, 0.25, 0.27], "cross": [0.25, 57], "dump": [1.1, 49.9]},
       "intake": {"throttle": "single", "tb": 66, "runner": [0.25, 39.4], "plenum": [0.2, 100], "airbox": [0.15, 300], "snorkel": [0.08, 60]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.8, "roar": 0.55, "pulse": 0.0011, "noise": 0.22, "intake": 4, "lope": 0.12},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.8, "intake": 4, "lope": 0.12},
     "afterfire": {"fuel": "carb", "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.2, 0, 2.48, 1.48, 1.0, 0.75],
     "finalDrive": 2.93,
@@ -536,8 +522,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.3, 42], "primaryLens": [0.24, 0.28, 0.33, 0.36, 0.22, 0.38, 0.3, 0.26], "dump": [0.8, 60], "cross": [0.25, 60]},
       "intake": {"throttle": "single", "tb": 82, "runner": [0.22, 48.4], "plenum": [0.18, 110], "airbox": [0.12, 330], "snorkel": [0.06, 80]}
     },
-    "soundTone": {"gain": 0.8, "bright": 1.0, "roar": 0.7, "pulse": 0.001, "noise": 0.25, "intake": 8, "lope": 0.2, "idleMap": 0.55},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 0.8, "bright": 1.0, "intake": 8, "lope": 0.2, "idleMap": 0.55},
     "afterfire": {"fuel": "carb", "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.52, 1.88, 1.46, 1.0],
     "finalDrive": 3.73,
@@ -572,8 +557,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.45, 44], "primaryLens": [0.38, 0.42, 0.5, 0.54, 0.4, 0.56, 0.46, 0.36], "dump": [0.6, 64], "cross": [0.2, 64]},
       "intake": {"throttle": "single", "tb": 82, "runner": [0.22, 46.6], "plenum": [0.18, 110], "airbox": [0.12, 330], "snorkel": [0.06, 80]}
     },
-    "soundTone": {"gain": 0.8, "bright": 1.0, "roar": 0.7, "pulse": 0.001, "noise": 0.25, "intake": 8, "lope": 0.4, "idleMap": 0.55},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 0.8, "bright": 1.0, "intake": 8, "lope": 0.4, "idleMap": 0.55},
     "afterfire": {"fuel": "carb", "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.52, 1.88, 1.46, 1.0],
     "finalDrive": 3.73,
@@ -608,8 +592,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.5, 44], "primaryLens": [0.42, 0.48, 0.56, 0.6, 0.46, 0.58, 0.5, 0.44], "dump": [0.35, 66.8]},
       "intake": {"throttle": "single", "tb": 80, "runner": [0.2, 50], "plenum": [0.18, 110], "airbox": [0.12, 330], "snorkel": [0.06, 80]}
     },
-    "soundTone": {"gain": 0.8, "bright": 1.0, "roar": 0.7, "pulse": 0.001, "noise": 0.25, "intake": 8, "lope": 0.55, "idleMap": 0.55},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 0.8, "bright": 1.0, "intake": 8, "lope": 0.55, "idleMap": 0.55},
     "afterfire": {"fuel": "carb", "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.52, 1.88, 1.46, 1.0],
     "finalDrive": 3.73,
@@ -644,8 +627,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.55, 50], "primaryLens": [0.46, 0.52, 0.6, 0.66, 0.5, 0.64, 0.56, 0.48], "dump": [0.4, 74]},
       "intake": {"throttle": "single", "tb": 96, "runner": [0.24, 54], "plenum": [0.18, 110], "airbox": [0.12, 330], "snorkel": [0.06, 80]}
     },
-    "soundTone": {"gain": 0.8, "bright": 1.0, "roar": 0.7, "pulse": 0.001, "noise": 0.25, "intake": 8, "lope": 0.65, "idleMap": 0.55},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 0.8, "bright": 1.0, "intake": 8, "lope": 0.65, "idleMap": 0.55},
     "afterfire": {"fuel": "carb", "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.52, 1.88, 1.46, 1.0],
     "finalDrive": 3.73,
@@ -680,8 +662,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.42, 49], "primaryLens": [0.34, 0.38, 0.46, 0.52, 0.36, 0.54, 0.44, 0.4], "dump": [0.6, 70], "cross": [0.2, 70]},
       "intake": {"throttle": "single", "tb": 94, "runner": [0.24, 52], "plenum": [0.18, 110], "airbox": [0.12, 330], "snorkel": [0.06, 80]}
     },
-    "soundTone": {"gain": 0.8, "bright": 1.0, "roar": 0.7, "pulse": 0.001, "noise": 0.25, "intake": 8, "lope": 0.75, "idleMap": 0.55},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 0.8, "bright": 1.0, "intake": 8, "lope": 0.75, "idleMap": 0.55},
     "afterfire": {"fuel": "carb", "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.52, 1.88, 1.46, 1.0],
     "finalDrive": 3.73,
@@ -716,8 +697,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.4, 45], "primaryLens": [0.336, 0.368, 0.432, 0.464, 0.48, 0.504, 0.36, 0.4], "cross": [0.28, 66], "dump": [0.6, 70]},
       "intake": {"throttle": "single", "tb": 90, "runner": [0.28, 50], "plenum": [0.35, 90], "duct": [0.9, 75], "airbox": [0.3, 180], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.9, "roar": 0.6, "pulse": 0.001, "noise": 0.25, "intake": 2, "lope": 0.12},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.9, "intake": 2, "lope": 0.12},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.84, 1.55, 1.0, 0.7],
     "finalDrive": 3.27,
@@ -752,8 +732,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.45, 50], "primaryLens": [0.38, 0.43, 0.5, 0.54, 0.4, 0.56, 0.48, 0.42], "cross": [0.15, 76], "dump": [0.4, 78]},
       "intake": {"throttle": "single", "tb": 90, "runner": [0.24, 54], "plenum": [0.35, 90], "duct": [0.9, 75], "airbox": [0.3, 180], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.9, "roar": 0.65, "pulse": 0.001, "noise": 0.25, "intake": 3, "lope": 0.2},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.9, "intake": 3, "lope": 0.2},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.84, 1.55, 1.0, 0.7],
     "finalDrive": 3.27,
@@ -788,8 +767,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.42, 45], "primaryLens": [0.353, 0.386, 0.454, 0.487, 0.504, 0.529, 0.378, 0.42], "cross": [0.28, 65], "dump": [0.6, 68]},
       "intake": {"throttle": "single", "tb": 80, "runner": [0.3, 50], "plenum": [0.35, 90], "duct": [0.9, 75], "airbox": [0.3, 180], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.9, "roar": 0.6, "pulse": 0.001, "noise": 0.25, "intake": 2.5, "lope": 0.15},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.9, "intake": 2.5, "lope": 0.15},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.84, 1.55, 1.0, 0.7],
     "finalDrive": 3.27,
@@ -824,8 +802,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.36, 40], "primaryLens": [0.302, 0.331, 0.389, 0.418, 0.432, 0.454, 0.324, 0.36], "cross": [0.28, 59], "dump": [0.6, 62]},
       "intake": {"throttle": "single", "tb": 78, "runner": [0.35, 43], "plenum": [0.35, 90], "duct": [0.9, 75], "airbox": [0.3, 180], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 0.9, "roar": 0.55, "pulse": 0.001, "noise": 0.25, "intake": 2, "lope": 0.1},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 0.9, "intake": 2, "lope": 0.1},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.84, 1.55, 1.0, 0.7],
     "finalDrive": 3.27,
@@ -861,8 +838,7 @@
       "intake": {"throttle": "single", "tb": 88, "runner": [0.22, 50.2], "plenum": [0.3, 95], "duct": [0.8, 70], "airbox": [0.25, 200], "snorkel": [0.2, 75]},
       "blower": {"ratio": 2.05, "lobes": 5, "gain": 0.7}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.2, "roar": 0.45, "pulse": 0.0008, "noise": 0.28, "lope": 0.15},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.05, "bright": 1.2, "lope": 0.15},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.25, "limiter": "ignition", "shiftCut": "ignition"},
     "gears": [-3.0, 0, 2.9, 1.95, 1.45, 1.12, 0.9],
     "finalDrive": 3.9,
@@ -898,8 +874,7 @@
       "intake": {"throttle": "single", "tb": 88, "runner": [0.22, 50.2], "plenum": [0.3, 95], "duct": [0.8, 70], "airbox": [0.25, 200], "snorkel": [0.2, 75]},
       "blower": {"ratio": 2.1, "lobes": 3, "gain": 0.35}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.2, "roar": 0.45, "pulse": 0.0008, "noise": 0.28},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.05, "bright": 1.2},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.0, 0, 2.9, 1.95, 1.45, 1.12, 0.9],
     "finalDrive": 3.9,
@@ -935,8 +910,7 @@
       "intake": {"throttle": "single", "tb": 88, "runner": [0.22, 50.2], "plenum": [0.3, 95], "duct": [0.8, 70], "airbox": [0.25, 200], "snorkel": [0.2, 75]},
       "blower": {"ratio": 2.1, "lobes": 3, "gain": 0.45}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.2, "roar": 0.45, "pulse": 0.0008, "noise": 0.28},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.05, "bright": 1.2},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.25, "limiter": "ignition", "shiftCut": "ignition"},
     "gears": [-3.0, 0, 2.9, 1.95, 1.45, 1.12, 0.9],
     "finalDrive": 3.9,
@@ -971,8 +945,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.45, 42], "primaryLens": [0.4, 0.46, 0.5, 0.43, 0.48, 0.52, 0.41, 0.47], "cross": [0.12, 62], "dump": [0.4, 66]},
       "intake": {"throttle": "single", "tb": 90, "runner": [0.24, 46], "plenum": [0.3, 110], "duct": [0.9, 75], "airbox": [0.3, 180], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.15, "roar": 0.55, "pulse": 0.001, "noise": 0.25, "intake": 3.5},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.15, "intake": 3.5},
     "afterfire": {"fuel": "di", "overrunFuel": 0.15, "cutDelay": 0.15, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.84, 1.55, 1.0, 0.7],
     "finalDrive": 3.27,
@@ -1007,8 +980,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.5, 43], "primaryLens": [0.42, 0.5, 0.56, 0.6, 0.46, 0.62, 0.52, 0.44], "cross": [0.12, 64], "dump": [0.4, 66]},
       "intake": {"throttle": "single", "tb": 80, "runner": [0.3, 46], "plenum": [0.35, 90], "duct": [0.9, 75], "airbox": [0.3, 180], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.05, "roar": 0.65, "pulse": 0.001, "noise": 0.25, "intake": 3, "lope": 0.08},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.05, "intake": 3, "lope": 0.08},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.3, "cutDelay": 0.12, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.84, 1.55, 1.0, 0.7],
     "finalDrive": 3.27,
@@ -1043,8 +1015,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.48, 48], "primaryLens": [0.4, 0.47, 0.54, 0.6, 0.44, 0.62, 0.5, 0.42], "cross": [0.16, 72], "dump": [0.4, 76]},
       "intake": {"throttle": "single", "tb": 96, "runner": [0.3, 52], "plenum": [0.35, 90], "duct": [0.9, 75], "airbox": [0.3, 180], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.05, "roar": 0.7, "pulse": 0.001, "noise": 0.25, "intake": 3.5, "lope": 0.1},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.05, "intake": 3.5, "lope": 0.1},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.35, "cutDelay": 0.12, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.3, 0, 2.84, 1.55, 1.0, 0.7],
     "finalDrive": 3.27,
@@ -1084,8 +1055,7 @@
       "manifold": {"layout": "3-1x2-turbo", "primary": [0.4, 48], "primaryLens": [0.32, 0.38, 0.44, 0.48, 0.34, 0.5, 0.42, 0.36], "dump": [0.45, 80]},
       "intake": {"throttle": "single", "tb": 75, "runner": [0.22, 43.0], "plenum": [0.3, 95], "duct": [0.8, 70], "airbox": [0.25, 200], "snorkel": [0.2, 75]}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.2, "roar": 0.45, "pulse": 0.0008, "noise": 0.28, "turbo": 0.6, "lope": 0.12},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.05, "bright": 1.2, "turbo": 0.6, "lope": 0.12},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.25, "limiter": "ignition", "shiftCut": "ignition"},
     "gears": [-3.0, 0, 2.9, 1.95, 1.45, 1.12, 0.9],
     "finalDrive": 3.9,
@@ -1120,7 +1090,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.5, 41], "primaryLens": [0.47, 0.486, 0.502, 0.526, 0.514, 0.534, 0.49, 0.51, 0.522, 0.478], "dump": [0.35, 66]},
       "intake": {"throttle": "single", "tb": 82, "runner": [0.24, 45], "plenum": [0.3, 110], "airbox": [0.2, 240], "snorkel": [0.15, 85]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.2, "roar": 0.55, "pulse": 0.0011, "noise": 0.3, "intake": 3.5, "lope": 0},
+    "soundTone": {"gain": 1.0, "bright": 1.2, "intake": 3.5, "lope": 0},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.35, "cutDelay": 0.12, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.9, 0, 2.66, 1.78, 1.3, 1.0, 0.8],
     "finalDrive": 3.07,
@@ -1155,7 +1125,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.7, 46], "primaryLens": [0.662, 0.686, 0.702, 0.734, 0.718, 0.75, 0.678, 0.71, 0.726, 0.67], "dump": [0.3, 76]},
       "intake": {"throttle": "itb", "tb": 50, "runner": [0.24, 50], "plenum": [0.1, 120], "airbox": [0.15, 280], "snorkel": [0.15, 85]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.05, "roar": 0.7, "pulse": 0.0011, "noise": 0.3, "intake": 3.5, "lope": 0.05},
+    "soundTone": {"gain": 1.0, "bright": 1.05, "intake": 3.5, "lope": 0.05},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.35, "cutDelay": 0.12, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.9, 0, 2.66, 1.78, 1.3, 1.0, 0.8],
     "finalDrive": 3.07,
@@ -1191,8 +1161,7 @@
       "intake": {"throttle": "itb", "tb": 40, "runner": [0.16, 40], "plenum": [0.06, 80], "airbox": [0.12, 240], "snorkel": [0.06, 80]},
       "gearDrive": 0.4
     },
-    "soundTone": {"gain": 1.35, "bright": 1.1, "roar": 0.5, "pulse": 0.0008, "noise": 0.24, "intake": 6, "lope": 0.12},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.35, "bright": 1.1, "intake": 6, "lope": 0.12},
     "afterfire": {"fuel": "carb", "overrunFuel": 0.2, "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.9, 0, 2.3, 1.6, 1.2, 0.95, 0.8],
     "finalDrive": 4.1,
@@ -1227,8 +1196,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.5, 42], "primaryLens": [0.475, 0.498, 0.523, 0.538, 0.487, 0.531, 0.507, 0.546, 0.483, 0.515, 0.534, 0.494], "dump": [0.4, 68]},
       "intake": {"throttle": "single", "tb": 95, "runner": [0.26, 46], "plenum": [0.3, 110], "airbox": [0.2, 260], "snorkel": [0.12, 80]}
     },
-    "soundTone": {"gain": 1.35, "bright": 1.15, "roar": 0.5, "pulse": 0.0008, "noise": 0.24, "intake": 3},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.35, "bright": 1.15, "intake": 3},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.35, "cutDelay": 0.12, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.9, 0, 2.3, 1.6, 1.2, 0.95, 0.8],
     "finalDrive": 4.1,
@@ -1263,8 +1231,7 @@
       "manifold": {"layout": "3-1x2", "primary": [0.4, 40], "primaryLens": [0.371, 0.387, 0.407, 0.423, 0.379, 0.415, 0.395, 0.431, 0.367, 0.403, 0.419, 0.383], "dump": [0.5, 62]},
       "intake": {"throttle": "single", "tb": 80, "runner": [0.35, 42], "plenum": [0.35, 95], "airbox": [0.2, 260], "snorkel": [0.12, 80]}
     },
-    "soundTone": {"gain": 1.35, "bright": 1.05, "roar": 0.5, "pulse": 0.0008, "noise": 0.24, "intake": 2.5},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.35, "bright": 1.05, "intake": 2.5},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.2, "cutDelay": 0.15, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.9, 0, 2.3, 1.6, 1.2, 0.95, 0.8],
     "finalDrive": 4.1,
@@ -1299,8 +1266,7 @@
       "manifold": {"layout": "3-1x2-turbo", "primary": [0.25, 38], "primaryLens": [0.232, 0.244, 0.26, 0.272, 0.24, 0.264, 0.252, 0.276, 0.228, 0.256, 0.268, 0.248], "dump": [0.5, 64]},
       "intake": {"throttle": "single", "tb": 76, "runner": [0.25, 40], "plenum": [0.4, 95], "airbox": [0.3, 190], "snorkel": [0.3, 70], "duct": [1.2, 65]}
     },
-    "soundTone": {"gain": 1.35, "bright": 0.95, "roar": 0.4, "pulse": 0.0008, "noise": 0.24, "intake": 1.2, "turbo": 0.35},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.35, "bright": 0.95, "intake": 1.2, "turbo": 0.35},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.9, 0, 2.3, 1.6, 1.2, 0.95, 0.8],
     "finalDrive": 4.1,
@@ -1340,8 +1306,7 @@
       "manifold": {"layout": "3-1x2-turbo", "primary": [0.25, 38], "primaryLens": [0.232, 0.244, 0.26, 0.272, 0.24, 0.264, 0.252, 0.276, 0.228, 0.256, 0.268, 0.248], "dump": [0.5, 72]},
       "intake": {"throttle": "single", "tb": 76, "runner": [0.25, 40], "plenum": [0.4, 95], "airbox": [0.3, 190], "snorkel": [0.3, 70], "duct": [1.2, 65]}
     },
-    "soundTone": {"gain": 1.35, "bright": 0.95, "roar": 0.4, "pulse": 0.0008, "noise": 0.24, "intake": 1.2, "turbo": 0.35},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.35, "bright": 0.95, "intake": 1.2, "turbo": 0.35},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.3, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-2.9, 0, 2.3, 1.6, 1.2, 0.95, 0.8],
     "finalDrive": 4.1,
@@ -1386,8 +1351,7 @@
       "manifold": {"layout": "3-1x2-turbo", "primary": [0.22, 42], "primaryLens": [0.19, 0.23, 0.26, 0.21, 0.24, 0.18], "dump": [0.45, 70]},
       "intake": {"throttle": "single", "tb": 78, "runner": [0.24, 44], "plenum": [0.3, 105], "duct": [1.0, 72], "airbox": [0.3, 200], "snorkel": [0.25, 75]}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.1, "roar": 0.4, "pulse": 0.0009, "noise": 0.3},
-    "detail": {"jet": 0.6},
+    "soundTone": {"gain": 1.05, "bright": 1.1},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.2, "cutDelay": 0.15, "limiter": "ignition", "shiftCut": "fuel"},
     "gears": [-3.1, 0, 3.0, 1.9, 1.35, 1.05, 0.84],
     "finalDrive": 3.9,
@@ -1413,7 +1377,7 @@
       "manifold": {"layout": "4-1", "primary": [0.35, 45], "dump": [0.5, 62]},
       "intake": {"throttle": "single", "tb": 76, "runner": [0.4, 44], "plenum": [0.3, 95], "duct": [1.0, 65], "airbox": [0.3, 170], "snorkel": [0.25, 70]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.1, "roar": 0.32, "pulse": 0.0009, "noise": 0.3, "intake": 1.6},
+    "soundTone": {"gain": 1.0, "bright": 1.1, "intake": 1.6},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0.4, "cutDelay": 0.2, "limiter": "fuel", "shiftCut": "fuel"},
     "gears": [-3.5, 0, 3.48, 2.02, 1.39, 1.0, 0.72],
     "finalDrive": 4.1,
@@ -1449,8 +1413,8 @@
       "manifold": {"layout": "3-1x2", "primary": [0.6, 46], "primaryLens": [0.52, 0.74], "dump": [0.3, 52]},
       "intake": {"throttle": "itb", "tb": 54, "runner": [0.12, 48], "plenum": [0.1, 90], "airbox": [0.22, 190], "snorkel": [0.12, 75]}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.1, "roar": 0.45, "pulse": 0.0013, "noise": 0.3, "intake": 3},
-    "detail": {"intake": 0.4, "airbox": 1.2, "mech": 2.6, "mechTone": 1.1, "chain": 0.8, "jet": 0.4},
+    "soundTone": {"gain": 1.05, "bright": 1.1, "intake": 3},
+    "detail": {"intake": 0.4, "airbox": 1.2, "mech": 2.6, "mechTone": 1.1, "chain": 0.8, "jet": 0.4, "plenum": 0, "exhaust": 1},
     "afterfire": {"fuel": "mpi", "cutDelay": 0.15, "limiter": "ignition", "shiftCut": "fuel", "overrunFuel": 0.3},
     "gears": [-3, 0, 2.47, 1.76, 1.35, 1.09, 0.96, 0.88],
     "finalDrive": 4.9,
@@ -1486,8 +1450,8 @@
       "manifold": {"layout": "3-1x2", "primary": [0.6, 50], "primaryLens": [0.52, 0.74], "dump": [0.3, 56]},
       "intake": {"throttle": "itb", "tb": 60, "runner": [0.12, 48], "plenum": [0.1, 90], "airbox": [0.22, 190], "snorkel": [0.12, 75]}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.1, "roar": 0.45, "pulse": 0.0013, "noise": 0.3, "intake": 3},
-    "detail": {"intake": 0.4, "airbox": 1.2, "mech": 2.8, "mechTone": 1.1, "chain": 0.8, "jet": 0.4},
+    "soundTone": {"gain": 1.05, "bright": 1.1, "intake": 3},
+    "detail": {"intake": 0.4, "airbox": 1.2, "mech": 2.8, "mechTone": 1.1, "chain": 0.8, "jet": 0.4, "plenum": 0, "exhaust": 1},
     "afterfire": {"fuel": "mpi", "cutDelay": 0.15, "limiter": "ignition", "shiftCut": "fuel", "overrunFuel": 0.3},
     "gears": [-3, 0, 2.47, 1.76, 1.35, 1.09, 0.96, 0.88],
     "finalDrive": 4.9,
@@ -1523,8 +1487,8 @@
       "manifold": {"layout": "3-1x2", "primary": [0.6, 52], "primaryLens": [0.52, 0.74], "dump": [0.3, 58]},
       "intake": {"throttle": "itb", "tb": 60, "runner": [0.12, 48], "plenum": [0.1, 90], "airbox": [0.22, 190], "snorkel": [0.12, 75]}
     },
-    "soundTone": {"gain": 1.05, "bright": 1.1, "roar": 0.45, "pulse": 0.0013, "noise": 0.3, "intake": 3},
-    "detail": {"intake": 0.4, "airbox": 1.2, "mech": 2.4, "mechTone": 1.1, "chain": 0.8, "jet": 0.4},
+    "soundTone": {"gain": 1.05, "bright": 1.1, "intake": 3},
+    "detail": {"intake": 0.4, "airbox": 1.2, "mech": 2.4, "mechTone": 1.1, "chain": 0.8, "jet": 0.4, "plenum": 0, "exhaust": 1},
     "afterfire": {"fuel": "mpi", "cutDelay": 0.15, "limiter": "ignition", "shiftCut": "fuel", "overrunFuel": 0.3},
     "gears": [-3, 0, 2.47, 1.76, 1.35, 1.09, 0.96, 0.88],
     "finalDrive": 4.9,
@@ -1559,8 +1523,8 @@
       "manifold": {"layout": "4-2-1", "primary": [0.45, 39], "primaryLens": [0.38, 0.48, 0.5, 0.41], "secondary": [0.3, 48], "dump": [0.3, 58]},
       "intake": {"throttle": "itb", "tb": 44, "runner": [0.14, 44], "plenum": [0.15, 70], "airbox": [0.25, 170], "snorkel": [0.12, 55]}
     },
-    "soundTone": {"gain": 1.0, "bright": 1.2, "roar": 0.22, "pulse": 0.0007, "noise": 0.28, "intake": 3.5},
-    "detail": {"intake": 0.45, "airbox": 1.2, "mech": 2.2, "mechTone": 1.2, "chain": 1, "uneven": 1.6, "jet": 0.6},
+    "soundTone": {"gain": 1.0, "bright": 1.2, "intake": 3.5},
+    "detail": {"intake": 0.45, "airbox": 1.2, "mech": 2.2, "mechTone": 1.2, "chain": 1, "uneven": 1.6, "jet": 0.6, "plenum": 0, "exhaust": 1},
     "afterfire": {"fuel": "mpi", "overrunFuel": 0, "cutDelay": 0.2, "limiter": "ignition", "shiftCut": "fuel"},
     "gears": [-3.0, 0, 2.73, 1.95, 1.6, 1.38, 1.22],
     "finalDrive": 4.6,

@@ -76,6 +76,17 @@ figure is given, the shape of the torque curve) is an estimate. Engines without 
 | Volkswagen Golf R32 (2007) | `vp_vw_golf_07` | 3.2 narrow-angle V6, German all-wheel-drive hatchback | new |
 | Volkswagen Scirocco (1988) | `vp_vw_scirocco_88` | 1.8 16-valve inline-four, German front-drive coupe | new |
 
+## The exhaust lines
+
+Most vehicles use RenewedEngine's own lines, or those of 0.1.0. Three have a new one. No complete factory drawing of these exhausts was found: the lengths are
+estimates, corrected by ear.
+
+| Vehicle | Line | What was found |
+|---|---|---|
+| Datsun 280Z (1975) | `s30-coupe-stock` | 2-inch pipe, some 1.7 m from the resonator to the tip ([1](https://zcardepot.com/products/exhaust-pipe-muffler-system-280z-75-78), [2](https://www.thezstore.com/page/TZS/PROD/classic19i/15-6034)) |
+| Mazda RX-7 (1995) | `fd-coupe-stock` | 64 mm main pipe, from a seller ([1](https://vividracing.com/tomei-extreme-muffler-kit-titanium-mazda-rx7-19922002-p-153665701.html)) |
+| Mazda RX-8 (2006) | `se3p-coupe-stock` | |
+
 ## Where the choice is a guess
 
 - **Chevrolet Impala (1964), Malibu, Bel Air**: the game does not name the engine. The version was chosen from its power figure.

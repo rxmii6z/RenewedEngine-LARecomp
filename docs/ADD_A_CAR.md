@@ -42,49 +42,74 @@ The families: `i4`, `i6`, `v6`, `v8`, `v8-high` (high-revving, already sharp fro
 with `-turbo` (`i4`, `i6`, `v6`, `v8`, `v12`), `supercharged`, `supercharged-i4`, `rotary`, `rotary-turbo`, `bike`, `diesel`. If the
 engine is not in front, add the car to a list of `places` too.
 
-The next two steps are only for a car that should not sound like its family.
+The next step is only for a car that should not sound like its family.
 
-## 4. Its own exhausts (optional)
-
-`<car>+l<level>_t<tailpipe>` is the same car with an exhaust of the garage: performance level 0 to 2, tailpipe model 0 to 5.
-
-```json
-"vp_vw_golf_83+l2_t0": {
-  "engine": "real-i4-2.4-twin-cam-coupe",
-  "line": {"pipeScale": 1.1, "tipScale": 1.3},
-  "set": {"voice": {"level": -1}}
-}
-```
-
-`line` changes the exhaust's pipes and mufflers, `set` replaces values of the engine's sheet. A tailpipe that is not there sounds
-like the stock one at the same level. A level that is not there sounds like the stock car.
-
-## 5. Its own parts (optional)
+## 4. Its own parts (optional)
 
 In `parts.json`, under the car's name: `exhaust`, `headers`, `intake`, `engine`, `chip` and `turbo`, each with level 1 then level 2,
-and `tail` with the five tailpipes. This list replaces the family's.
+and `tail` with the five tailpipes. This list replaces the family's. With `"base": "<family>"`, what it does not say comes from that family.
 
 ```json
 "vp_vw_golf_83": {
-  "many": {"from": 2, "level": -0.45, "idleLevel": -0.8},
   "intake": [
-    {"add": {"detail": {"intake": 1.7}}},
-    {"add": {"detail": {"intake": 2.6}}, "scale": {"acoustics": {"intake": {"tb": 1.12}}}}
+    {"set": {"acoustics": {"intake": {"filter": "cone"}}}},
+    {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.12}}}}
   ]
 }
 ```
 
 - `scale` multiplies the numbers of the engine's sheet, `set` replaces them, `add` adds to them. They apply in that order.
-- `line` frees the exhaust: the fields of a change of the stock line (`pipeScale`, `drop`, `mufflerType`...).
-- `many`: how many decibels to add for each level fitted (the exhaust does not count) past the first `from`.
+- `line` changes the exhaust:
+  - `drop`: what a pipe replaces, among `cat`, `res` and `premuffler` (the silencers before the last one);
+  - `pipeScale` and `tipScale` multiply the diameters of the pipes and of the tips, and `tips` `{"n": 2}` asks for at least two tips;
+  - `catScale`, `resScale` and `mufflerScale` `[length, diameter]` multiply the sizes of the catalytic converters, the resonators and the silencers;
+  - `mufflerType`: `chambered`, `turbo` or `straight`, from the most closed to the freest. A silencer that is freer already stays as it is;
+  - `wool`: the packing of the `straight` silencers, on a rotary only. It takes the high notes around 2.5 kHz first: on a race exhaust, it soon sounds muffled.
+- Two parts that change the same size do not add up. The one that goes further from stock counts, as one part takes the place of the other on the car.
 - `headers`, in a level of `turbo`: the changes made on top of it with the stock headers, then with level 1. Needed when the turbo
   sets a manifold of its own, or the headers are not heard with it.
 - A part that is not there changes nothing.
+- Change the sizes that the real part changes: a filter, a throttle, a pipe. On a rotary, `acoustics` also has `ports`, `spark` and `intake.pedal`
+  ([data format](https://github.com/rxmii6z/RenewedEngine/blob/main/docs/DATA_FORMAT.md)). No tone curve ([why](FIX_A_SOUND.md)).
 
 Give the headers slightly different lengths (`primaryLens`), as real ones have. All equal, every cylinder sounds the same, and a
 four-cylinder is heard as a single one turning twice as fast: a moped.
 
 The 240SX is the example to copy.
+
+## 5. Its level, its exhaust and its small settings (optional)
+
+A car's entry can also change its engine's sheet, as the 280Z's does:
+
+```json
+"vp_dsn_280z_75": {
+  "engine": "real-i6-2.8-sport-coupe",
+  "exhaust": "s30-coupe-stock",
+  "set": {"voice": {"level": 0.4, "idleLevel": 6.7}, "detail": {"steep": 0.3}}
+}
+```
+
+- `voice.level` and `voice.idleLevel` (dB) bring the car, and its idle, to the loudness of the others. Compare the `pull` and `idle` that `PartsTest` prints
+  with those of a similar car.
+- `exhaust`: a line of `exhausts.json`, RenewedEngine's or your own. Give yours a name that RenewedEngine does not use:
+
+  ```json
+  "s30-coupe-stock": {
+    "name": "Stock line of a short coupe: one pipe, a resonator under the floor, a silencer at the very back, one tip",
+    "line": [{"k": "pipe", "len": 1.0, "d": 55}, {"k": "res", "len": 0.35, "d": 95}, {"k": "pipe", "len": 0.8, "d": 55},
+             {"k": "muffler", "len": 0.45, "d": 160, "type": "turbo"}, {"k": "pipe", "len": 0.15, "d": 55}],
+    "tips": {"n": 1, "len": 0.1, "d": 55}
+  }
+  ```
+
+- `detail`: leave it out at first, the usual values suit most cars. `plenum` (0.4), `exhaust` (2), `jet` (0.24) and `steep` (1) are explained in
+  [How it works](HOW_IT_WORKS.md#the-engines). Lower `steep` when a line cracks at high revs and its sizes are right.
+- A rotary has none of those four. Its level is `detail.out` (dB), the same for all its exhausts.
+
+**When it does not sound right, correct a size, never the tone.** No filter and no tone curve (`voice.full`, `voice.idle`): they hide the defect, and it stays.
+[When a car sounds wrong](FIX_A_SOUND.md) lists the usual causes.
+
+Listen at part throttle too, and with the exhausts of the garage: a race exhaust must be rawer than the stock one, and still sound like the same car.
 
 ## 6. Check it
 

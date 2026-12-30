@@ -1,51 +1,50 @@
 {
-  "_readme": "What each part of the garage's PERFORMANCE page does to a car's engine, level 1 then level 2, and 'tail' the five exhausts of the body shop. A car named here has its own list; the others are in 'cars' with their family, a list for one kind of engine (what it does not say comes from its 'base'). 'scale' multiplies the numbers of the engine's sheet, 'set' replaces them, 'add' adds to them (docs/DATA_FORMAT.md in external/RenewedEngine), 'line' frees its exhaust. The game gives power figures, not hardware: the sizes are what such parts usually are, the levels were set by hand and by measuring. The game plays the whistle and blow-off of a turbo bought in the garage, the intake's hiss and the nitrous itself, so soundTone.turbo is 0 there. 'many': dB for each level fitted past the first ones (a tail counts as one; the 240SX's exhausts, entries of vehicles.json, do not count), or a car with everything would be too loud. 'places': where the sounds come from on a car whose engine is not in front (metres right, up and back of its middle).",
+  "_readme": "What each part of the garage's PERFORMANCE page does to a car's engine, level 1 then level 2, and 'tail' the five exhausts of the body shop. A car named here has its own list; the others are in 'cars' with their family, a list for one kind of engine (what it does not say comes from its 'base'). 'scale' multiplies the numbers of the engine's sheet, 'set' replaces them, 'add' adds to them (docs/DATA_FORMAT.md in external/RenewedEngine), 'line' frees its exhaust: 'mufflerScale', 'catScale' and 'resScale' are [length, diameter], 'wool' is the packing of a rotary's straight-through muffler. Two parts that change the same size do not add up: the one that goes further from stock counts. The game gives power figures, not hardware: the sizes are what such parts usually are. There is no tone curve and no level set by hand: only sizes, shapes and settings of the engine (docs/FIX_A_SOUND.md); only the bus, a diesel, keeps two levels. The game plays the whistle and blow-off of a turbo bought in the garage, the intake's hiss and the nitrous itself, so soundTone.turbo is 0 there. 'places': where the sounds come from on a car whose engine is not in front (metres right, up and back of its middle).",
 
   "vp_nsn_240sx_98": {
-    "many": {"from": 2, "level": -0.45, "idleLevel": -0.8},
+    "base": "na",
     "headers": [
-      {"set": {"acoustics": {"manifold": {"layout": "4-2-1", "primary": [0.42, 41], "primaryLens": [0.47, 0.37, 0.4, 0.5], "secondary": [0.4, 48], "dump": [0.4, 57]}}},
-       "add": {"voice": {"full": [0, 0, 0.5, 1, 1, 0.5, 0], "level": 0.2}}},
-      {"set": {"acoustics": {"manifold": {"layout": "4-1", "primary": [0.62, 43], "primaryLens": [0.68, 0.48, 0.54, 0.76], "dump": [0.45, 60]}}},
-       "add": {"voice": {"full": [1, 1.5, 0, 0, 0.5, 0.5, 0], "level": -1.2, "idleLevel": 2.5}}}
+      {"line": {"catScale": [0.5, 1]},
+       "set": {"acoustics": {"manifold": {"layout": "4-2-1", "primary": [0.42, 41], "primaryLens": [0.47, 0.37, 0.4, 0.5], "secondary": [0.4, 48], "dump": [0.4, 57]}}}},
+      {"line": {"drop": ["cat"]},
+       "set": {"acoustics": {"manifold": {"layout": "4-1", "primary": [0.62, 43], "primaryLens": [0.68, 0.48, 0.54, 0.76], "dump": [0.45, 60]}}}}
     ],
     "intake": [
+      {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}},
       {"set": {"acoustics": {"intake": {"filter": "cone"}}},
-       "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}},
-       "add": {"detail": {"intake": 1.7}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "idleLevel": 2.5}}},
-      {"set": {"acoustics": {"intake": {"filter": "cone"}}},
-       "scale": {"acoustics": {"intake": {"tb": 1.12, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}},
-       "add": {"detail": {"intake": 2.6}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "idleLevel": 3.5, "level": -0.3}}}
+       "scale": {"acoustics": {"intake": {"tb": 1.12, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}}
     ],
     "engine": [
       {"set": {"acoustics": {"compression": 10.5, "exCam": 246, "inCam": 246, "lobeSeparation": 109}, "soundTone": {"lope": 0.08}},
-       "scale": {"engineInertia": 0.9, "acoustics": {"intake": {"runner": [1, 1.05]}}},
-       "add": {"voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0}}},
+       "scale": {"engineInertia": 0.9, "acoustics": {"intake": {"runner": [1, 1.05]}}}},
       {"set": {"acoustics": {"compression": 11.5, "exCam": 264, "inCam": 264, "lobeSeparation": 106}, "soundTone": {"lope": 0.2}},
-       "scale": {"engineInertia": 0.75, "acoustics": {"intake": {"tb": 1.08, "runner": [0.9, 1.1]}}},
-       "add": {"voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -1.2, "idleLevel": -1}}}
-    ],
-    "chip": [
-      {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}},
-       "add": {"voice": {"full": [0, 0, 0.3, 0.6, 0.6, 0.3, 0], "liftLevel": 0.8}}},
-      {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}},
-       "add": {"voice": {"full": [0, 0, 0.6, 1.2, 1.2, 0.6, 0], "liftLevel": 1.8}}}
+       "scale": {"engineInertia": 0.75, "acoustics": {"intake": {"tb": 1.08, "runner": [0.9, 1.1]}}}}
     ],
     "turbo": [
-      {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.162, 0.09, 0.117, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.252, 0.14, 0.182, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}],
-       "set": {"turbo": true, "turboSpool": [2800, 1500], "turboBoost": 0.5, "turboSpec": {"inducer": 44, "blades": [6, 6], "valve": "recirc", "piping": 6}, "soundTone": {"turbo": 0}, "acoustics": {"compression": 9, "manifold": {"layout": "4-1-turbo", "primary": [0.3, 40], "primaryLens": [0.36, 0.2, 0.26, 0.42], "uppipe": [0.2, 48], "dump": [0.5, 64]}}},
-       "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -2.4, "idleLevel": -5.5}}},
-      {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.225, 0.144, 0.167, 0.252]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.35, 0.224, 0.259, 0.392]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}],
-       "set": {"turbo": true, "turboSpool": [3300, 1700], "turboBoost": 1.0, "turboSpec": {"inducer": 54, "blades": [6, 6], "valve": "recirc", "piping": 9, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"compression": 8.8, "manifold": {"layout": "4-1-turbo", "primary": [0.4, 42], "primaryLens": [0.5, 0.32, 0.37, 0.56], "uppipe": [0.25, 52], "dump": [0.5, 72]}}},
-       "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -3.0, "idleLevel": -4.5}}}
+      {"set": {"turbo": true, "turboSpool": [2800, 1500], "turboBoost": 0.5, "turboSpec": {"inducer": 44, "blades": [6, 6], "valve": "recirc", "piping": 6}, "soundTone": {"turbo": 0}, "acoustics": {"compression": 9, "manifold": {"layout": "4-1-turbo", "primary": [0.3, 40], "primaryLens": [0.36, 0.2, 0.26, 0.42], "uppipe": [0.2, 48], "dump": [0.5, 64]}}},
+       "headers": [
+          {"set": {"acoustics": {"manifold": {"primaryLens": [0.162, 0.09, 0.117, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+          {"set": {"acoustics": {"manifold": {"primaryLens": [0.252, 0.14, 0.182, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]},
+      {"set": {"turbo": true, "turboSpool": [3300, 1700], "turboBoost": 1, "turboSpec": {"inducer": 54, "blades": [6, 6], "valve": "recirc", "piping": 9, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"compression": 8.8, "manifold": {"layout": "4-1-turbo", "primary": [0.4, 42], "primaryLens": [0.5, 0.32, 0.37, 0.56], "uppipe": [0.25, 52], "dump": [0.5, 72]}}},
+       "headers": [
+          {"set": {"acoustics": {"manifold": {"primaryLens": [0.225, 0.144, 0.167, 0.252]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+          {"set": {"acoustics": {"manifold": {"primaryLens": [0.35, 0.224, 0.259, 0.392]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]}
     ]
+  },
+
+  "vp_frd_cobra_04": {
+    "base": "v10"
+  },
+
+  "vp_mzd_rx8_06": {
+    "base": "rotary"
   },
 
   "cars": {
     "vp_am_vantage_07": "v8-high",
     "vp_aud_r8_08": "v8-high",
     "vp_aud_rs4_07": "v8-high",
-    "vp_buk_grandnational_87": "v6-turbo",
+    "vp_buk_grandnational_87": "v6-turbo-single",
     "vp_chv_camaro_06": "v8",
     "vp_chv_camaross_69": "v8-carb",
     "vp_chv_cobalt_05": "supercharged-i4",
@@ -110,499 +109,356 @@
   },
 
   "places": {
-    "mid": {"cars": ["vp_aud_r8_08", "vp_frd_gt_06", "vp_lam_gallardo_06", "vp_lam_miura_71", "vp_lam_murcielago_06", "vp_sln_s7_06"], "exhaust": [0.35, -0.15, 2.1], "intake": [0, 0.4, 0.7], "engine": [0, 0.1, 1.0]},
+    "mid": {"cars": ["vp_aud_r8_08", "vp_frd_gt_06", "vp_lam_gallardo_06", "vp_lam_miura_71", "vp_lam_murcielago_06", "vp_sln_s7_06"], "exhaust": [0.35, -0.15, 2.1], "intake": [0, 0.4, 0.7], "engine": [0, 0.1, 1]},
     "bike": {"cars": ["vp_duc_monster_s4r_07", "vp_duc_999r_06", "vp_kaw_ninja_zx14_06", "vpd_duc_1098_07"], "exhaust": [0.15, 0.1, 0.8], "intake": [0, 0.35, -0.2], "engine": [0, -0.05, -0.05]},
     "bus": {"cars": ["vp_citybus_07"], "exhaust": [0.9, -0.5, 5.5], "intake": [-1, 0.8, 4.8], "engine": [0, -0.2, 4.8]}
   },
 
   "families": {
     "na": {
-      "many": {"from": 2, "level": -0.62, "idleLevel": -0.15},
       "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0}}}
+        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}},
+        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}}
       ],
       "tail": [
-        {"line": {"mufflerType": "straight", "pipeScale": 1.04, "mufflerScale": [0.75, 0.85], "tipScale": 1.25}, "add": {"voice": {"full": [-2, -1, 0, 2, 4, 4, 3], "level": -0.5}}},
-        {"line": {"mufflerType": "turbo", "pipeScale": 1.08, "mufflerScale": [0.9, 1.1], "tips": {"n": 2}}, "add": {"voice": {"full": [2, 3, 2.5, 0.5, 0, -1, -1], "level": -2}}},
-        {"line": {"mufflerType": "turbo", "pipeScale": 1.05, "mufflerScale": [1.1, 1.1], "tipScale": 1.4}, "add": {"voice": {"full": [3, 3, 1, -1, -2, -2, -2], "level": -1.5}}},
-        {"line": {"mufflerType": "straight", "pipeScale": 1.12, "mufflerScale": [0.6, 0.8], "tipScale": 1.6}, "add": {"voice": {"full": [4, 2, 0, 1.5, 2.5, 1, 0], "level": -1.5}}},
-        {"line": {"pipeScale": 1.02, "tipScale": 1.15}, "add": {"voice": {"full": [-1, 0, 1, 2, 2.5, 1, 0], "level": -0.5}}}
+        {"line": {"mufflerType": "straight", "pipeScale": 1.04, "mufflerScale": [0.75, 0.85], "tipScale": 1.25}},
+        {"line": {"mufflerType": "turbo", "pipeScale": 1.08, "mufflerScale": [0.9, 1.1], "tips": {"n": 2}}},
+        {"line": {"mufflerType": "turbo", "pipeScale": 1.05, "mufflerScale": [1.1, 1.1], "tipScale": 1.4}},
+        {"line": {"mufflerType": "straight", "pipeScale": 1.12, "mufflerScale": [0.6, 0.8], "tipScale": 1.6}},
+        {"line": {"pipeScale": 1.02, "tipScale": 1.15}}
       ],
       "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
+        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}},
+        {"set": {"acoustics": {"intake": {"filter": "cone"}}},
+         "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}}
       ],
       "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.05, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -2}, "soundTone": {"lope": 0.08}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 0}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.12, "exCam": 1.11, "inCam": 1.11, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -5}, "soundTone": {"lope": 0.2}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": 0.3}}}
+        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.05, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1, 1.05]}}},
+         "add": {"acoustics": {"lobeSeparation": -2}, "soundTone": {"lope": 0.08}}},
+        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.12, "exCam": 1.11, "inCam": 1.11, "intake": {"runner": [0.9, 1.09]}}},
+         "add": {"acoustics": {"lobeSeparation": -5}, "soundTone": {"lope": 0.2}}}
       ],
       "chip": [
-        {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}}, "add": {"voice": {"full": [0, 0, 0.3, 0.6, 0.6, 0.3, 0], "level": 0, "liftLevel": 0.8}}},
-        {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}}, "add": {"voice": {"full": [0, 0, 0.6, 1.2, 1.2, 0.6, 0], "level": 0, "liftLevel": 1.8}}}
+        {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}},
+         "scale": {"turboBoost": 1.12}},
+        {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}},
+         "scale": {"turboBoost": 1.25}}
       ]
     },
     "i4": {
       "base": "na",
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.4, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 2.2}}}
-      ],
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.47, 0.37, 0.4, 0.5], "layout": "4-2-1", "secondary": [0.4, 48]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.68, 0.48, 0.54, 0.76], "layout": "4-1"}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 3.4}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.47, 0.37, 0.4, 0.5], "layout": "4-2-1", "secondary": [0.4, 48]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.68, 0.48, 0.54, 0.76], "layout": "4-1"}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ],
       "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.162, 0.09, 0.117, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.252, 0.14, 0.182, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 44, "blades": [6, 6], "valve": "recirc", "piping": 6}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "4-1-turbo", "primaryLens": [0.36, 0.2, 0.26, 0.42], "uppipe": [0.2, 48]}}}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -1.5, "idleLevel": -5.8}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.225, 0.144, 0.167, 0.252]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.35, 0.224, 0.259, 0.392]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 54, "blades": [6, 6], "valve": "recirc", "piping": 9, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "4-1-turbo", "primaryLens": [0.5, 0.32, 0.37, 0.56], "uppipe": [0.25, 52]}}}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -2, "idleLevel": -5.7}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 2.6}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.05, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -2}, "soundTone": {"lope": 0.08}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 0}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.12, "exCam": 1.11, "inCam": 1.11, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -5}, "soundTone": {"lope": 0.2}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -3.2}}}
-      ],
-      "many": {"from": 2, "level": -0.62, "idleLevel": -0.44}
+        {"set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 44, "blades": [6, 6], "valve": "recirc", "piping": 6}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "4-1-turbo", "primaryLens": [0.36, 0.2, 0.26, 0.42], "uppipe": [0.2, 48]}}},
+         "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.162, 0.09, 0.117, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.252, 0.14, 0.182, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]},
+        {"set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 54, "blades": [6, 6], "valve": "recirc", "piping": 9, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "4-1-turbo", "primaryLens": [0.5, 0.32, 0.37, 0.56], "uppipe": [0.25, 52]}}},
+         "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.225, 0.144, 0.167, 0.252]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.35, 0.224, 0.259, 0.392]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]}
+      ]
     },
     "i6": {
       "base": "na",
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.05, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -2}, "soundTone": {"lope": 0.08}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -5.9}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.12, "exCam": 1.11, "inCam": 1.11, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -5}, "soundTone": {"lope": 0.2}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -6.8}}}
-      ],
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.427, 0.493, 0.449, 0.515, 0.471, 0.405]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0.0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.693, 0.781, 0.715, 0.803, 0.748, 0.66]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": -1.6}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.427, 0.493, 0.449, 0.515, 0.471, 0.405]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.693, 0.781, 0.715, 0.803, 0.748, 0.66]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ],
       "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.143, 0.165, 0.129, 0.156, 0.136, 0.172]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.222, 0.257, 0.201, 0.243, 0.211, 0.267]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 40, "blades": [6, 6], "valve": "recirc", "piping": 8}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.317, 0.367, 0.287, 0.347, 0.302, 0.382]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -1.5, "idleLevel": -6.4}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.217, 0.249, 0.199, 0.235, 0.208, 0.258]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.338, 0.387, 0.31, 0.366, 0.324, 0.401]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 48, "blades": [6, 6], "valve": "recirc", "piping": 12, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.483, 0.553, 0.443, 0.523, 0.463, 0.573]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -2, "idleLevel": -4.8}}}
-      ],
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": -1.4}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": -1.4}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 0.8}}}
-      ],
-      "many": {"from": 2, "level": -0.62, "idleLevel": 0.1}
+        {"set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 40, "blades": [6, 6], "valve": "recirc", "piping": 8}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.317, 0.367, 0.287, 0.347, 0.302, 0.382]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.143, 0.165, 0.129, 0.156, 0.136, 0.172]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.222, 0.257, 0.201, 0.243, 0.211, 0.267]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]},
+        {"set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 48, "blades": [6, 6], "valve": "recirc", "piping": 12, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.483, 0.553, 0.443, 0.523, 0.463, 0.573]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.217, 0.249, 0.199, 0.235, 0.208, 0.258]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.338, 0.387, 0.31, 0.366, 0.324, 0.401]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]}
+      ]
     },
     "v6": {
-      "base": "i6",
-      "many": {"from": 2, "level": -0.68, "idleLevel": -0.06},
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": -1.5}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0.7}}}
-      ],
-      "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.143, 0.165, 0.129, 0.156, 0.136, 0.172]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.222, 0.257, 0.201, 0.243, 0.211, 0.267]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 40, "blades": [6, 6], "valve": "recirc", "piping": 8}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.317, 0.367, 0.287, 0.347, 0.302, 0.382]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": 0.0, "idleLevel": 1.6}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.217, 0.249, 0.199, 0.235, 0.208, 0.258]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.338, 0.387, 0.31, 0.366, 0.324, 0.401]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 48, "blades": [6, 6], "valve": "recirc", "piping": 12, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.483, 0.553, 0.443, 0.523, 0.463, 0.573]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": 0, "idleLevel": -0.2}}}
-      ],
-      "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.427, 0.493, 0.449, 0.515, 0.471, 0.405]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.693, 0.781, 0.715, 0.803, 0.748, 0.66]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": -0.3}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.05, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -2}, "soundTone": {"lope": 0.08}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -0.5}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.12, "exCam": 1.11, "inCam": 1.11, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -5}, "soundTone": {"lope": 0.2}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -4.3}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
-      ]
+      "base": "i6"
     },
     "v8": {
       "base": "na",
-      "many": {"from": 2, "level": -0.77, "idleLevel": -0.17},
       "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.22, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0}}}
+        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}},
+        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.22, "tipScale": 1.35}}
       ],
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.5, 0.56, 0.46, 0.6, 0.52, 0.64, 0.48, 0.58]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.78, 0.88, 0.74, 0.94, 0.82, 0.98, 0.76, 0.9]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 1.6}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.5, 0.56, 0.46, 0.6, 0.52, 0.64, 0.48, 0.58]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.78, 0.88, 0.74, 0.94, 0.82, 0.98, 0.76, 0.9]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ],
       "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.05, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -2}, "soundTone": {"lope": 0.12}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -1.6}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.12, "exCam": 1.11, "inCam": 1.11, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -5}, "soundTone": {"lope": 0.3}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -4.6}}}
+        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.05, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1, 1.05]}}},
+         "add": {"acoustics": {"lobeSeparation": -2}, "soundTone": {"lope": 0.12}}},
+        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.12, "exCam": 1.11, "inCam": 1.11, "intake": {"runner": [0.9, 1.09]}}},
+         "add": {"acoustics": {"lobeSeparation": -5}, "soundTone": {"lope": 0.3}}}
       ],
       "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.153, 0.18, 0.126, 0.198, 0.162, 0.207, 0.135, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.238, 0.28, 0.196, 0.308, 0.252, 0.322, 0.21, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 46, "blades": [6, 6], "valve": "recirc", "piping": 10}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.34, 0.4, 0.28, 0.44, 0.36, 0.46, 0.3, 0.42]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -0.7, "idleLevel": -0.6}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.216, 0.252, 0.18, 0.279, 0.225, 0.288, 0.198, 0.261]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.336, 0.392, 0.28, 0.434, 0.35, 0.448, 0.308, 0.406]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 56, "blades": [6, 6], "valve": "recirc", "piping": 15, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.48, 0.56, 0.4, 0.62, 0.5, 0.64, 0.44, 0.58]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -1, "idleLevel": 0.2}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
+        {"set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 46, "blades": [6, 6], "valve": "recirc", "piping": 10}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.34, 0.4, 0.28, 0.44, 0.36, 0.46, 0.3, 0.42]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.153, 0.18, 0.126, 0.198, 0.162, 0.207, 0.135, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.238, 0.28, 0.196, 0.308, 0.252, 0.322, 0.21, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]},
+        {"set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 56, "blades": [6, 6], "valve": "recirc", "piping": 15, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.48, 0.56, 0.4, 0.62, 0.5, 0.64, 0.44, 0.58]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.216, 0.252, 0.18, 0.279, 0.225, 0.288, 0.198, 0.261]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.336, 0.392, 0.28, 0.434, 0.35, 0.448, 0.308, 0.406]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]}
       ]
     },
     "v8-high": {
       "base": "v8",
       "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.02, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -0.5}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.05, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.15}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -0.8}}}
-      ],
-      "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.153, 0.18, 0.126, 0.198, 0.162, 0.207, 0.135, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.238, 0.28, 0.196, 0.308, 0.252, 0.322, 0.21, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 46, "blades": [6, 6], "valve": "recirc", "piping": 10}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.34, 0.4, 0.28, 0.44, 0.36, 0.46, 0.3, 0.42]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -0.7, "idleLevel": -3.3}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.216, 0.252, 0.18, 0.279, 0.225, 0.288, 0.198, 0.261]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.336, 0.392, 0.28, 0.434, 0.35, 0.448, 0.308, 0.406]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 56, "blades": [6, 6], "valve": "recirc", "piping": 15, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.48, 0.56, 0.4, 0.62, 0.5, 0.64, 0.44, 0.58]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": 0, "idleLevel": 0.7}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": -0.9}}}
-      ],
-      "many": {"from": 2, "level": -0.77, "idleLevel": 0.02},
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.22, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0}}}
-      ],
-      "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.5, 0.56, 0.46, 0.6, 0.52, 0.64, 0.48, 0.58]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.78, 0.88, 0.74, 0.94, 0.82, 0.98, 0.76, 0.9]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 0.5}}}
+        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.02, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1, 1.05]}}},
+         "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}}},
+        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.05, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}},
+         "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.15}}}
       ]
     },
     "v8-carb": {
       "base": "v8",
-      "many": {"from": 2, "level": -0.77, "idleLevel": -0.37},
       "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.12}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -0.5}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.08, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.25}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -1.9}}}
+        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1, 1.05]}}},
+         "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.12}}},
+        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.08, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}},
+         "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.25}}}
       ],
       "chip": [
-        {"set": {"afterfire": {"overrunFuel": 0.25, "factory": 0.4}}, "add": {"voice": {"full": [0, 0, 0.3, 0.6, 0.6, 0.3, 0], "level": 0, "liftLevel": 0.8}}},
-        {"set": {"afterfire": {"overrunFuel": 0.45, "factory": 0}}, "add": {"voice": {"full": [0, 0.3, 0.6, 1.2, 1.2, 0.6, 0], "level": 0, "liftLevel": 1.6}}}
-      ],
-      "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.153, 0.18, 0.126, 0.198, 0.162, 0.207, 0.135, 0.189]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.238, 0.28, 0.196, 0.308, 0.252, 0.322, 0.21, 0.294]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 46, "blades": [6, 6], "valve": "recirc", "piping": 10}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.34, 0.4, 0.28, 0.44, 0.36, 0.46, 0.3, 0.42]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -0.7, "idleLevel": -3}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.216, 0.252, 0.18, 0.279, 0.225, 0.288, 0.198, 0.261]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.336, 0.392, 0.28, 0.434, 0.35, 0.448, 0.308, 0.406]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 56, "blades": [6, 6], "valve": "recirc", "piping": 15, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.48, 0.56, 0.4, 0.62, 0.5, 0.64, 0.44, 0.58]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -1, "idleLevel": -0.7}}}
-      ],
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.22, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0}}}
-      ],
-      "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.5, 0.56, 0.46, 0.6, 0.52, 0.64, 0.48, 0.58]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.78, 0.88, 0.74, 0.94, 0.82, 0.98, 0.76, 0.9]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 0.5}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
+        {"set": {"afterfire": {"overrunFuel": 0.25, "factory": 0.4}},
+         "scale": {"turboBoost": 1.12}},
+        {"set": {"afterfire": {"overrunFuel": 0.45, "factory": 0}},
+         "scale": {"turboBoost": 1.25}}
       ]
     },
     "v10": {
       "base": "v8-high",
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.53, 0.554, 0.514, 0.57, 0.538, 0.586, 0.522, 0.562, 0.546, 0.578]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": -0.6}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.76, 0.792, 0.744, 0.816, 0.776, 0.832, 0.752, 0.8, 0.768, 0.824]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 0.5}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.53, 0.554, 0.514, 0.57, 0.538, 0.586, 0.522, 0.562, 0.546, 0.578]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.76, 0.792, 0.744, 0.816, 0.776, 0.832, 0.752, 0.8, 0.768, 0.824]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ],
       "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.161, 0.172, 0.15, 0.179, 0.165, 0.183, 0.154, 0.176, 0.168, 0.158]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.251, 0.267, 0.234, 0.279, 0.256, 0.284, 0.239, 0.273, 0.262, 0.245]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 48, "blades": [6, 6], "valve": "recirc", "piping": 12}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.358, 0.382, 0.334, 0.398, 0.366, 0.406, 0.342, 0.39, 0.374, 0.35]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -1.0, "idleLevel": -9.2}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.227, 0.241, 0.212, 0.252, 0.23, 0.256, 0.22, 0.245, 0.234, 0.223]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.353, 0.375, 0.33, 0.392, 0.358, 0.398, 0.342, 0.381, 0.364, 0.347]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 58, "blades": [6, 6], "valve": "recirc", "piping": 16, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.504, 0.536, 0.472, 0.56, 0.512, 0.568, 0.488, 0.544, 0.52, 0.496]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -0.5, "idleLevel": -7.7}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 0.4}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 0.4}}}
-      ],
-      "many": {"from": 2, "level": -0.77, "idleLevel": 0.39},
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.22, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.02, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -0.5}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.05, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.15}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -2.5}}}
+        {"set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 48, "blades": [6, 6], "valve": "recirc", "piping": 12}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.358, 0.382, 0.334, 0.398, 0.366, 0.406, 0.342, 0.39, 0.374, 0.35]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.161, 0.172, 0.15, 0.179, 0.165, 0.183, 0.154, 0.176, 0.168, 0.158]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.251, 0.267, 0.234, 0.279, 0.256, 0.284, 0.239, 0.273, 0.262, 0.245]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]},
+        {"set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 58, "blades": [6, 6], "valve": "recirc", "piping": 16, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.504, 0.536, 0.472, 0.56, 0.512, 0.568, 0.488, 0.544, 0.52, 0.496]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.227, 0.241, 0.212, 0.252, 0.23, 0.256, 0.22, 0.245, 0.234, 0.223]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.353, 0.375, 0.33, 0.392, 0.358, 0.398, 0.342, 0.381, 0.364, 0.347]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]}
       ]
     },
     "v12": {
       "base": "v8-high",
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.531, 0.555, 0.58, 0.596, 0.539, 0.588, 0.564, 0.604, 0.523, 0.572, 0.592, 0.547]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.729, 0.761, 0.793, 0.817, 0.745, 0.801, 0.769, 0.825, 0.721, 0.777, 0.809, 0.753]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 0.5}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.531, 0.555, 0.58, 0.596, 0.539, 0.588, 0.564, 0.604, 0.523, 0.572, 0.592, 0.547]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.729, 0.761, 0.793, 0.817, 0.745, 0.801, 0.769, 0.825, 0.721, 0.777, 0.809, 0.753]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ],
       "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.154, 0.162, 0.172, 0.18, 0.158, 0.176, 0.165, 0.183, 0.151, 0.169, 0.178, 0.16]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.24, 0.251, 0.268, 0.279, 0.246, 0.274, 0.257, 0.285, 0.234, 0.262, 0.276, 0.248]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 46, "blades": [6, 6], "valve": "recirc", "piping": 12}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.343, 0.359, 0.383, 0.399, 0.351, 0.391, 0.367, 0.407, 0.335, 0.375, 0.395, 0.355]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": -1.2, "idleLevel": -6.5}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primaryLens": [0.216, 0.227, 0.242, 0.252, 0.224, 0.245, 0.231, 0.256, 0.213, 0.234, 0.248, 0.225]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}}, {"set": {"acoustics": {"manifold": {"primaryLens": [0.337, 0.353, 0.376, 0.392, 0.348, 0.381, 0.359, 0.398, 0.331, 0.365, 0.386, 0.351]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 56, "blades": [6, 6], "valve": "recirc", "piping": 16, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.481, 0.505, 0.537, 0.56, 0.497, 0.544, 0.513, 0.569, 0.473, 0.521, 0.552, 0.501]}}, "turboParallel": true}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": -0.5, "idleLevel": -6.2}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.02, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 1.4}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.05, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.15}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": 2.8}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 0.8}}}
-      ],
-      "many": {"from": 2, "level": -0.77, "idleLevel": 0.08},
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.22, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0}}}
+        {"set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 46, "blades": [6, 6], "valve": "recirc", "piping": 12}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.343, 0.359, 0.383, 0.399, 0.351, 0.391, 0.367, 0.407, 0.335, 0.375, 0.395, 0.355]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.154, 0.162, 0.172, 0.18, 0.158, 0.176, 0.165, 0.183, 0.151, 0.169, 0.178, 0.16]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.24, 0.251, 0.268, 0.279, 0.246, 0.274, 0.257, 0.285, 0.234, 0.262, 0.276, 0.248]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]},
+        {"set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 56, "blades": [6, 6], "valve": "recirc", "piping": 16, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "3-1x2-turbo", "primaryLens": [0.481, 0.505, 0.537, 0.56, 0.497, 0.544, 0.513, 0.569, 0.473, 0.521, 0.552, 0.501]}}, "turboParallel": true},
+         "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.216, 0.227, 0.242, 0.252, 0.224, 0.245, 0.231, 0.256, 0.213, 0.234, 0.248, 0.225]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.45, 0.88]}}}},
+            {"set": {"acoustics": {"manifold": {"primaryLens": [0.337, 0.353, 0.376, 0.392, 0.348, 0.381, 0.359, 0.398, 0.331, 0.365, 0.386, 0.351]}}}, "scale": {"acoustics": {"manifold": {"primary": [0.7, 0.95]}}}}]}
       ]
     },
     "turbo": {
       "base": "na",
-      "many": {"from": 2, "level": -0.79, "idleLevel": 0.25},
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 1}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 2.5}}}
-      ],
       "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 0}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.1, "inCam": 1.1, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.12}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": 0.3}}}
+        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1, 1.05]}}},
+         "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}}},
+        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.1, "inCam": 1.1, "intake": {"runner": [0.9, 1.09]}}},
+         "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.12}}}
       ],
       "turbo": [
-        {"scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}, "set": {"soundTone": {"turbo": 0}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5, "idleLevel": -0.5}}},
-        {"scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}}, "set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}}, "add": {"turboSpool": [400, 200], "voice": {"full": [2, 2, 1, 0.5, 0, 0, 0], "level": -1, "idleLevel": -1}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
+        {"set": {"soundTone": {"turbo": 0}},
+         "scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}},
+        {"set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}},
+         "scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}},
+         "add": {"turboSpool": [400, 200]}}
       ]
     },
     "i4-turbo": {
       "base": "turbo",
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 2.5}}}
-      ],
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.36, 0.2, 0.26, 0.42]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.5, 0.32, 0.37, 0.56]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 0.5}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 0.2}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 1.1}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.1, "inCam": 1.1, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.12}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": 0.3}}}
-      ],
-      "many": {"from": 2, "level": -0.79, "idleLevel": 0.38},
-      "turbo": [
-        {"scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}, "set": {"soundTone": {"turbo": 0}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5, "idleLevel": -0.5}}},
-        {"scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}}, "set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}}, "add": {"turboSpool": [400, 200], "voice": {"full": [2, 2, 1, 0.5, 0, 0, 0], "level": -1, "idleLevel": 0.8}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.36, 0.2, 0.26, 0.42]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.5, 0.32, 0.37, 0.56]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ]
     },
     "i6-turbo": {
       "base": "turbo",
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.317, 0.367, 0.287, 0.347, 0.302, 0.382]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 4.4}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.483, 0.553, 0.443, 0.523, 0.463, 0.573]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 3.7}}}
-      ],
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 2.1}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 8.4}}}
-      ],
-      "turbo": [
-        {"scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}, "set": {"soundTone": {"turbo": 0}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5, "idleLevel": 1.0}}},
-        {"scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}}, "set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}}, "add": {"turboSpool": [400, 200], "voice": {"full": [2, 2, 1, 0.5, 0, 0, 0], "level": -1, "idleLevel": 2.2}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 1.4}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.1, "inCam": 1.1, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.12}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": 0.3}}}
-      ],
-      "many": {"from": 2, "level": -0.79, "idleLevel": -0.46},
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.317, 0.367, 0.287, 0.347, 0.302, 0.382]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.483, 0.553, 0.443, 0.523, 0.463, 0.573]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ]
     },
+    "v6-turbo-single": {
+      "base": "v6-turbo"
+    },
     "v6-turbo": {
-      "base": "i6-turbo",
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 1}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 3.6}}}
-      ],
-      "turbo": [
-        {"scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}, "set": {"soundTone": {"turbo": 0}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5, "idleLevel": -0.5}}},
-        {"scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}}, "set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}}, "add": {"turboSpool": [400, 200], "voice": {"full": [2, 2, 1, 0.5, 0, 0, 0], "level": -1, "idleLevel": 0.8}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 1.1}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.1, "inCam": 1.1, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.12}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -3.7}}}
-      ],
-      "many": {"from": 2, "level": -0.79, "idleLevel": -0.18},
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 0.3}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
-      ],
-      "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.317, 0.367, 0.287, 0.347, 0.302, 0.382]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.483, 0.553, 0.443, 0.523, 0.463, 0.573]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 0.5}}}
-      ]
+      "base": "i6-turbo"
     },
     "v8-turbo": {
       "base": "turbo",
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.34, 0.4, 0.28, 0.44, 0.36, 0.46, 0.3, 0.42]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": -1.6}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.48, 0.56, 0.4, 0.62, 0.5, 0.64, 0.44, 0.58]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": -1.1}}}
-      ],
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 1}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 1.2}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -3.3}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.1, "inCam": 1.1, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.12}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -6.7}}}
-      ],
-      "many": {"from": 2, "level": -0.79, "idleLevel": 0.14},
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
-      ],
-      "turbo": [
-        {"scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}, "set": {"soundTone": {"turbo": 0}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5, "idleLevel": -0.5}}},
-        {"scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}}, "set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}}, "add": {"turboSpool": [400, 200], "voice": {"full": [2, 2, 1, 0.5, 0, 0, 0], "level": -1, "idleLevel": -1}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.34, 0.4, 0.28, 0.44, 0.36, 0.46, 0.3, 0.42]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.48, 0.56, 0.4, 0.62, 0.5, 0.64, 0.44, 0.58]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ]
     },
     "v12-turbo": {
       "base": "turbo",
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.343, 0.359, 0.383, 0.399, 0.351, 0.391, 0.367, 0.407, 0.335, 0.375, 0.395, 0.355]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 1.2}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.481, 0.505, 0.537, 0.56, 0.497, 0.544, 0.513, 0.569, 0.473, 0.521, 0.552, 0.501]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 4.2}}}
-      ],
-      "turbo": [
-        {"scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}, "set": {"soundTone": {"turbo": 0}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5, "idleLevel": -0.5}}},
-        {"scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}}, "set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}}, "add": {"turboSpool": [400, 200], "voice": {"full": [2, 2, 1, 0.5, 0, 0, 0], "level": -1, "idleLevel": 0.1}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.045, "inCam": 1.045, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.05}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 0}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.1, "inCam": 1.1, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.12}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -4.9}}}
-      ],
-      "many": {"from": 2, "level": -0.79, "idleLevel": -0.05},
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 1}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 2.5}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.343, 0.359, 0.383, 0.399, 0.351, 0.391, 0.367, 0.407, 0.335, 0.375, 0.395, 0.355]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.481, 0.505, 0.537, 0.56, 0.497, 0.544, 0.513, 0.569, 0.473, 0.521, 0.552, 0.501]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ]
     },
     "supercharged": {
       "base": "v8",
       "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.02, "exCam": 1.04, "inCam": 1.04, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.1}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -0.5}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.04, "exCam": 1.09, "inCam": 1.09, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.2}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -2.5}}}
+        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.02, "exCam": 1.04, "inCam": 1.04, "intake": {"runner": [1, 1.05]}}},
+         "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.1}}},
+        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.04, "exCam": 1.09, "inCam": 1.09, "intake": {"runner": [0.9, 1.09]}}},
+         "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.2}}}
       ],
       "turbo": [
-        {"scale": {"acoustics": {"blower": {"gain": 1.25}}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5}}},
-        {"scale": {"acoustics": {"blower": {"gain": 1.5}}}, "add": {"voice": {"full": [1.5, 1.5, 1, 0.5, 0.3, 0, 0], "level": -0.8}}}
-      ],
-      "many": {"from": 2, "level": -0.77, "idleLevel": 0.05},
-      "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.5, 0.56, 0.46, 0.6, 0.52, 0.64, 0.48, 0.58]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 2.2}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.78, 0.88, 0.74, 0.94, 0.82, 0.98, 0.76, 0.9]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 3.3}}}
-      ],
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.22, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 0}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 1}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
+        {"scale": {"acoustics": {"blower": {"gain": 1.25}}}},
+        {"scale": {"acoustics": {"blower": {"gain": 1.5}}}}
       ]
     },
     "supercharged-i4": {
       "base": "supercharged",
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.12, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": -1.0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.28, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 1.8}}}
-      ],
       "headers": [
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.47, 0.37, 0.4, 0.5], "layout": "4-2-1", "secondary": [0.4, 48]}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1.5, 2, 1.5, 0.5], "level": 0, "idleLevel": 0}}},
-        {"set": {"acoustics": {"manifold": {"primaryLens": [0.68, 0.48, 0.54, 0.76], "layout": "4-1"}}}, "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}, "add": {"voice": {"full": [1, 1.5, 1, 1.5, 2.5, 2, 1], "level": -0.5, "idleLevel": 0.5}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 0.4}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 1.5}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.02, "exCam": 1.04, "inCam": 1.04, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.1}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -0.5}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.04, "exCam": 1.09, "inCam": 1.09, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.2}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -0.2}}}
-      ],
-      "many": {"from": 2, "level": -0.77, "idleLevel": -0.07},
-      "turbo": [
-        {"scale": {"acoustics": {"blower": {"gain": 1.25}}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5}}},
-        {"scale": {"acoustics": {"blower": {"gain": 1.5}}}, "add": {"voice": {"full": [1.5, 1.5, 1, 0.5, 0.3, 0, 0], "level": -0.8}}}
+        {"line": {"catScale": [0.5, 1]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.47, 0.37, 0.4, 0.5], "layout": "4-2-1", "secondary": [0.4, 48]}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.05], "dump": [1, 1.06]}}}},
+        {"line": {"drop": ["cat"]},
+         "set": {"acoustics": {"manifold": {"primaryLens": [0.68, 0.48, 0.54, 0.76], "layout": "4-1"}}},
+         "scale": {"acoustics": {"manifold": {"primary": [1, 1.12], "dump": [1, 1.14]}}}}
       ]
     },
     "rotary": {
-      "many": {"from": 2, "level": -0.62, "idleLevel": -0.6},
+      "base": "na",
       "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 2.3}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.25, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 6.7}}}
+        {"line": {"mufflerType": "straight", "wool": 0.5, "mufflerScale": [0.8, 0.9], "drop": ["premuffler"], "pipeScale": 1.05, "tipScale": 1.1}},
+        {"line": {"mufflerType": "straight", "wool": 0.15, "mufflerScale": [0.6, 0.8], "drop": ["premuffler", "res"], "pipeScale": 1.1, "tipScale": 1.2}}
       ],
       "tail": [
-        {"line": {"mufflerType": "straight", "pipeScale": 1.04, "mufflerScale": [0.75, 0.85], "tipScale": 1.25}, "add": {"voice": {"full": [-2, -1, 0, 2, 4, 4, 3], "level": -0.5}}},
-        {"line": {"mufflerType": "turbo", "pipeScale": 1.08, "mufflerScale": [0.9, 1.1], "tips": {"n": 2}}, "add": {"voice": {"full": [2, 3, 2.5, 0.5, 0, -1, -1], "level": -2}}},
-        {"line": {"mufflerType": "turbo", "pipeScale": 1.05, "mufflerScale": [1.1, 1.1], "tipScale": 1.4}, "add": {"voice": {"full": [3, 3, 1, -1, -2, -2, -2], "level": -1.5}}},
-        {"line": {"mufflerType": "straight", "pipeScale": 1.12, "mufflerScale": [0.6, 0.8], "tipScale": 1.6}, "add": {"voice": {"full": [4, 2, 0, 1.5, 2.5, 1, 0], "level": -1.5}}},
-        {"line": {"pipeScale": 1.02, "tipScale": 1.15}, "add": {"voice": {"full": [-1, 0, 1, 2, 2.5, 1, 0], "level": -0.5}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 2.6}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": -2.3}}}
-      ],
-      "chip": [
-        {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}}, "add": {"voice": {"full": [0, 0, 0.3, 0.6, 0.6, 0.3, 0], "level": 0, "liftLevel": 0.8}}},
-        {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}}, "add": {"voice": {"full": [0, 0, 0.6, 1.2, 1.2, 0.6, 0], "level": 0, "liftLevel": 1.8}}}
+        {"line": {"mufflerType": "turbo", "mufflerScale": [0.6, 0.7], "pipeScale": 1.04, "tipScale": 1.25}},
+        {"line": {"mufflerType": "turbo", "mufflerScale": [0.55, 0.7], "pipeScale": 1.14, "tips": {"n": 2}}},
+        {"line": {"mufflerType": "turbo", "mufflerScale": [0.5, 0.65], "pipeScale": 1.15, "tipScale": 1.5}},
+        {"line": {"mufflerType": "turbo", "mufflerScale": [0.4, 0.6], "resScale": [0.7, 1], "pipeScale": 1.12, "tipScale": 1.6}},
+        {"line": {"mufflerType": "chambered", "mufflerScale": [0.6, 0.95], "resScale": [0.4, 1], "pipeScale": 1.08, "tipScale": 1.15}}
       ],
       "headers": [
-        {"scale": {"acoustics": {"manifold": {"primary": [1.2, 1.05], "dump": [1, 1.05]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1, 1, 0.5, 0], "level": 0, "idleLevel": 1.1}}},
-        {"scale": {"acoustics": {"manifold": {"primary": [1.5, 1.1], "dump": [1, 1.12]}}}, "add": {"voice": {"full": [1, 1.5, 0.5, 0.5, 1, 0.5, 0], "level": -0.3, "idleLevel": 1.6}}}
+        {"scale": {"acoustics": {"manifold": {"primary": [1.2, 1.05], "dump": [1, 1.05]}}}, "line": {"catScale": [0.5, 1]}},
+        {"scale": {"acoustics": {"manifold": {"primary": [1.5, 1.1], "dump": [1, 1.12]}}}, "line": {"drop": ["cat"]}}
       ],
       "engine": [
-        {"scale": {"engineInertia": 0.9}, "set": {"soundTone": {"lope": 0.35}}, "add": {"voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 0}}},
-        {"scale": {"engineInertia": 0.78}, "set": {"soundTone": {"lope": 0.7}}, "add": {"voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": 1.1}}}
+        {"scale": {"engineInertia": 0.9}, "set": {"acoustics": {"ports": 1.15}}},
+        {"scale": {"engineInertia": 0.78}, "set": {"acoustics": {"ports": 1.35}}}
+      ],
+      "chip": [
+        {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}, "acoustics": {"spark": 3, "intake": {"pedal": 1.35}}},
+         "scale": {"turboBoost": 1.12}},
+        {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}, "acoustics": {"spark": 6, "intake": {"pedal": 1.1}}},
+         "scale": {"turboBoost": 1.25}}
       ],
       "turbo": [
-        {"headers": [{"set": {"acoustics": {"manifold": {"primary": [0.1, 45]}}}}, {"set": {"acoustics": {"manifold": {"primary": [0.2, 50]}}}}], "set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 44, "blades": [6, 6], "valve": "recirc", "piping": 6}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "rotary-turbo", "primary": [0.16, 48]}}}, "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}}, "add": {"voice": {"full": [1.5, 1.5, 0.5, 0, 0, 0, 0], "level": 3.5, "idleLevel": 3.3}}},
-        {"headers": [{"set": {"acoustics": {"manifold": {"primary": [0.1, 45]}}}}, {"set": {"acoustics": {"manifold": {"primary": [0.2, 50]}}}}], "set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 54, "blades": [6, 6], "valve": "recirc", "piping": 9, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "rotary-turbo", "primary": [0.16, 48]}}}, "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}}, "add": {"voice": {"full": [2.5, 2.5, 1, 0, 0, 0, 0], "level": 1, "idleLevel": 3.1}}}
+        {"set": {"turbo": true, "turboSpool": [2700, 1400], "turboBoost": 0.45, "turboSpec": {"inducer": 44, "blades": [6, 6], "valve": "recirc", "piping": 6}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "rotary-turbo", "primary": [0.16, 48]}}},
+         "scale": {"acoustics": {"compression": 0.94, "manifold": {"dump": [1, 1.12]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primary": [0.1, 45]}}}},
+            {"set": {"acoustics": {"manifold": {"primary": [0.2, 50]}}}}]},
+        {"set": {"turbo": true, "turboSpool": [3200, 1600], "turboBoost": 0.9, "turboSpec": {"inducer": 54, "blades": [6, 6], "valve": "recirc", "piping": 9, "gate": "external"}, "soundTone": {"turbo": 0}, "acoustics": {"manifold": {"layout": "rotary-turbo", "primary": [0.16, 48]}}},
+         "scale": {"acoustics": {"compression": 0.9, "manifold": {"dump": [1, 1.22]}}},
+         "headers": [
+            {"set": {"acoustics": {"manifold": {"primary": [0.1, 45]}}}},
+            {"set": {"acoustics": {"manifold": {"primary": [0.2, 50]}}}}]}
       ]
     },
     "rotary-turbo": {
       "base": "rotary",
-      "many": {"from": 2, "level": -0.62, "idleLevel": -0.17},
       "turbo": [
-        {"scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}, "set": {"soundTone": {"turbo": 0}}, "add": {"voice": {"full": [1, 1, 0.5, 0.3, 0, 0, 0], "level": -0.5, "idleLevel": -0.5}}},
-        {"scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}}, "set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}}, "add": {"turboSpool": [400, 200], "voice": {"full": [2, 2, 1, 0.5, 0, 0, 0], "level": -1, "idleLevel": 0.2}}}
-      ],
-      "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.1, "tipScale": 1.15}, "add": {"voice": {"full": [1, 1.5, 1.5, 1, 0.5, 0, 0], "level": -1, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["cat", "res", "premuffler"], "pipeScale": 1.25, "tipScale": 1.35}, "add": {"voice": {"full": [1.5, 2.5, 2.5, 2.5, 2, 1.5, 1], "level": -2, "idleLevel": 2.5}}}
-      ],
-      "headers": [
-        {"scale": {"acoustics": {"manifold": {"primary": [1.2, 1.05], "dump": [1, 1.05]}}}, "add": {"voice": {"full": [0, 0, 0.5, 1, 1, 0.5, 0], "level": 0, "idleLevel": 0}}},
-        {"scale": {"acoustics": {"manifold": {"primary": [1.5, 1.1], "dump": [1, 1.12]}}}, "add": {"voice": {"full": [1, 1.5, 0.5, 0.5, 1, 0.5, 0], "level": -0.3, "idleLevel": -0.6}}}
-      ],
-      "intake": [
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"duct": [1, 1.08]}}}, "add": {"detail": {"intake": 0.9}, "voice": {"full": [0, 0.5, 1, 1, 0.5, 0.5, 0.5], "level": 0, "idleLevel": 2.8}}},
-        {"set": {"acoustics": {"intake": {"filter": "cone"}}}, "scale": {"acoustics": {"intake": {"tb": 1.1, "duct": [0.8, 1.2], "plenum": [1, 1.08]}}}, "add": {"detail": {"intake": 1.5}, "voice": {"full": [0, 1, 2, 2, 1, 1, 1], "level": -0.3, "idleLevel": 0.5}}}
-      ],
-      "engine": [
-        {"scale": {"engineInertia": 0.9}, "set": {"soundTone": {"lope": 0.35}}, "add": {"voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": 0}}},
-        {"scale": {"engineInertia": 0.78}, "set": {"soundTone": {"lope": 0.7}}, "add": {"voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": 0.6}}}
+        {"set": {"soundTone": {"turbo": 0}},
+         "scale": {"turboBoost": 1.3, "turboSpec": {"inducer": 1.12}, "acoustics": {"manifold": {"dump": [1, 1.1]}}}},
+        {"set": {"soundTone": {"turbo": 0}, "turboSpec": {"gate": "external", "valve": "recirc"}},
+         "scale": {"turboBoost": 1.65, "turboSpec": {"inducer": 1.25}, "acoustics": {"manifold": {"dump": [1, 1.2]}}},
+         "add": {"turboSpool": [400, 200]}}
       ]
     },
     "bike": {
-      "many": {"from": 2, "level": -0.3, "idleLevel": 0.21},
       "exhaust": [
-        {"line": {"mufflerType": "turbo", "drop": ["premuffler"], "pipeScale": 1.05, "mufflerScale": [0.9, 1]}, "add": {"voice": {"full": [0.5, 1, 1.5, 1, 0.5, 0, 0], "level": -0.5, "idleLevel": 0}}},
-        {"line": {"mufflerType": "straight", "drop": ["premuffler"], "pipeScale": 1.1, "mufflerScale": [0.8, 1], "tipScale": 1.15}, "add": {"voice": {"full": [1, 2, 2.5, 2.5, 2, 1.5, 1], "level": -1, "idleLevel": 1.2}}}
+        {"line": {"mufflerType": "turbo", "drop": ["premuffler"], "pipeScale": 1.05, "mufflerScale": [0.9, 1]}},
+        {"line": {"mufflerType": "straight", "drop": ["premuffler"], "pipeScale": 1.1, "mufflerScale": [0.8, 1], "tipScale": 1.15}}
       ],
       "engine": [
-        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1.0, 1.05]}}}, "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.04}, "voice": {"full": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0], "level": 0, "idleLevel": -1.5}}},
-        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}}, "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.1}, "voice": {"full": [1, 1, 1, 1, 1, 0.5, 0], "level": -0.5, "idleLevel": -3.8}}}
+        {"scale": {"engineInertia": 0.9, "acoustics": {"compression": 1.03, "exCam": 1.03, "inCam": 1.03, "intake": {"runner": [1, 1.05]}}},
+         "add": {"acoustics": {"lobeSeparation": -1}, "soundTone": {"lope": 0.04}}},
+        {"scale": {"engineInertia": 0.78, "acoustics": {"compression": 1.06, "exCam": 1.07, "inCam": 1.07, "intake": {"runner": [0.9, 1.09]}}},
+         "add": {"acoustics": {"lobeSeparation": -3}, "soundTone": {"lope": 0.1}}}
       ],
       "chip": [
-        {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}}, "add": {"voice": {"full": [0, 0, 0.3, 0.6, 0.6, 0.3, 0], "level": 0, "liftLevel": 0.8}}},
-        {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}}, "add": {"voice": {"full": [0, 0, 0.6, 1.2, 1.2, 0.6, 0], "level": 0, "liftLevel": 1.8}}}
+        {"set": {"afterfire": {"overrunFuel": 0.3, "lambdaOverrun": 0.7, "factory": 0.4}},
+         "scale": {"turboBoost": 1.12}},
+        {"set": {"limiterType": "race", "afterfire": {"overrunFuel": 0.6, "lambdaOverrun": 0.62, "cutDelay": 0.6, "limiter": "ignition", "factory": 0}},
+         "scale": {"turboBoost": 1.25}}
       ]
     },
     "diesel": {
       "exhaust": [
-        {"line": {"pipeScale": 1.1}, "add": {"voice": {"full": [1, 1, 0.5, 0, 0, 0, 0], "level": 1.5, "idleLevel": 1.3}}},
-        {"line": {"pipeScale": 1.2, "mufflerType": "straight"}, "add": {"voice": {"full": [1.5, 1.5, 1, 0.5, 0, 0, 0], "level": 3.5, "idleLevel": 2.8}}}
+        {"line": {"pipeScale": 1.1}, "add": {"voice": {"level": 1.5, "idleLevel": 1.3}}},
+        {"line": {"pipeScale": 1.2, "mufflerType": "straight"}, "add": {"voice": {"level": 3.5, "idleLevel": 2.8}}}
       ]
     }
   }

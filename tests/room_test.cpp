@@ -1,9 +1,12 @@
-// The reverb by itself: stays finite, dies away, grows with the amount and the size, and what it costs.
+// The end of the chain by itself. The reverb: stays finite, dies away, grows with the amount and the size, and what it costs.
+// The limiter: a note four times too loud comes out under full scale, and still is the same wave.
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <vector>
 
+#include "limiter.h"
 #include "room.h"
 
 int main() {
@@ -40,6 +43,22 @@ int main() {
            finite ? "" : ", NOT FINITE");
     bad += !finite || tail < last || rms(4.5) > tail;
     last = tail;
+  }
+  {
+    Limiter last;
+    const auto note = [](int i) { return 4 * std::sin(i * 0.02); };  // 153 Hz
+    std::vector<float> b(48000 * 2);
+    for (int i = 0; i < 48000; i++) b[size_t(2 * i)] = b[size_t(2 * i + 1)] = float(note(i));
+    last.process(b.data(), 48000);
+    double top = 0, xy = 0, yy = 0, xx = 0;
+    for (int i = 144; i < 48000; i++) {
+      const double x = b[size_t(2 * i)], y = note(i - 144);  // (it is 3 ms late)
+      top = std::max(top, std::fabs(x));
+      if (i > 9600) xy += x * y, yy += y * y, xx += x * x;
+    }
+    const double off = std::sqrt(std::max(0.0, 1 - xy * xy / (xx * yy)));
+    printf("limiter: a note at 4.00 comes out at %.2f, %.2f %% of distortion\n", top, 100 * off);
+    bad += top > 0.75 || top < 0.6 || off > 0.01;
   }
   printf(bad ? "FAILED\n" : "ok\n");
   return bad;

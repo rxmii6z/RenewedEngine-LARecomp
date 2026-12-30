@@ -26,6 +26,7 @@
 
 #include "audio.h"
 #include "catalog.h"
+#include "output.h"
 #include "parts.h"
 #include "room.h"
 
@@ -52,11 +53,12 @@ void Log(const char* fmt, ...) {
 // ---- the settings ------------------------------------------------------------------------------------------------
 struct Settings {
   std::string pack = re::kDefaultPack;
-  double volume = 0.6, opponentVolume = 1, reverb = 1;
+  double volume = 0.45, opponentVolume = 0.5, reverb = 1;
   bool mute = true, debug = false, opponents = true;
   int opponentCars = 4;
   std::map<std::string, std::string> engines;  // [Vehicles]
 } g_set;
+std::atomic<double> g_volume{0}, g_opponentVolume{0};  // from the settings (UseLevels), again when the ini changes
 
 std::string Lower(std::string s) {
   for (char& c : s) c = c >= 'A' && c <= 'Z' ? char(c + 32) : c;
@@ -66,7 +68,8 @@ std::string Trim(const std::string& s) {
   const size_t a = s.find_first_not_of(" \t\r"), b = s.find_last_not_of(" \t\r");
   return a == std::string::npos ? "" : s.substr(a, b - a + 1);
 }
-void ReadSettings() {
+/** what the file does not say stays as it was in s */
+void ReadSettings(Settings& s) {
   std::ifstream in(g_dir / L"RenewedEngine.ini");
   std::string line, section;
   while (std::getline(in, line)) {
@@ -81,18 +84,42 @@ void ReadSettings() {
     const std::string key = Lower(Trim(line.substr(0, eq))), val = Trim(line.substr(eq + 1));
     const double num = atof(val.c_str());
     if (section == "renewedengine") {
-      if (key == "pack") g_set.pack = val;
-      if (key == "volume") g_set.volume = std::clamp(num, 0.0, 2.0);
-      if (key == "mutegameengine") g_set.mute = num != 0;
-      if (key == "reverb") g_set.reverb = std::clamp(num, 0.0, 3.0);
-      if (key == "debug") g_set.debug = num != 0;
+      if (key == "pack") s.pack = val;
+      if (key == "volume") s.volume = std::clamp(num, 0.0, 2.0);
+      if (key == "mutegameengine") s.mute = num != 0;
+      if (key == "reverb") s.reverb = std::clamp(num, 0.0, 3.0);
+      if (key == "debug") s.debug = num != 0;
     } else if (section == "opponents") {
-      if (key == "enabled") g_set.opponents = num != 0;
-      if (key == "cars") g_set.opponentCars = std::clamp(int(num), 0, 12);
-      if (key == "volume") g_set.opponentVolume = std::clamp(num, 0.0, 2.0);
+      if (key == "enabled") s.opponents = num != 0;
+      if (key == "cars") s.opponentCars = std::clamp(int(num), 0, 12);
+      if (key == "volume") s.opponentVolume = std::clamp(num, 0.0, 2.0);
     } else if (section == "vehicles") {
-      g_set.engines[key] = Lower(val);
+      s.engines[key] = Lower(val);
     }
+  }
+}
+
+/** the volumes and the reverb, which can change at any time */
+void UseLevels(const Settings& s) {
+  g_volume = s.volume;
+  g_opponentVolume = s.opponentVolume;
+  room::SetLevel(float(s.reverb));
+}
+/** the ini saved while the game runs: its volumes are heard within a second */
+void WatchSettings() {
+  const auto file = g_dir / L"RenewedEngine.ini";
+  std::error_code err;
+  auto seen = std::filesystem::last_write_time(file, err);
+  for (;;) {
+    Sleep(500);
+    const auto now = std::filesystem::last_write_time(file, err);
+    if (err || now == seen) continue;
+    seen = now;
+    Sleep(100);  // (the editor may still be writing it)
+    Settings s = g_set;
+    ReadSettings(s);
+    UseLevels(s);
+    Log("settings read again: volume %.2f, opponents %.2f, reverb %.2f", s.volume, s.opponentVolume, s.reverb);
   }
 }
 
@@ -243,15 +270,21 @@ double MapRpm(double rpm, double idle, double max, const grw::CarSpec& sp) {
 /** every 0.2 s: the nearest opponents get a voice, the first ones the full synth, the others the light one */
 void SelectOpponents(double now) {
   static double last = -10, capAt = 0;
-  static int cap = 100;
+  static int cap = 100, full = 100;  // opponents heard, and those of them on the full synth
   if (now - last < 0.2) return;
   last = now;
   const int most = g_set.opponentCars ? g_set.opponentCars + 4 : 0;
-  cap = std::min(cap, most);
+  cap = std::min(cap, most), full = std::min(full, g_set.opponentCars);
   if (now - capAt > 1) {
     capAt = now;
-    if (re::AudioCpu() > 55 && cap > 0) Log("synth at %.0f %% of a core: %d opponents at most", re::AudioCpu(), --cap);
-    else if (re::AudioCpu() < 42 && cap < most) cap++;
+    // (the light synth costs a quarter of the full one: a car goes to it before another one is silenced)
+    if (re::AudioCpu() > 55 && cap > 0) {
+      full > 0 ? --full : --cap;
+      Log("synth at %.0f %% of a core: %d opponents at most, %d in full", re::AudioCpu(), cap, full);
+    } else if (re::AudioCpu() < 42) {
+      if (cap < most) cap++;
+      else if (full < g_set.opponentCars) full++;
+    }
   }
   std::vector<std::pair<double, Car*>> close;
   for (auto it = g_cars.begin(); it != g_cars.end();) {
@@ -266,7 +299,7 @@ void SelectOpponents(double now) {
   for (size_t i = 0; i < close.size() && int(i) < cap; i++) {
     Car& c = *close[i].second;
     c.voiced = true;
-    c.light = int(i) >= g_set.opponentCars || c.dist > (c.light ? 38 : 45);
+    c.light = int(i) >= full || c.dist > (c.light ? 38 : 45);
   }
 }
 
@@ -339,8 +372,10 @@ void AfterUpdate(uint32_t ent, bool player) {
   const float slider = F32(player ? kVolPlayerCar : kVolEffects);
   f.gain = slider >= 0 && slider <= 1 ? double(slider) * slider : 1;  // squared, as LARecomp does for the music
   if (!player) {
+    // no louder beside the camera than at 8 m: at the start of a race they are all around it
+    f.gain *= std::min(1.0, c.dist / 8);
     const double u = std::clamp((c.dist / 150 - 0.65) / 0.35, 0.0, 1.0);
-    f.gain *= g_set.opponentVolume * (1 - u) * (1 - u) * (1 + 2 * u);
+    f.gain *= g_opponentVolume * (1 - u) * (1 - u) * (1 + 2 * u);
     f.soft = true;
     f.light = c.light;
   }
@@ -459,7 +494,7 @@ DWORD WINAPI Start(LPVOID) {
   HMODULE kernel = nullptr;
   for (int i = 0; i < 600 && !kernel; i++, Sleep(50)) kernel = GetModuleHandleW(L"rexkernel.dll");
   if (!kernel) return 0;  // another program that uses MFReadWrite
-  ReadSettings();
+  ReadSettings(g_set);
   Log("RenewedEngine for LARecomp %s", PORT_VERSION);
   const auto runtime = reinterpret_cast<void* (*)()>(GetProcAddress(kernel, "_ZN3rex6kernel17GetProcessRuntimeEv"));
   const auto membase = reinterpret_cast<Membase (*)(void*)>(GetProcAddress(kernel, "_ZN3rex6kernel12TitleRuntime10GetMembaseEv"));
@@ -486,11 +521,12 @@ DWORD WINAPI Start(LPVOID) {
     Log("%s: nothing changed", why);
     return 0;
   }
-  room::SetLevel(float(g_set.reverb));
+  UseLevels(g_set);
   re::AudioHooks hooks;
+  hooks.volume = [] { return float(g_volume.load()) * kQuiet; };
   hooks.silent = [] { return re::AudioNow() - g_playerSeen > 0.15; };  // paused, in a menu, loading: the car's audio stands still
   hooks.log = &Log;
-  if (!re::AudioStart(&g_cat.profiles, hooks, g_set.volume, 48000)) {
+  if (!re::AudioStart(&g_cat.profiles, hooks, 1, 48000)) {
     Log("no sound output: nothing changed");
     return 0;
   }
@@ -498,6 +534,7 @@ DWORD WINAPI Start(LPVOID) {
   Sleep(5000);
   for (const Hook& h : kHooks)
     if (Slot(h.at)->load() != h.ours) Log("hook %s: something else has replaced it", h.what);
+  WatchSettings();
   return 0;
 }
 

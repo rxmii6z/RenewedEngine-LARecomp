@@ -57,12 +57,6 @@ struct Reverb {
   }
 };
 
-/** only what goes above the last 3 dB is bent, so that the sum never clips */
-float Soft(float x) {
-  const float a = std::fabs(x), k = 0.7f;
-  return a <= k ? x : std::copysign(k + (1 - k) * std::tanh((a - k) / (1 - k)), x);
-}
-
 }  // namespace
 
 void Set(float amount, float size) {
@@ -96,8 +90,8 @@ void Process(float* io, int frames) {
       wr += rv[k].tick(1, r * rv[k].send);
     }
     ok = ok && std::isfinite(wl + wr);
-    io[2 * i] = Soft(l + (ok ? wl : 0));
-    io[2 * i + 1] = Soft(r + (ok ? wr : 0));
+    io[2 * i] = l + (ok ? wl : 0);
+    io[2 * i + 1] = r + (ok ? wr : 0);
   }
   if (!ok) for (Reverb& v : rv) v.clear();
 }

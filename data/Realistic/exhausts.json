@@ -50,5 +50,26 @@
     "name": "Hyper sport tourer: 4-2-1-2, a collector box, one can on each side",
     "line": [{"k": "pipe", "len": 0.3, "d": 55}, {"k": "muffler", "len": 0.25, "d": 140}, {"k": "pipe", "len": 0.5, "d": 50}, {"k": "muffler", "len": 0.5, "d": 120, "type": "turbo"}],
     "tips": {"n": 2, "len": 0.05, "d": 50}
+  },
+
+  "fd-coupe-stock": {
+    "name": "Stock line of a turbo rotary coupe: a small cat, a silencer across the back, twin tips",
+    "_sources": "From a seller of replacement parts: a 64 mm main pipe. Estimated: the lengths, from a car of 4.3 m with its engine behind the front axle, then shortened by ear, and the shells.",
+    "line": [{"k": "pipe", "len": 0.21, "d": 70}, {"k": "cat", "len": 0.15, "d": 120}, {"k": "pipe", "len": 0.69, "d": 70}, {"k": "muffler", "len": 0.3, "d": 130, "type": "turbo"}],
+    "tips": {"n": 2, "len": 0.1, "d": 70}
+  },
+
+  "se3p-coupe-stock": {
+    "name": "Stock line of a side-port rotary coupe: cat close to the engine, a silencer across the back, twin tips",
+    "_sources": "From parts listings, not confirmed for the stock car: 2.5-inch pipe. Estimated: the lengths, from a car of 4.4 m with its engine behind the front axle, then shortened by ear, and the shells.",
+    "line": [{"k": "pipe", "len": 0.09, "d": 69}, {"k": "cat", "len": 0.17, "d": 120}, {"k": "pipe", "len": 0.81, "d": 69}, {"k": "muffler", "len": 0.3, "d": 130, "type": "turbo"}],
+    "tips": {"n": 2, "len": 0.1, "d": 70}
+  },
+
+  "s30-coupe-stock": {
+    "name": "Stock line of a short coupe: one pipe, a resonator under the floor, a silencer at the very back, one tip",
+    "_sources": "Published: 2-inch pipe, some 1.7 m from the resonator to the tip; the car is 4.4 m long. Estimated: the shells, and the pipe behind the silencer. (With a metre of pipe behind it, that pipe sang with the engine near 4200 rpm.)",
+    "line": [{"k": "pipe", "len": 1.0, "d": 55}, {"k": "res", "len": 0.35, "d": 95}, {"k": "pipe", "len": 0.8, "d": 55}, {"k": "muffler", "len": 0.45, "d": 160, "type": "turbo"}, {"k": "pipe", "len": 0.15, "d": 55}],
+    "tips": {"n": 1, "len": 0.1, "d": 55}
   }
 }

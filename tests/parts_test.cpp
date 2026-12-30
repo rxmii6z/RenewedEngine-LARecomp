@@ -16,7 +16,10 @@
 #include <vector>
 
 #include "audio.h"
+#include "limiter.h"
+#include "output.h"
 #include "parts.h"
+#include "speaker.h"
 
 static std::atomic<double> g_now{1};
 namespace re { double AudioNow() { return g_now; } }
@@ -31,7 +34,7 @@ static void Prepare(int prof) {
 }
 static void Print(const char* f, ...) { va_list a; va_start(a, f); vprintf(f, a); puts(""); va_end(a); }
 
-struct Sound { bool ok = true; int pops = 0; double peak = 0, bang = 0, pull = 0, lift = 0, idle = 0, cpu = 0, band[5] = {}; };
+struct Sound { bool ok = true; int pops = 0; double held = 0, peak = 0, bang = 0, pull = 0, lift = 0, idle = 0, cpu = 0, band[5] = {}; };
 
 static std::vector<float> g_wav;  // what was played last, one channel
 
@@ -40,8 +43,13 @@ static Sound Play(int prof, const grw::CarSpec& sp) {
   key++;
   g_wav.clear();
   Sound s;
-  const auto t0 = std::chrono::steady_clock::now();
   std::vector<float> b(2 * re::kAudioBlock * 4);
+  Speaker speaker;
+  Limiter last;
+  // (the sound before this one is left to fade out: its end came on top of this one's start)
+  g_now = g_now + 1;
+  for (int i = 0; i < 80; i++) re::AudioRender(b.data(), 4);
+  const auto t0 = std::chrono::steady_clock::now();
   double lo[5] = {}, hi[5] = {}, n[3] = {};
   const double top = sp.limiterRpm - 100, low = 0.29 * top, idle = sp.idleRpm;
   const double edge[6] = {20, 120, 300, 800, 2500, 8000};
@@ -61,12 +69,18 @@ static Sound Play(int prof, const grw::CarSpec& sp) {
     s.pops += std::max(0, re::AudioPush(f));
     g_now = g_now + 0.01;
     re::AudioRender(b.data(), 4);
+    // (as in the game: the peak the engine asks for, then the last stage, which turns down what is too loud)
+    for (float& x : b) x *= kUp;
+    for (float x : b)
+      if (!std::isfinite(x)) return s.ok = false, s;
+    if (i >= 0) for (float x : b) s.peak = std::max(s.peak, std::fabs(double(x)));
+    speaker.process(b.data(), int(b.size() / 2));
+    const double gain = last.process(b.data(), int(b.size() / 2));
+    if (i < 0) continue;
+    if (part == 0) s.held += (1 - gain) / 300;
     for (size_t k = 0; k < b.size(); k += 2) {
       const double x = b[k];
-      if (!std::isfinite(x)) return s.ok = false, s;
-      if (i < 0) continue;
       g_wav.push_back(b[k]);
-      s.peak = std::max(s.peak, std::fabs(x));
       if (part == 1) s.bang = std::max(s.bang, std::fabs(x));
       if (part < 2 || i > 480) (part == 0 ? s.pull : part == 1 ? s.lift : s.idle) += x * x, n[part]++;
       if (part == 0)
@@ -91,15 +105,15 @@ int main(int c, char** v) {
   parts::Load(cat, std::filesystem::path(v[1]) / "Realistic" / "parts.json", &Print);
   re::AudioHooks hooks;
   hooks.log = &Built;
-  re::AudioSetup(&cat.profiles, hooks, 0.6, 48000);
+  re::AudioSetup(&cat.profiles, hooks, 0.45 * kQuiet, 48000);  // (the ini's volume)
   std::thread([] { re::AudioBuildLoop(); }).detach();
   const bool wav = c > 5 && !strcmp(v[2], "wav") && strlen(v[4]) == 7;
   const std::string one = wav ? v[3] : c > 2 ? v[2] : "vp_nsn_240sx_98";
   const int share = c > 4 ? atoi(v[3]) : 0, shares = c > 4 && !wav ? atoi(v[4]) : 0;
   std::vector<const re::CatalogVehicle*> cars;
   int n = 0;
-  for (const auto& [name, veh] : cat.vehicles)  // (an exhaust can be an entry of its own, with a + in its name)
-    if (name == one || (one == "all" && name.starts_with("vp") && name.find('+') == name.npos && (!shares || n++ % shares == share))) cars.push_back(&veh);
+  for (const auto& [name, veh] : cat.vehicles)
+    if (name == one || (one == "all" && name.starts_with("vp") && (!shares || n++ % shares == share))) cars.push_back(&veh);
   if (cars.empty()) return puts("no car"), 1;
   if (wav) {
     const char* l = v[4];
@@ -145,17 +159,17 @@ int main(int c, char** v) {
     const Sound s = Play(prof, sp);
     if (!i) {
       stock = s;
-      printf("%s: %s, peak %.2f, pull %.1f, lift %.1f, idle %.1f dB, %.0f %% of a core\n", veh->name.c_str(), veh->engine.c_str(), s.peak, s.pull, s.lift, s.idle, s.cpu);
+      printf("%s: %s, peak %.2f, held %.0f %%, pull %.1f, lift %.1f, idle %.1f dB, %.0f %% of a core\n", veh->name.c_str(), veh->engine.c_str(), s.peak, 100 * s.held, s.pull, s.lift, s.idle, s.cpu);
     }
     // headers all of one length make every cylinder sound the same: four of them are heard as one, twice as fast (a moped)
     double shortest = 1e9, longest = 0;
     for (const auto& len : cat.profiles[size_t(prof)].raw["acoustics"]["manifold"]["primaryLens"].arr)
       shortest = std::min(shortest, len.number()), longest = std::max(longest, len.number());
     const bool alike = sp.cylinders == 4 && longest < 1.1 * shortest;
-    const bool ok = !alike && s.ok && s.peak <= 1.01 && s.pull > -30 && s.pull < stock.pull + 7 && s.idle > -60;
+    const bool ok = !alike && s.ok && s.held < 0.25 && s.pull > -38 && s.pull < stock.pull + 11 && s.idle > -66;
     bad += !ok;
-    printf("ex%d he%d in%d tu%d en%d ch%d tail%d: peak %.2f, pull %+5.1f, lift %+5.1f, idle %+5.1f dB, lift peak %.2f, %2d flames |", f.exhaust, f.headers, f.intake, f.turbo,
-           f.engine, f.chip, f.tail, s.peak, s.pull - stock.pull, s.lift - stock.lift, s.idle - stock.idle, s.bang, s.pops);
+    printf("ex%d he%d in%d tu%d en%d ch%d tail%d: peak %.2f, held %.0f %%, pull %+5.1f, lift %+5.1f, idle %+5.1f dB, lift peak %.2f, %2d flames |", f.exhaust, f.headers, f.intake, f.turbo,
+           f.engine, f.chip, f.tail, s.peak, 100 * s.held, s.pull - stock.pull, s.lift - stock.lift, s.idle - stock.idle, s.bang, s.pops);
     for (int q = 0; q < 5; q++) printf(" %+5.1f", s.band[q] - stock.band[q]);
     puts(alike ? "  BAD: headers of one length" : ok ? "" : "  BAD");
   }

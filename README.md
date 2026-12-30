@@ -8,6 +8,7 @@
 [How it works](docs/HOW_IT_WORKS.md) &middot;
 [Vehicles](docs/VEHICLES.md) &middot;
 [Change a car](docs/ADD_A_CAR.md) &middot;
+[Fix a sound](docs/FIX_A_SOUND.md) &middot;
 [Report a bug](https://github.com/rxmii6z/RenewedEngine-LARecomp/issues)
 
 [RenewedEngine](https://github.com/rxmii6z/RenewedEngine) gives the cars of GTA San Andreas a simulated engine instead of
@@ -23,18 +24,20 @@ This is a separate project: it is not part of LARecomp, nor endorsed by its auth
 
 - **A live engine in place of the game's loops**, built from the real one's published figures: cylinders, bore and stroke,
   firing order, compression, turbo or supercharger. It follows the revs, the pedal and the load.
+- **No recording**: what you hear is the simulated gas, from the intake to the tailpipe, and the engine's block.
+  [More about it](docs/HOW_IT_WORKS.md#the-engines).
 - **Tuning you can hear**: the parts of the garage's PERFORMANCE page change the engine, alone or together.
 - **The game's own reverb** on the new engine: under a bridge or in a tunnel, it echoes like the rest.
 - **The rest of the game stays the same**: the gearbox, the driving, and every other sound.
 
 | Part | What you hear |
 |---|---|
-| Exhaust system | freer and louder. The tailpipe model fitted counts too |
-| Exhaust headers | clearer and sharper, more so at level 2. Also with a turbo fitted |
-| Cold air intake | more induction noise when you accelerate |
+| Exhaust system | rawer, with more bite at level 2. The tailpipe model fitted counts too |
+| Exhaust headers | another tone, more so at level 2, which has no catalytic converter. Also with a turbo fitted |
+| Cold air intake | a little more induction noise when you accelerate |
 | Forced induction | a turbocharged engine: another tone, more bass. On an engine that has a turbo or a supercharger, a bigger one |
-| Engine upgrade | more aggressive, a rougher idle at level 2 |
-| On-board computer | more presence when you lift. At level 2 with the level 2 exhaust, it pops |
+| Engine upgrade | a rougher idle at level 2, revs that rise and fall faster |
+| On-board computer | a sharper answer to the pedal. At level 2 with the level 2 exhaust, it pops when you lift |
 | Tailpipe models (body shop) | deeper, sharper or raspier, five of them. Cars only |
 | Nitrous, clutch, gear kit, suspension | nothing on the engine. The nitrous keeps the game's sound |
 
@@ -98,28 +101,29 @@ Still stuck? [Open an issue](https://github.com/rxmii6z/RenewedEngine-LARecomp/i
 
 ## Settings
 
-In `RenewedEngine.ini`, read when the game starts:
+In `RenewedEngine.ini`, which explains each setting and lists every car by its real name. You can change the two volumes and the reverb while you play: save the file, and you hear it within a second. The rest is read
+when the game starts.
 
 | Setting | Default | What it does |
 |---|---|---|
 | `Pack` | `Realistic` | the folder of `RenewedEngine` the engines come from |
-| `Volume` | `0.6` | engine volume, from 0 to 2. The game's own volume sliders apply too |
+| `Volume` | `0.45` | engine volume, from 0 to 2: your car's and the opponents'. The game's own volume sliders apply too |
 | `MuteGameEngine` | `1` | mutes the game's engine sound, only for the cars that have a new one |
 | `Reverb` | `1` | the game's reverb on the new engines: `0` = none, up to `3` |
 | `Debug` | `0` | `1` = writes what the game reports to `RenewedEngine.log`, once a second |
-| `[Opponents] Enabled`, `Cars`, `Volume` | `1`, `4`, `1.0` | the other racers' cars: on or off, how many near you (4 more further away), how loud |
-| `[Vehicles]` | | another engine for a car (`vp_nsn_240sx_98=real-i4-2.0-turbo-coupe`, a name of the pack's `engines.json`), or `off` for the game's sound. The garage's parts do not change an engine chosen here |
+| `[Opponents] Enabled`, `Cars`, `Volume` | `1`, `4`, `0.5` | the other racers' cars: on or off, how many near you (4 more further away), how loud against yours, from 0 to 2 (`1` = as loud as your car) |
+| `[Vehicles]` | | another engine for a car (`vp_nsn_240sx_98=real-v12-6.2`, a name of the pack's `engines.json`), or `off` for the game's sound. The garage's parts do not change an engine chosen here |
 
 ## Good to know
 
 - **Tested with** LARecomp 1.0.9 on Windows 11. Later versions may need an update of the mod.
-- **Performance**: the 240SX takes 8 to 12 % of one core of a Core i5-13420H, a V12 up to twice that. When the opponents get too heavy, the mod plays
-  fewer of them by itself.
-- **What was checked**: every vehicle and its parts were tested outside the game, for levels and errors. In the game, only the 240SX
-  was driven at length.
+- **Performance**: a car takes 3 to 12 % of one core of a Core i5-13420H, the V12s the most, and a rotary up to 18 %. The lighter version, for the opponents further
+  away, takes 2 to 5 %. When it gets too heavy, the mod uses the lighter version for more of them, then plays fewer.
+- **What was checked**: every vehicle and its parts were tested outside the game, for levels and errors. In the game, only a few cars
+  were driven, mostly the 240SX.
 - **Cars added by other mods** keep the sound they come with. You can [give them an engine](docs/ADD_A_CAR.md).
 - **Some engines are a guess**, when the game does not say which one a car has: they are listed in [the vehicles](docs/VEHICLES.md).
-- **The sounds of the parts are choices.** The game gives a power figure for each part, not a description of it. They are easy to
+- **The sizes of the parts are estimates.** The game gives a power figure for each part, not a description of it. They are easy to
   change in `RenewedEngine\Realistic\parts.json`.
 
 ## What is MFReadWrite.dll?
