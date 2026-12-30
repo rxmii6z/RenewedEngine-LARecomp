@@ -46,6 +46,7 @@ quiet, not to hide a defect.
 | A rotary sounds muffled with a race exhaust | the packing of its silencer takes the high notes | a looser packing (`wool`), or a smaller silencer |
 | As over a telephone, or in a box | the same few notes stand out at every engine speed: a tone correction, or a box cut into equal pieces | take the correction out. Average the spectrum of a whole pull: what stays in place is not the engine |
 | A part of the garage changes nothing | its sheet does not say what the real part changes | the size it has on a real car: a shorter catalytic converter, a freer silencer, a wider pipe |
+| An American V8 like a tuner car: one even note at low revs, shrill at high revs | long headers of nearly one length, those of a race car. The two banks no longer sound uneven | the short cast-iron manifolds of the real car, each runner of its own length (`primaryLens`), then `detail.exhaust` |
 | A four-cylinder like a moped | the headers all have the same length | slightly different lengths (`primaryLens`) |
 
 ## What still breaks the rule

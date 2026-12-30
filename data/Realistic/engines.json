@@ -637,6 +637,42 @@
     "stockExhaust": "v8-muscle-dual"
   },
 
+  "real-v8-6.5-solid": {
+    "name": "6.5 big-block V8 with solid lifters, pony car of 1969",
+    "_sources": "Published: bore 104, stroke 95.5, compression 11, firing 1-8-4-3-6-5-7-2, 375 hp at 5600, 415 lb-ft at 3600, solid lifters. Estimated: the cast manifolds (short, each runner of its own length), the intake sizes, the cams (its sister's, the 7.4), the shape of the torque curve.",
+    "cylinders": 8,
+    "exhaustBanks": [0, 1, 1, 0, 1, 0, 0, 1],
+    "idleRpm": 780,
+    "redlineRpm": 6010,
+    "limiterRpm": 6230,
+    "limiterType": "hard",
+    "launchRpm": 3500,
+    "torqueCurve": [[0, 310], [1250, 417], [2350, 512], [3600, 563], [4400, 548], [5200, 508], [5800, 455], [6300, 340]],
+    "engineInertia": 0.223,
+    "acoustics": {
+      "bore": 104,
+      "stroke": 95.5,
+      "compression": 11,
+      "valves": 2,
+      "rodRatio": 3.2,
+      "firing": [1, 8, 4, 3, 6, 5, 7, 2],
+      "exCam": 292,
+      "inCam": 290,
+      "lobeSeparation": 112,
+      "manifold": {"layout": "3-1x2", "primary": [0.4, 48], "primaryLens": [0.3, 0.36, 0.46, 0.54, 0.33, 0.56, 0.43, 0.28], "dump": [0.45, 64]},
+      "intake": {"throttle": "single", "tb": 79, "runner": [0.22, 46.6], "plenum": [0.18, 110], "airbox": [0.12, 330], "snorkel": [0.06, 80]}
+    },
+    "soundTone": {"gain": 0.8, "bright": 1.0, "intake": 8, "lope": 0.7, "idleMap": 0.55},
+    "detail": {"airbox": 0.8, "exhaust": 4, "intake": 0.7},
+    "afterfire": {"fuel": "carb", "cutDelay": 0, "limiter": "fuel", "shiftCut": "fuel"},
+    "gears": [-2.3, 0, 2.52, 1.88, 1.46, 1.0],
+    "finalDrive": 3.73,
+    "wheelRadius": 0.34,
+    "gearbox": {"shafts": 2, "fd": [11, 41]},
+    "transmission": {"type": "driver", "style": "normal"},
+    "stockExhaust": "pony-69-dual"
+  },
+
   "real-v8-7.4-solid": {
     "name": "7.4 big-block V8 with solid lifters, American muscle car",
     "_sources": "Published: bore 108, stroke 101.6, compression 11.25, firing 1-8-4-3-6-5-7-2, 450 hp at 5600, 500 lb-ft at 3600. Estimated: manifold and intake sizes, cam figures where none is given, the shape of the torque curve.",

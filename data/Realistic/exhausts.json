@@ -13,6 +13,14 @@
     "tips": {"n": 2, "len": 0.25, "d": 57}
   },
 
+  "pony-69-dual": {
+    "name": "Stock big-block pony car of 1969: two pipes, one silencer across the back, two tailpipes",
+    "_sources": "Pipes of 2 1/4 inches, tailpipes of 2 inches and a silencer across the back: from sellers of copies of the original. The lengths are estimates.",
+    "dual": "h",
+    "line": [{"k": "pipe", "len": 1.9, "d": 57}, {"k": "muffler", "len": 0.45, "d": 165, "type": "turbo"}, {"k": "pipe", "len": 0.7, "d": 51}],
+    "tips": {"n": 2, "len": 0.1, "d": 51}
+  },
+
   "v8-early-dual": {
     "name": "Stock V8 of the 50s and 60s: two pipes, two long mufflers, turned-down tips",
     "dual": "true",

@@ -10,6 +10,8 @@
 - **No more saturation.** Nothing bends the sound any more. When an exhaust is too loud for the output, the whole sound is turned down.
 - **New rotaries.** The RX-7 and the RX-8 have a simulation of their own: the gas of the six faces of their two rotors.
 - **The 280Z is no longer shrill above 4000 rpm.** It has an exhaust of its own.
+- **The 1969 Camaro sounds like a muscle car, no longer like a tuner car.** It has an engine and an exhaust of its own, with the cast-iron manifolds of the
+  real one. The 1965 Malibu, the 1964 Impala and the 1979 Trans Am had the same defect: they have cast-iron manifolds too.
 - **The parts of the garage are simulated.** Each one changes what the real part changes: a silencer, a catalytic converter, the length of the headers, the
   cams. In 0.1.0, most of what you heard was a tone curve. The exhausts, the tailpipes and the headers change the sound the most. The intake, the engine and the
   computer alone are now subtle.
@@ -24,7 +26,8 @@
   left whole. [What it does](docs/HOW_IT_WORKS.md#the-engines).
 - `detail.steep` on the 280Z and on the four Impalas of 1996: how fast the waves of their exhaust turn into shocks.
 - RenewedEngine's new model of the rotary (`core/synth/rotary.cpp`). `detail.out` sets its level.
-- New lines in `data/Realistic/exhausts.json`: `s30-coupe-stock`, `fd-coupe-stock`, `se3p-coupe-stock`.
+- New lines in `data/Realistic/exhausts.json`: `s30-coupe-stock`, `fd-coupe-stock`, `se3p-coupe-stock`, `pony-69-dual`.
+- New engine in `data/Realistic/engines.json`: `real-v8-6.5-solid` (1969 Camaro).
 - No tone curve is left in `parts.json`, `vehicles.json` and `engines.json`.
 - Removed: the `<car>+l<level>_t<tailpipe>` entries of `vehicles.json` and the `many` of `parts.json`. `line`, in `parts.json`, does it.
 - In `parts.json`, `line` also takes `catScale`, `resScale` and `wool`. The computer now applies after the turbo. A family can be based on another one, up to

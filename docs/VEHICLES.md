@@ -18,7 +18,7 @@ figure is given, the shape of the torque curve) is an estimate. Engines without 
 | Buick Riviera (1963) | `vpd_buk_riviera_63` | 6.6 V8 with small upright valves, American luxury coupe of the 60s | new |
 | Cadillac XLR-V (2008) | `vpd_cad_xlrv_08` | 4.4 supercharged V8, American luxury roadster | new |
 | Chevrolet Bel Air (1955) | `vpd_chv_belair_55` | 4.3 small-block V8 of the mid 50s | new |
-| Chevrolet Camaro SS (1969) | `vp_chv_camaross_69` | 6.5 big-block V8, pony car |  |
+| Chevrolet Camaro SS (1969) | `vp_chv_camaross_69` | 6.5 big-block V8 with solid lifters, pony car of 1969 | new |
 | Chevrolet Camaro concept (2006) | `vp_chv_camaro_06` | 6.0 alloy pushrod V8, American sports coupe | new |
 | Chevrolet Chevelle SS (1970) | `vpd_chv_chevelle_70` | 7.4 big-block V8 with solid lifters, American muscle car | new |
 | Chevrolet Cobalt SS (2005) | `vp_chv_cobalt_05` | 2.0 supercharged inline-four, American compact | new |
@@ -78,11 +78,12 @@ figure is given, the shape of the torque curve) is an estimate. Engines without 
 
 ## The exhaust lines
 
-Most vehicles use RenewedEngine's own lines, or those of 0.1.0. Three have a new one. No complete factory drawing of these exhausts was found: the lengths are
+Most vehicles use RenewedEngine's own lines, or those of 0.1.0. Four have a new one. No complete factory drawing of these exhausts was found: the lengths are
 estimates, corrected by ear.
 
 | Vehicle | Line | What was found |
 |---|---|---|
+| Chevrolet Camaro SS (1969) | `pony-69-dual` | 2 1/4-inch pipes, one silencer across the back, 2-inch tailpipes, from a seller of copies ([1](https://www.ecklers.com/camaro-dual-exhaust-system-big-block-2-1-4-1969-33-181581-1.html)) |
 | Datsun 280Z (1975) | `s30-coupe-stock` | 2-inch pipe, some 1.7 m from the resonator to the tip ([1](https://zcardepot.com/products/exhaust-pipe-muffler-system-280z-75-78), [2](https://www.thezstore.com/page/TZS/PROD/classic19i/15-6034)) |
 | Mazda RX-7 (1995) | `fd-coupe-stock` | 64 mm main pipe, from a seller ([1](https://vividracing.com/tomei-extreme-muffler-kit-titanium-mazda-rx7-19922002-p-153665701.html)) |
 | Mazda RX-8 (2006) | `se3p-coupe-stock` | |

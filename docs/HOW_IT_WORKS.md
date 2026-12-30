@@ -74,7 +74,8 @@ What makes the petrol engines sound clear:
 - **Nothing bends the peaks.** 0.1.0 rounded them, which was heard as saturation on a race exhaust. The [last stage](#the-last-stage) makes room for them.
 
 Four values of `detail` set this, `plenum`, `exhaust`, `jet` and `steep`. A car needs none of them: the usual ones are RenewedEngine's defaults. In this pack, the
-motorbikes keep their older balance, and the 280Z and the 1996 Impalas have a lower `steep`.
+motorbikes keep their older balance, the 280Z and the 1996 Impalas have a lower `steep`, and four old American V8s (1969 Camaro, 1965 Malibu, 1964 Impala, 1979 Trans Am) a louder
+`exhaust`.
 
 The rotary's level is fixed (`detail.out`), the same for all its exhausts. The level of the other engines is worked out from their power and their silencers: on
 most of them, a part changes the tone more than the loudness.
