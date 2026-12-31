@@ -26,6 +26,7 @@
 
 #include "audio.h"
 #include "catalog.h"
+#include "leveler.h"
 #include "output.h"
 #include "parts.h"
 #include "room.h"
@@ -54,10 +55,17 @@ void Log(const char* fmt, ...) {
 struct Settings {
   std::string pack = re::kDefaultPack;
   double volume = 0.45, opponentVolume = 1, reverb = 1;
-  bool mute = true, debug = false, opponents = true;
-  int opponentCars = 4;
+  bool mute = true, debug = false, opponents = true, pops = true, leveler = true;
+  int opponentCars = 4, quality = 4;
   std::map<std::string, std::string> engines;  // [Vehicles]
 } g_set;
+std::atomic<int> g_quality{4};
+std::atomic<bool> g_pops{true};
+/** how finely engine.h is worked out (voice.h): the player's car, the others */
+int SynthQuality(bool player) {
+  const int q = g_quality;
+  return player ? std::max(1, q - 1) : q >= 3 ? 2 : 1;
+}
 std::atomic<double> g_volume{0}, g_opponentVolume{0};  // from the settings (UseLevels), again when the ini changes
 
 std::string Lower(std::string s) {
@@ -88,6 +96,9 @@ void ReadSettings(Settings& s) {
       if (key == "volume") s.volume = std::clamp(num, 0.0, 2.0);
       if (key == "mutegameengine") s.mute = num != 0;
       if (key == "reverb") s.reverb = std::clamp(num, 0.0, 3.0);
+      if (key == "quality") s.quality = std::clamp(int(num), 1, 5);
+      if (key == "pops") s.pops = num != 0;
+      if (key == "leveler") s.leveler = num != 0;
       if (key == "debug") s.debug = num != 0;
     } else if (section == "opponents") {
       if (key == "enabled") s.opponents = num != 0;
@@ -102,6 +113,9 @@ void ReadSettings(Settings& s) {
 /** the volumes and the reverb, which can change at any time */
 void UseLevels(const Settings& s) {
   g_volume = s.volume;
+  g_quality = s.quality;
+  g_pops = s.pops;
+  engine::Leveler::on = s.leveler;
   g_opponentVolume = s.opponentVolume;
   room::SetLevel(float(s.reverb));
 }
@@ -119,7 +133,7 @@ void WatchSettings() {
     Settings s = g_set;
     ReadSettings(s);
     UseLevels(s);
-    Log("settings read again: volume %.2f, opponents %.2f, reverb %.2f", s.volume, s.opponentVolume, s.reverb);
+    Log("settings read again: quality %d, pops %d, leveler %d, volume %.2f, opponents %.2f, reverb %.2f", s.quality, s.pops, s.leveler, s.volume, s.opponentVolume, s.reverb);
   }
 }
 
@@ -178,7 +192,7 @@ re::Catalog g_cat;
 void LoadPack() {
   g_cat = re::LoadCatalog(g_dir / L"RenewedEngine", g_set.engines, {}, &Log, g_set.pack);
   Log("pack %s: %d engines, %d exhausts, %d cars", g_cat.pack.c_str(), g_cat.engines, g_cat.exhausts, int(g_cat.vehicles.size()));
-  parts::Load(g_cat, g_dir / L"RenewedEngine" / g_cat.pack / L"parts.json", &Log);
+  parts::Load(g_cat, g_dir / L"RenewedEngine" / g_cat.pack / L"parts.json", &Log, g_set.engines);
 }
 
 // ---- the cars ----------------------------------------------------------------------------------------------------
@@ -230,7 +244,7 @@ const re::CatalogVehicle* FindVehicle(const std::string& name) {
 }
 
 /** the car's engine, with the parts fitted in the garage */
-void Identify(Car& c, uint32_t owner, uint32_t engine) {
+void Identify(Car& c, uint32_t owner, uint32_t engine, bool player) {
   const std::string name = CarName(owner);
   if (name != c.name) {
     c.name = name;
@@ -242,7 +256,8 @@ void Identify(Car& c, uint32_t owner, uint32_t engine) {
   if (!c.veh) return;
   const uint32_t config = U32(owner + O_Config);
   auto level = [&](uint32_t at) { return std::min<int>(g_base[config + at], 2); };
-  const parts::Fit fit{level(C_Exhaust), level(C_Headers), level(C_Intake), level(C_Turbo), level(C_Engine), level(C_Chip), g_base[config + C_ExhaustModel]};
+  parts::Fit fit{level(C_Exhaust), level(C_Headers), level(C_Intake), level(C_Turbo), level(C_Engine), level(C_Chip), g_base[config + C_ExhaustModel]};
+  fit.pops = g_pops || !fit.chip;
   const bool settled = fit == c.asked;  // (browsing the garage's list tries them one after the other)
   c.asked = fit;
   if (c.prof >= 0 && (fit == c.fit || !settled)) return;
@@ -255,7 +270,7 @@ void Identify(Car& c, uint32_t owner, uint32_t engine) {
   Log("%s: %s (exhaust %d, headers %d, intake %d, turbo %d, engine %d, chip %d, tail pipe %d; %.0f hp in the game, idle %.0f, max %.0f rpm)",
       c.name.c_str(), g_cat.profiles[size_t(prof)].id.c_str(), fit.exhaust, fit.headers, fit.intake, fit.turbo, fit.engine, fit.chip, fit.tail,
       F32(U32(engine + E_Tune) + ET_Hp), F32(engine + E_IdleOmega) * kRpm, F32(engine + E_MaxOmega) * kRpm);
-  re::AudioPrepare({prof});
+  re::AudioPrepare({prof}, SynthQuality(player));
 }
 
 /** The game's revs to the engine's: as they are, except around idle (the game idles its cars at 1000), or stretched when
@@ -270,20 +285,23 @@ double MapRpm(double rpm, double idle, double max, const grw::CarSpec& sp) {
 /** every 0.2 s: the nearest opponents get a voice, the first ones the full synth, the others the light one */
 void SelectOpponents(double now) {
   static double last = -10, capAt = 0;
-  static int cap = 100, full = 100;  // opponents heard, and those of them on the full synth
+  static int cap = 100, full = 1;  // opponents heard, and those of them on the full synth
   if (now - last < 0.2) return;
   last = now;
   const int most = g_set.opponentCars ? g_set.opponentCars + 4 : 0;
-  cap = std::min(cap, most), full = std::min(full, g_set.opponentCars);
+  // quality 1: two opponents on the full synth, 2: those of the ini, from 3 on: all that are heard
+  const int q = g_quality, mostFull = q >= 3 ? most : q == 2 ? g_set.opponentCars : std::min(2, g_set.opponentCars);
+  cap = std::min(cap, most), full = std::min(full, mostFull);
   if (now - capAt > 1) {
     capAt = now;
     // (the light synth costs a quarter of the full one: a car goes to it before another one is silenced)
-    if (re::AudioCpu() > 55 && cap > 0) {
+    if (re::AudioCpu() > 50 && cap > 0) {
       full > 0 ? --full : --cap;
       Log("synth at %.0f %% of a core: %d opponents at most, %d in full", re::AudioCpu(), cap, full);
-    } else if (re::AudioCpu() < 42) {
-      if (cap < most) cap++;
-      else if (full < g_set.opponentCars) full++;
+    } else if (cap < most) {
+      if (re::AudioCpu() < 42) cap++;
+    } else if (full < mostFull && re::AudioCpu() < 38) {  // (the full synth costs up to 15 % of a core a car)
+      full++;
     }
   }
   std::vector<std::pair<double, Car*>> close;
@@ -299,7 +317,7 @@ void SelectOpponents(double now) {
   for (size_t i = 0; i < close.size() && int(i) < cap; i++) {
     Car& c = *close[i].second;
     c.voiced = true;
-    c.light = int(i) >= full || c.dist > (c.light ? 38 : 45);
+    c.light = int(i) >= full || (q < 3 && c.dist > (c.light ? 38 : 45));
   }
 }
 
@@ -320,7 +338,7 @@ void AfterUpdate(uint32_t ent, bool player) {
   if (c.sim != sim || now - c.checked > 0.5) {
     c.checked = now;
     if (c.sim != sim) c = Car{.sim = sim, .seen = now, .checked = now};
-    Identify(c, owner, eng);
+    Identify(c, owner, eng, player);
   }
   const re::V3 where = Vec(ent + A_Position), ear = Vec(kListener + 48);
   c.dist = Dist(where, ear);
@@ -356,6 +374,7 @@ void AfterUpdate(uint32_t ent, bool player) {
   f.key = ent;
   f.active = true;
   f.profile = c.prof;
+  f.quality = SynthQuality(player);
   f.rpm = MapRpm(gameRpm, idle, max, sp);
   f.throttle = throttle;
   f.speed = std::fabs(speed);

@@ -77,7 +77,9 @@ four-cylinder is heard as a single one turning twice as fast: a moped.
 
 The 240SX is the example to copy.
 
-## 5. Its level, its exhaust and its small settings (optional)
+## 5. Its exhaust and its small settings (optional)
+
+How a petrol car sounds beyond its sizes is one line of `tuning.json`: [tune a car](TUNING.md). A car without a line there plays with its sizes alone.
 
 A car's entry can also change its engine's sheet, as the 280Z's does:
 
@@ -88,6 +90,8 @@ A car's entry can also change its engine's sheet, as the 280Z's does:
   "set": {"voice": {"level": 0.4, "idleLevel": 6.7}, "detail": {"steep": 0.3}}
 }
 ```
+
+(`voice` and `detail` only count on RenewedEngine's own synth: the far opponents, the bus, the engines chosen in the ini.)
 
 - `voice.level` and `voice.idleLevel` (dB) bring the car, and its idle, to the loudness of the others. Compare the `pull` and `idle` that `PartsTest` prints
   with those of a similar car.

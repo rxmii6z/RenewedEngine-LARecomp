@@ -8,12 +8,13 @@
 [How it works](docs/HOW_IT_WORKS.md) &middot;
 [Vehicles](docs/VEHICLES.md) &middot;
 [Change a car](docs/ADD_A_CAR.md) &middot;
+[Tune a car](docs/TUNING.md) &middot;
 [Fix a sound](docs/FIX_A_SOUND.md) &middot;
 [Report a bug](https://github.com/rxmii6z/RenewedEngine-LARecomp/issues)
 
 [RenewedEngine](https://github.com/rxmii6z/RenewedEngine) gives the cars of GTA San Andreas a simulated engine instead of
 a recording: the cylinders fire, the pressure runs through the exhaust, and you hear what comes out of the tailpipe.
-This mod brings it to *Midnight Club: Los Angeles*, played on PC with [LARecomp](https://github.com/mzzvxm/LARecomp).
+This mod brings it to *Midnight Club: Los Angeles*, played on PC with [LARecomp](https://github.com/mzzvxm/LARecomp), with a simulation of its own for the petrol engines.
 
 **Every vehicle of the game has its engine**: 65 of them and the Nissan GT-R that LARecomp adds, from the 1.8 of the 1983 Golf to the V12s, with the rotaries, the
 motorcycles, the police cars and the city bus. See [the list](docs/VEHICLES.md).
@@ -32,13 +33,13 @@ This is a separate project: it is not part of LARecomp, nor endorsed by its auth
 
 | Part | What you hear |
 |---|---|
-| Exhaust system | rawer, with more bite at level 2. The tailpipe model fitted counts too |
-| Exhaust headers | another tone, more so at level 2, which has no catalytic converter. Also with a turbo fitted |
+| Exhaust system | louder and rawer, more so at level 2, and still the voice of the car. The tailpipe model fitted counts too |
+| Exhaust headers | another tone, more so at level 2. A turbo brings its own manifold, which takes their place |
 | Cold air intake | a little more induction noise when you accelerate |
-| Forced induction | a turbocharged engine: another tone, more bass. On an engine that has a turbo or a supercharger, a bigger one |
+| Forced induction | a turbocharged engine: louder, with more bass, and each cylinder still heard. On an engine that has a turbo or a supercharger, a bigger one |
 | Engine upgrade | a rougher idle at level 2, revs that rise and fall faster |
-| On-board computer | a sharper answer to the pedal. At level 2 with the level 2 exhaust, it pops when you lift |
-| Tailpipe models (body shop) | deeper, sharper or raspier, five of them. Cars only |
+| On-board computer (ECU) | a sharper answer to the pedal. **At its highest level, pops and bangs** when you lift, change gear or hit the limiter. A louder exhaust lets them out better. `Pops=0` in the ini turns them off |
+| Tailpipe models (body shop) | wider tips, a little louder. Five of them, cars only |
 | Nitrous, clutch, gear kit, suspension | nothing on the engine. The nitrous keeps the game's sound |
 
 One part alone is a mild change, above all with the stock exhaust, which muffles a lot. Together they are easy to hear.
@@ -101,13 +102,16 @@ Still stuck? [Open an issue](https://github.com/rxmii6z/RenewedEngine-LARecomp/i
 
 ## Settings
 
-In `RenewedEngine.ini`, which explains each setting and lists every car by its real name. You can change the two volumes and the reverb while you play: save the file, and you hear it within a second. The rest is read
+In `RenewedEngine.ini`, which explains each setting and lists every car by its real name. You can change the quality, the pops, the leveler, the two volumes and the reverb while you play: save the file, and you hear it within a second. The rest is read
 when the game starts.
 
 | Setting | Default | What it does |
 |---|---|---|
 | `Pack` | `Realistic` | the folder of `RenewedEngine` the engines come from |
 | `Volume` | `0.45` | engine volume, from 0 to 2: your car's, the other racers' and the police's. The game's own volume sliders apply too |
+| `Quality` | `4` | how finely the engines are worked out, 1 (light) to 5 (heavy). Go down if the sound crackles. 5 hardly changes more |
+| `Pops` | `1` | pops and bangs in the exhaust, `0` = none. They need the ECU of the garage: at its highest level to hear them well, the first one only gives a few small ones |
+| `Leveler` | `1` | brings quiet and loud sounds closer, for loudspeakers. `0` = as far apart as in reality: very quiet idles, very loud race cars |
 | `MuteGameEngine` | `1` | mutes the game's engine sound, only for the cars that have a new one |
 | `Reverb` | `1` | the game's reverb on the new engines: `0` = none, up to `3` |
 | `Debug` | `0` | `1` = writes what the game reports to `RenewedEngine.log`, once a second |
@@ -117,8 +121,8 @@ when the game starts.
 ## Good to know
 
 - **Tested with** LARecomp 1.0.9 on Windows 11. Later versions may need an update of the mod.
-- **Performance**: a car takes 3 to 12 % of one core of a Core i5-13420H, the V12s the most, and a rotary up to 18 %. The lighter version, for the opponents further
-  away, takes 2 to 5 %. When it gets too heavy, the mod uses the lighter version for more of them, then plays fewer.
+- **Performance**: at the default `Quality`, your car takes 13 to 22 % of one core of a Ryzen 7 5800X, the V12s the most, and each opponent 5 to 13 %. At quality 5, your car takes 20 to 37 %.
+  The mod stays under half of one core: when it gets too heavy, it uses a lighter version for more of the opponents, then plays fewer.
 - **What was checked**: every vehicle and its parts were tested outside the game, for levels and errors. In the game, only a few cars
   were driven, mostly the 240SX.
 - **Cars added by other mods** keep the sound they come with. You can [give them an engine](docs/ADD_A_CAR.md).
@@ -173,7 +177,7 @@ powershell -ExecutionPolicy Bypass -File tools\install.ps1
 LARecomp is looked for in `C:\LARecomp`: add `-LARecomp <folder>` to both scripts if yours is elsewhere.
 `tools\install.ps1 -Remove` uninstalls, and `tools\package.ps1` makes the zip of a release.
 
-RenewedEngine itself is a submodule, used unmodified: its code is not copied here. Once a day a
+RenewedEngine itself is a submodule: its code is not copied here. Once a day a
 [workflow](.github/workflows/sync-renewedengine.yml) looks for a new version of it, builds the mod with it, tests every vehicle, and takes it if
 all is well. To get it on your side, then build again:
 
@@ -185,7 +189,7 @@ More about this in [How it works](docs/HOW_IT_WORKS.md#taking-a-new-version-of-r
 
 ## Credits and licence
 
-- [RenewedEngine](https://github.com/rxmii6z/RenewedEngine), by rxmii6z: the simulation, and the engines the others are derived from.
+- [RenewedEngine](https://github.com/rxmii6z/RenewedEngine), by rxmii6z: what this mod is built on, its simulation for the far opponents and the bus, and the engines the others are derived from.
 - [LARecomp](https://github.com/mzzvxm/LARecomp), by its authors: the game on PC.
 - Licence: [AGPL-3.0](LICENSE), like RenewedEngine. The other code the release contains is listed in
   [licenses](licenses/README.md).

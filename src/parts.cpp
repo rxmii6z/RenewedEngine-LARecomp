@@ -1,16 +1,20 @@
 #include "parts.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <map>
 #include <string>
 #include <tuple>
 
+#include "sheet.h"
+#include "voice.h"
+
 namespace parts {
 namespace {
 
 using grw::json::Value;
-constexpr size_t kRoom = 2000;  // engines a session can make: every one costs a sheet (a few kB), its synth comes and goes
+constexpr size_t kRoom = 2100;  // engines a session can make: every one costs a sheet (a few kB), its synth comes and goes
 
 Value g_parts;
 size_t g_next = 0;
@@ -127,22 +131,83 @@ const Value& Levels(const std::string& car, const char* part) {
   return none;
 }
 
+/** the parts, in the order they go on */
+struct Part {
+  const char* name;
+  int level;
+};
+std::array<Part, 7> Listed(const Fit& f) {
+  return {{{"exhaust", f.exhaust}, {"tail", f.tail}, {"headers", f.headers}, {"intake", f.intake}, {"engine", f.engine}, {"turbo", f.turbo}, {"chip", f.chip}}};
+}
+
+/** the cars that play on engine.h: their sheet as they left the factory, and their entry of tuning.json */
+struct Live {
+  std::string engine;
+  Value factory, tuning;
+};
+std::map<std::string, Live> g_live;
+
+/** the parts of the garage, put on a sheet one after the other */
+void Fitting(Value& sheet, const std::string& car, const Fit& fit) {
+  Fitted on;
+  for (const auto& p : Listed(fit))
+    if (const Value& levels = Levels(car, p.name); p.level > 0 && levels.size()) Apply(sheet, levels[std::min(size_t(p.level), levels.size()) - 1], on);
+  // a turbo fitted to an engine that had none comes on a manifold of its own: the headers' level says which
+  if (const Value& turbo = Levels(car, "turbo"); fit.turbo > 0 && turbo.size()) {
+    const Value& manifolds = turbo[std::min(size_t(fit.turbo), turbo.size()) - 1]["headers"];
+    if (size_t(fit.headers) < manifolds.size()) Apply(sheet, manifolds[size_t(fit.headers)], on);
+  }
+  if (!fit.pops) Child(Child(sheet, "afterfire"), "overrunFuel") = Value{.type = Value::Type::Number, .num = 0};
+}
+
+/** the sheet of engine.h for this car with these parts, put in its profile */
+void PutLive(Value& profile, const std::string& car, const Live& live, const Fit& fit) {
+  Value fitted = live.factory;
+  Fitting(fitted, car, fit);
+  const Value made = sheet::Make(fitted, live.factory, live.engine, fit, live.tuning);
+  Child(profile, "idleRpm") = made["idle"];
+  Child(profile, "live") = made;
+}
+
+/** every petrol car of the pack gets a profile of its own (two cars may share one), with a sheet for engine.h */
+void LoadLive(re::Catalog& cat, const std::filesystem::path& dir, const std::map<std::string, std::string>& chosen) {
+  std::string err;
+  const Value leveler = grw::json::parseFile(dir / L"leveler.json", &err);
+  if (!leveler.isObject()) return g_log("leveler.json: %s: the cars keep RenewedEngine's own synth", err.empty() ? "not found" : err.c_str());
+  const Value tuning = grw::json::parseFile(dir / L"tuning.json", &err);
+  if (!tuning.isObject()) return g_log("tuning.json: %s: the cars keep RenewedEngine's own synth", err.empty() ? "not found" : err.c_str());
+  engine::Voice::SetLeveler(leveler);
+  grw::EngineSynth::makeGuest = &engine::Voice::Make;
+  for (auto& [name, veh] : cat.vehicles) {
+    if (veh.stock < 0 || chosen.count(name)) continue;  // (an engine chosen in the ini keeps RenewedEngine's synth)
+    const grw::CarSpec& stock = cat.profiles[size_t(veh.stock)];
+    if (stock.engineType == grw::EngineType::Diesel) continue;
+    Value profile = stock.raw;
+    if (!profile.find("ownId")) Child(profile, "ownId") = Str(stock.id.c_str());
+    Child(profile, "id") = Str(("live:" + name).c_str());
+    const Live& live = g_live[name] = {veh.engine, sheet::Factory(stock.raw, name, veh.engine, tuning[name]), tuning[name]};
+    PutLive(profile, name, live, {});
+    cat.profiles[g_next] = grw::carFromJson(profile);
+    veh.stock = int(g_next++);
+  }
+  g_log("live engines: %d cars", int(g_live.size()));
+}
+
 }  // namespace
 
-void Load(re::Catalog& cat, const std::filesystem::path& file, re::CatalogLog log) {
+void Load(re::Catalog& cat, const std::filesystem::path& file, re::CatalogLog log, const std::map<std::string, std::string>& chosen) {
   g_log = log;
   std::string err;
   g_parts = grw::json::parseFile(file, &err);
   if (!g_parts.isObject()) log("parts.json: %s: the parts of the garage do not change the sound", err.empty() ? "not found" : err.c_str());
   g_next = cat.profiles.size();
   cat.profiles.resize(g_next + kRoom);
+  LoadLive(cat, file.parent_path(), chosen);
 }
 
 int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit) {
-  const struct { const char* name; int level; } list[] = {{"exhaust", fit.exhaust}, {"tail", fit.tail}, {"headers", fit.headers}, {"intake", fit.intake},
-                                                          {"engine", fit.engine}, {"turbo", fit.turbo}, {"chip", fit.chip}};
   std::string what;
-  for (const auto& p : list)
+  for (const auto& p : Listed(fit))
     if (p.level > 0 && Levels(veh.name, p.name).size()) what += std::string(1, '+') + p.name + std::to_string(p.level);
   if (what.empty()) return veh.stock;
   auto [it, isNew] = g_made.try_emplace({veh.name, fit}, veh.stock);
@@ -152,16 +217,11 @@ int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit) {
     return veh.stock;
   }
   Value sheet = cat.profiles[size_t(veh.stock)].raw;
-  Fitted on;
-  for (const auto& p : list)
-    if (const Value& levels = Levels(veh.name, p.name); p.level > 0 && levels.size()) Apply(sheet, levels[std::min(size_t(p.level), levels.size()) - 1], on);
-  // a turbo fitted to an engine that had none comes on a manifold of its own: the headers' level says which
-  if (const Value& turbo = Levels(veh.name, "turbo"); fit.turbo > 0 && turbo.size()) {
-    const Value& manifolds = turbo[std::min(size_t(fit.turbo), turbo.size()) - 1]["headers"];
-    if (size_t(fit.headers) < manifolds.size()) Apply(sheet, manifolds[size_t(fit.headers)], on);
-  }
+  Fitting(sheet, veh.name, fit);
   // (the car stays the same car: its own small differences do not change with what is fitted to it)
-  Child(sheet, "ownId") = Str(cat.profiles[size_t(veh.stock)].id.c_str());
+  const auto live = g_live.find(veh.name);
+  if (live == g_live.end()) Child(sheet, "ownId") = Str(cat.profiles[size_t(veh.stock)].id.c_str());
+  else PutLive(sheet, veh.name, live->second, fit);
   Child(sheet, "id").str += what;
   // (the slot is filled before anything can name it: the sound's threads only read the ones they were given)
   cat.profiles[g_next] = grw::carFromJson(sheet);

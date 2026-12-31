@@ -1,4 +1,4 @@
-# Puts a pack together: upstream's engines and exhausts, unchanged, plus this port's own, and this port's vehicles.
+# Puts a pack together: upstream's engines and exhausts, unchanged, plus this port's own, and this port's vehicles, parts and settings.
 # cmake -DUPSTREAM=<pack dir> -DOWN=<pack dir> -DOUT=<pack dir> -P make_pack.cmake
 file(MAKE_DIRECTORY "${OUT}")
 foreach(f engines exhausts)
@@ -20,6 +20,6 @@ foreach(f engines exhausts)
   endforeach()
   file(WRITE "${OUT}/${f}.json" "${all}\n")
 endforeach()
-foreach(f vehicles parts)
+foreach(f vehicles parts tuning leveler)
   file(COPY_FILE "${OWN}/${f}.json" "${OUT}/${f}.json")
 endforeach()

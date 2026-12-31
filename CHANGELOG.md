@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased
+
+**A new simulation for every petrol engine**, worked out from the real sizes of each car: 65 of the 66 vehicles, with the rotaries and the motorcycles. The city bus keeps
+its sound.
+
+### What's new for players
+
+- **New engines.** The gas of each cylinder, the crankshaft it turns and every pipe up to the tips are simulated, in place of the engines of 0.2.0.
+- **Idles that live.** No firing is quite like the one before, and the "tube" sound is much weaker.
+- **Turbos**: they spool up, and let their pressure out when you lift. The RX-7 has its two turbos one after the other.
+- **The R8 sounds like the V8 it is**, no longer like a V10.
+- **Made for loudspeakers.** The idle comes up and full throttle comes down, without the compressed sound.
+- **Tuned cars keep their character.** The parts of the garage open up the exhaust of the car, they no longer put a bare pipe in its place: louder and
+  sharper, without the "tube" sound at idle. A turbo no longer smothers them: each cylinder is still heard behind it. With several parts, the exhaust leads and the others step back.
+- **A tuned car is really louder.** The leveler used to hide more than half of what the parts bring, above all on the V8, V10 and V12.
+- **Pops and bangs you can hear**, with the ECU of the garage at its highest level: when you lift, change gear or hit the limiter. They crack as in 0.2.0, down to
+  the lowest revs.
+- **Two new switches** in the ini, that you can change while you play: `Pops` turns the pops off, and `Leveler` the leveler.
+- **A `Quality` setting**, from 1 to 5 (4 at first), that you can change while you play.
+- **More opponents in full detail**: all those you hear, when the processor follows.
+
+**Updating from 0.2.0.** Extract everything over the old files, the `RenewedEngine` folder too: it has two new files. `RenewedEngine.ini` has three new lines, `Quality`, `Pops` and `Leveler`. If you keep
+your own, add them to change them: without them, the mod plays at quality 4 with both on.
+
+### Technical changes
+
+- New folder `engine/`: the simulation (`engine.cpp`), the ear behind the car (`voice.cpp`) and the leveler (`leveler.h`).
+  [What it does](docs/HOW_IT_WORKS.md#the-engines).
+- New `src/sheet.cpp`: makes the sheet of that simulation from the pack and the parts of the garage.
+- New `data/Realistic/tuning.json` and `leveler.json`: [how to tune a car](docs/TUNING.md).
+- RenewedEngine lets a mod bring its own simulation (`EngineSynth::makeGuest`), and builds a synth at the quality it is asked for. It still plays the far opponents, the bus and
+  the engines chosen in the ini.
+- `engines.json`: the 1970 Challenger has short cast manifolds, and the Skyline a relief valve on its turbos.
+- The mod takes 50 % of a core at most. It was 55 %.
+- New test, `DriveTest`: the same short drive every time, to a wav.
+
 ## 0.2.0
 
 **A clearer, deeper and more detailed engine**, on 65 of the 66 vehicles. The city bus, a diesel, sounds as in 0.1.0.

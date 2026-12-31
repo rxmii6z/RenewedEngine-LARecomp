@@ -6,10 +6,13 @@ For those who want to change the mod, or keep it working after an update.
 
 | File | What it does |
 |---|---|
-| `external/RenewedEngine` | RenewedEngine, a git submodule, never modified. Its `core` and `windows/audio_xaudio2.cpp` are compiled as they are |
+| `external/RenewedEngine` | RenewedEngine, a git submodule: what is changed for this mod is changed there, for both. Its `core` and `windows/audio_xaudio2.cpp` are compiled as they are |
+| `engine/engine.cpp` | the simulation of the petrol engines |
+| `engine/voice.cpp`, `engine/leveler.h` | the ear behind the car, and the leveler for loudspeakers |
 | `loader/` | `MFReadWrite.dll`: passes the calls on to Windows' own file and loads `RenewedEngine.asi` |
 | `src/main.cpp` | the adapter: hooks the game, reads the cars, mutes their loops, feeds the core |
 | `src/parts.cpp` | the engine as the parts of the garage make it |
+| `src/sheet.cpp` | turns the pack's sizes into the pipes, boxes and valves of `engine/` |
 | `src/room.cpp` | the game's reverb |
 | `src/output.cpp` | the end of the chain: RenewedEngine's rendering, that reverb, the 30 Hz cut, then the limiter |
 | `src/speaker.h` | leaves out what no loudspeaker plays, under 30 Hz |
@@ -48,37 +51,56 @@ load, limiter, speed, and the positions of the car and the camera. A few choices
   the torque.
 - **Volume**: the game's sliders apply. When the game silences the car (menus, loading), so does the mod.
 - **Traffic**: never touched. The game plays it with another class (`mcAmbientVehicleAudioEntity`), which the mod does not hook.
-- **Opponents** (the other racers and the police, `mcOpponentAudioEntity`): the nearest get the full simulation, the next ones a lighter one. When the sound takes more than 55 % of a core, more of them get the
+- **Opponents** (the other racers and the police, `mcOpponentAudioEntity`): the nearest get the full simulation, the next ones a lighter one. When the sound takes more than 50 % of a core, more of them get the
   lighter one, then the furthest are left out (`SelectOpponents`). They play at `[Opponents] Volume` (1),
   and never louder than at 8 m: at the start of a race they are all around the camera. At 0.5, the player's engine covered them from 20 m on.
-- **Settings**: a thread looks at `RenewedEngine.ini` twice a second. When it was saved, the two volumes and the reverb are read again and
+- **Settings**: a thread looks at `RenewedEngine.ini` twice a second. When it was saved, the quality, the pops, the leveler, the two volumes and the reverb are read again and
   used at once (`WatchSettings`). The rest needs a restart.
 
 ## The engines
 
-The simulation is RenewedEngine's own. Which one plays depends on the engine:
+Which simulation plays depends on the engine:
 
-| Engine | In RenewedEngine's `core/synth` |
+| Engine | Simulation |
 |---|---|
-| four-stroke petrol: every car and motorbike but the three below | `pipes.cpp` |
-| the rotaries of the RX-7 and the RX-8 | `rotary.cpp` |
-| the diesel of the city bus | `cylinders.cpp` |
+| every petrol engine: cars, motorcycles, rotaries | `engine/engine.cpp`, here |
+| the same for the opponents who only get the light version, and for an engine chosen in the ini | RenewedEngine's `core/synth` |
+| the diesel of the city bus | RenewedEngine's `cylinders.cpp` |
 
-What makes the petrol engines sound clear:
+`engine/` works the engine out from its sizes, in real units (Pa, kg, m, K):
 
-- **The cylinders** breathe through their valves into pipes of their own length. A wave runs each way in each pipe, and the crest of a strong one runs faster
-  than its foot: this gives a loud exhaust its edge.
-- **The runners stand in a row along the plenum**: the throttle hears the near cylinders first and the far ones a moment later. When they all came at the same
-  point, the engine was one plain note, without detail.
-- **The exhaust** is twice as loud against the intake and the block as in 0.1.0, and the hiss of the gas 8 dB lower.
-- **Nothing bends the peaks.** 0.1.0 rounded them, which was heard as saturation on a race exhaust. The [last stage](#the-last-stage) makes room for them.
+- **The cylinders** hold a mass of gas. It is compressed, it burns, it expands, and it leaves through valves that open as the cam says. No firing is quite like the one before.
+- **The crankshaft** is turned by that pressure and slowed by its friction. At idle, the throttle and the spark hold the revs, as the computer of a real car does: the small
+  irregularities of an idle come from there.
+- **Each pipe** carries a wave each way. The gas rubs on its walls, and the crest of a strong wave runs faster than its foot: this gives a loud exhaust its edge.
+- **Where pipes meet**, the pressures and the flows balance. The two banks of a V engine are joined or not, as on the car.
+- **The silencers** are chambers and packing. A stock one has a valve: shut at idle, it opens with the flow.
+- **The noise** of the gas comes from the gas that goes fast: at the valves, in the silencers, at the tips. None is added.
+- **The intake** goes from the mouth to the valves: airbox, duct, throttle, plenum, runners.
+- **Turbo and supercharger**: a wheel that the exhaust spins up, a relief valve that lets the pressure out when you lift, a blower turned by the crankshaft.
+- **Lifting off**: the fuel is cut, then comes back. What did not burn may burn in the exhaust, and pops: often and hard with the ECU at its highest level, hardly with the first one (`pops` and `popForce` of the
+  sheet, `popEvery` for how much fuel gathers before each one). The flame crosses the pocket of fuel, faster in a long one and in hot gas, then stops at once at its end: that is the crack (`Engine::Pop`). The wave then goes through the car's own
+  pipes. While it pops, the computer keeps the valves of the silencers open (`popValve`): shut, they turned the pops, and the whole car, into thuds as the revs fell. `Pops=0` in the ini makes the sheet without them.
+- **The rotaries**: the six faces of the two rotors, their ports in place of valves.
+- **The block**: the engine itself, which is heard at idle.
 
-Four values of `detail` set this, `plenum`, `exhaust`, `jet` and `steep`. A car needs none of them: the usual ones are RenewedEngine's defaults. In this pack, the
-motorbikes keep their older balance, the 280Z and the 1996 Impalas have a lower `steep`, and four old American V8s (1969 Camaro, 1965 Malibu, 1964 Impala, 1979 Trans Am) a louder
-`exhaust`.
+`engine/voice.cpp` adds up the exhaust, 3 m away, the intake and the block, 6 m away, with their echo on the road. `engine/leveler.h` makes the result fit for
+loudspeakers.
 
-The rotary's level is fixed (`detail.out`), the same for all its exhausts. The level of the other engines is worked out from their power and their silencers: on
-most of them, a part changes the tone more than the loudness.
+**The code is the same for every car.** What a car needs is in its sizes, then in `tuning.json`: [how to tune a car](TUNING.md).
+
+`src/sheet.cpp` makes the sheet of `engine/` from the pack, with the parts of the garage on it. It goes into the profile of the car under `live`. RenewedEngine asks
+`EngineSynth::makeGuest` for each synth it builds: `Voice::Make` answers for the profiles that have this sheet, and leaves the others to RenewedEngine.
+
+`Quality` in the ini is how finely all this is worked out, never the character of the car:
+
+| `Quality` | Your car | The opponents |
+|---|---|---|
+| 1 | plain | plain, two at most |
+| 2 | plain | plain, those of `Cars` |
+| 3 | finer pipes | finer pipes, all that are heard |
+| 4 | also 96 000 times a second, and a more detailed block | as 3 |
+| 5 | 192 000 times a second, 96 000 from ten cylinders up | as 3 |
 
 **A sound problem is solved here, or in the sizes of the car, never with a filter**: [when a car sounds wrong](FIX_A_SOUND.md).
 
@@ -106,6 +128,22 @@ parts one after the other while you browse), it makes the engine:
 
 There is no tone curve and no level set by hand (but for the bus): a part changes what the real one changes, and the simulation does the rest.
 
+The simulation of `engine/` takes the intake, the engine, the turbo and the computer from there. For the exhaust, the headers and the tailpipe, it starts from the
+line the car left the factory with and opens it up (`FitParts` in `src/sheet.cpp`): a bare pipe in its place would ring like a tube at idle.
+
+| Part | Level 1 | Level 2 |
+|---|---|---|
+| Exhaust | pipes 5 % wider, tips 12 %, catalytic converter a quarter shorter, 20 % less wool | pipes 10 % wider, tips 35 %, catalytic converter half as long, 40 % less wool |
+| Headers | a quarter of the way to the length of those of `parts.json`, 3 % wider, catalytic converter a quarter shorter | half of the way, 7 % wider, catalytic converter half as long |
+| Tailpipe | tips 10 % wider for each model, 50 % at most with the exhaust | |
+| Engine | 70 % of the race cams, an idle 10 % less even | the same, 25 % less even |
+| Turbo | short manifold, a turbine housing 2.25 times wider, which lets the beat of each cylinder through, an electric motor on the shaft that keeps the boost up, and a whole line that grows with the boost | the same with a housing 3 times wider and a catalytic converter 40 % shorter |
+
+Alone, a part gives all of this. Together, the exhaust and the turbo lead and the others step back, or the whole sounds confused (`share` in `FitParts`). With three
+parts or more, the intake keeps 25 % of its change, the cams 40 %, the headers 50 %. With two parts, it is halfway.
+
+The table below is what `parts.json` changes. The far opponents, which RenewedEngine plays, follow all of it.
+
 | Part | What changes in the engine |
 |---|---|
 | Exhaust | level 1: one silencer of type `turbo`, no resonator, no catalytic converter in the line, wider pipes and tips. Level 2: the same with a straight-through silencer and wider pipes still. The rotaries keep a catalytic converter and have packed silencers, and the bikes have sizes of their own |
@@ -119,7 +157,7 @@ There is no tone curve and no level set by hand (but for the bus): a part change
 Two parts that change the same size do not add up: the one that goes further from stock counts (`Fitted` in `src/parts.cpp`). A tailpipe takes the place of
 the silencer that the exhaust system has already shortened, it does not shorten it again.
 
-So a part is heard as much as the simulation says. The exhaust, the tailpipe and the headers change the sound the most. The intake, the engine and the
+So a part is heard as much as the simulation says. The exhaust, the turbo and the headers change the sound the most. The tailpipe, the intake, the engine and the
 computer alone change the loudness by less than 1 dB on most cars.
 The exhaust covers most of what an open cone adds to the intake.
 
@@ -130,7 +168,7 @@ A turbo bought for an engine that had none brings its own manifold, which replac
 its manifold with the stock headers, then with level 1. With level 2 it has the one in its own `set`. Without that list, headers
 could not be heard on a car with a turbo.
 
-Each set of parts is made once. There is room for 2000 in a session. After that, new sets sound like the stock car.
+Each set of parts is made once. There is room for about 2000 in a session. After that, new sets sound like the stock car.
 An engine chosen in the ini (`[Vehicles]`) stays as it is, whatever the parts.
 
 The game plays its own turbo whistle, blow-off, intake and nitrous sounds, and the mod leaves them. This is why a turbo
@@ -148,7 +186,7 @@ eight times quieter (`kQuiet`), which that mixer never bends, then turned up aga
 better with the game's own sounds, and a race exhaust has room.
 
 Then what is under 30 Hz is left out (`src/speaker.h`): no loudspeaker plays it, and it only shakes the cone of a small one, which then rattles on all the rest. It is the
-same for every car, and the only filter of the chain.
+same for every car. The new engines have none left there: their [leveler](TUNING.md#levelerjson) takes it out already.
 
 The limiter (`src/limiter.h`) sees each peak 3 ms ahead and turns the
 whole sound down before it comes: the wave keeps its shape. It lets out 0.7 of full scale at most, so that the music and the effects of the game fit on top.
@@ -180,6 +218,8 @@ They run without the game, from the `build` folder:
 | `.\PartsTest.exe dist\RenewedEngine all 0 13` | the same for one car in 13 (0 to 12). All the cars take several minutes: run a few shares at once |
 | `.\PartsTest.exe dist\RenewedEngine vp_mzd_rx8_06 0 5` | one fifth (0 to 4) of 120 sets spread over all the combinations |
 | `.\PartsTest.exe dist\RenewedEngine wav vp_mzd_rx8_06 2220200 car.wav` | writes one set of parts to a wav, to listen to it. The levels: exhaust, headers, intake, turbo, engine, chip, tailpipe. |
+| `.\DriveTest.exe dist\RenewedEngine vp_mzd_rx8_06 2220200 car.wav 2` | a short drive as in the game, always the same, to a wav. The last number is the quality, 1 to 4. It also says what it costs. More cars can follow |
+| `.\DriveTest.exe dist\RenewedEngine vp_mzd_rx8_06 2220200 sheet` | prints the sheet the simulation receives |
 | `.\RoomTest.exe` | the reverb: it fades, grows with its settings, and costs little |
 | `.\NoGearboxTest.exe dist\RenewedEngine` | no gearbox sound comes out of the synth |
 | `.\RenewedEngineTest.exe dist\RenewedEngine vp_nsn_240sx_98 <folder> drive` | RenewedEngine's own test: renders a car to a wav in that folder, to listen to it |

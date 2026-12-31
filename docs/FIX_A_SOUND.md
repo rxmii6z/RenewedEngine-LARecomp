@@ -12,9 +12,10 @@ If the maths are right, the sound is right. When a car sounds wrong, either a si
 | Not a fix | A fix |
 |---|---|
 | a low-pass, a high-pass, a notch, an equaliser | the real size of the pipe, the silencer, the airbox or the manifold |
-| a tone curve (`voice.full`, `voice.idle`) | the missing physics, added to RenewedEngine's `core/synth` for every car |
+| a tone curve (`voice.full`, `voice.idle`) | the missing physics, added to `engine/` for every car |
 | a loss made up to remove the high notes | a loss that comes from the gas: rubbing, a jet, fibres |
 | a curve copied from a recording | nothing: no recording is used |
+| a change of `engine/` for one car | its size, or its line in `tuning.json` ([how](TUNING.md)) |
 
 The level is not a filter: `detail.out`, `voice.level` and `voice.idleLevel` change every note by the same amount. Use them for a car that is too loud or too
 quiet, not to hide a defect.
@@ -34,6 +35,19 @@ quiet, not to hide a defect.
    dropped: each step is compared by ear with the last version that people liked.
 
 ## What it was, so far
+
+On the petrol engines of `engine/`:
+
+| What you hear | The cause | What to change |
+|---|---|---|
+| An idle like a tube, or a hum | the stock silencer lets the waves of its pipes through | its shut valve and its two chambers: `idle` in `tuning.json` |
+| An idle too even, like a machine | every firing is the same | `idle.variation` |
+| A V8 like a V10 | the two banks are joined, and their uneven puffs even out | `"crossover": false`, if the real car has two separate lines |
+| Compressed | the leveler brings quiet and loud too close | `squeeze` in `leveler.json`, lower |
+| Rasps at high revs | the waves turn into shocks too soon, or a pipe is too thin | the width of the pipe, then `steepness` |
+| A slam when you lift | too little air is left to the engine | `overrunAir` |
+
+On RenewedEngine's own synth:
 
 | What you hear | The cause | What to change |
 |---|---|---|
@@ -59,5 +73,5 @@ engine ([the list](HOW_IT_WORKS.md#the-parts)). Nothing may be added in their pl
 Between the engine and you, the bonnet, the walls of the cabin and the ear are simple filters too. They stand for something real that is not the engine, and are the
 same for every car. Do not adjust them to hide the defect of one.
 
-`src/speaker.h` leaves out what is under 30 Hz, which no loudspeaker plays. It is the same for every car. It once added body, bite and overtones to the whole
+`engine/leveler.h` turns the volume for loudspeakers, without picking notes. `src/speaker.h` leaves out what is under 30 Hz, which no loudspeaker plays. It is the same for every car. It once added body, bite and overtones to the whole
 engine: that is the band of a telephone, and it sounded like one.

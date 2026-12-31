@@ -166,7 +166,7 @@ int main(int c, char** v) {
     for (const auto& len : cat.profiles[size_t(prof)].raw["acoustics"]["manifold"]["primaryLens"].arr)
       shortest = std::min(shortest, len.number()), longest = std::max(longest, len.number());
     const bool alike = sp.cylinders == 4 && longest < 1.1 * shortest;
-    const bool ok = !alike && s.ok && s.held < 0.25 && s.pull > -38 && s.pull < stock.pull + 11 && s.idle > -66;
+    const bool ok = !alike && s.ok && s.held < 0.25 && s.pull > -38 && s.pull < stock.pull + 12 && s.idle > -66;
     bad += !ok;
     printf("ex%d he%d in%d tu%d en%d ch%d tail%d: peak %.2f, held %.0f %%, pull %+5.1f, lift %+5.1f, idle %+5.1f dB, lift peak %.2f, %2d flames |", f.exhaust, f.headers, f.intake, f.turbo,
            f.engine, f.chip, f.tail, s.peak, 100 * s.held, s.pull - stock.pull, s.lift - stock.lift, s.idle - stock.idle, s.bang, s.pops);

@@ -1,6 +1,8 @@
 // The engine as its parts from the garage make it: RenewedEngine's car, with the changes of parts.json put on its sheet.
 #pragma once
 #include <filesystem>
+#include <map>
+#include <string>
 
 #include "audio.h"
 #include "catalog.h"
@@ -11,11 +13,13 @@ namespace parts {
 struct Fit {
   int exhaust = 0, headers = 0, intake = 0, turbo = 0, engine = 0, chip = 0;
   int tail = 0;  // the exhaust fitted at the back (the part slot exh_pipe), 0 = stock
+  bool pops = true;  // the pops of the chip: the ini's Pops
   auto operator<=>(const Fit&) const = default;
 };
 
-/** once, before the sound starts: reads parts.json and keeps room for the engines to come (the list never moves afterwards) */
-void Load(re::Catalog& cat, const std::filesystem::path& file, re::CatalogLog log);
+/** once, before the sound starts: reads parts.json, tuning.json and leveler.json, and keeps room for the engines to come (the list never moves
+ *  afterwards). chosen: the cars whose engine is set in the ini */
+void Load(re::Catalog& cat, const std::filesystem::path& file, re::CatalogLog log, const std::map<std::string, std::string>& chosen = {});
 /** the profile of this car with these parts, made if it is new; the car's stock one when there is no more room */
 int Profile(re::Catalog& cat, const re::CatalogVehicle& veh, const Fit& fit);
 

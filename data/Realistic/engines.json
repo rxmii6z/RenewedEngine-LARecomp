@@ -294,7 +294,7 @@
     "turboParallel": true,
     "turboSpool": [3000, 1500],
     "turboBoost": 1.0,
-    "turboSpec": {"inducer": 40, "blades": [6, 6], "valve": "none", "piping": 16},
+    "turboSpec": {"inducer": 40, "blades": [6, 6], "valve": "recirc", "piping": 16},
     "acoustics": {
       "bore": 86,
       "stroke": 73.7,
@@ -604,7 +604,7 @@
 
   "real-v8-7.0-hemi": {
     "name": "7.0 hemi V8 with two four-barrel carburettors, American muscle car",
-    "_sources": "Published: bore 108, stroke 95.25, compression 10.25, firing 1-8-4-3-6-5-7-2, cams 284 (a rough guide: one listing), 425 hp at 5000, 490 lb-ft at 4000. Estimated: manifold and intake sizes, cam figures where none is given, the shape of the torque curve.",
+    "_sources": "Published: bore 108, stroke 95.25, compression 10.25, firing 1-8-4-3-6-5-7-2, cams 284 (a rough guide: one listing), 425 hp at 5000, 490 lb-ft at 4000. Estimated: the cast manifolds (short, each runner of its own length), the intake sizes, cam figures where none is given, the shape of the torque curve.",
     "cylinders": 8,
     "exhaustBanks": [0, 1, 1, 0, 1, 0, 0, 1],
     "idleRpm": 800,
@@ -624,7 +624,7 @@
       "exCam": 284,
       "inCam": 284,
       "lobeSeparation": 108,
-      "manifold": {"layout": "3-1x2", "primary": [0.55, 50], "primaryLens": [0.46, 0.52, 0.6, 0.66, 0.5, 0.64, 0.56, 0.48], "dump": [0.4, 74]},
+      "manifold": {"layout": "3-1x2", "primary": [0.4, 50], "primaryLens": [0.31, 0.37, 0.47, 0.55, 0.34, 0.57, 0.44, 0.29], "dump": [0.45, 70]},
       "intake": {"throttle": "single", "tb": 96, "runner": [0.24, 54], "plenum": [0.18, 110], "airbox": [0.12, 330], "snorkel": [0.06, 80]}
     },
     "soundTone": {"gain": 0.8, "bright": 1.0, "intake": 8, "lope": 0.65, "idleMap": 0.55},
