@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 **A new simulation for every petrol engine**, worked out from the real sizes of each car: 65 of the 66 vehicles, with the rotaries and the motorcycles. The city bus keeps
 its sound.
@@ -15,6 +15,7 @@ its sound.
 - **Tuned cars keep their character.** The parts of the garage open up the exhaust of the car, they no longer put a bare pipe in its place: louder and
   sharper, without the "tube" sound at idle. A turbo no longer smothers them: each cylinder is still heard behind it. With several parts, the exhaust leads and the others step back.
 - **A tuned car is really louder.** The leveler used to hide more than half of what the parts bring, above all on the V8, V10 and V12.
+- **Much less of a thump when you floor it from a standstill.** The leveler turns the idle up, and the first bang used to come out at that volume.
 - **Pops and bangs you can hear**, with the ECU of the garage at its highest level: when you lift, change gear or hit the limiter. They crack as in 0.2.0, down to
   the lowest revs.
 - **Two new switches** in the ini, that you can change while you play: `Pops` turns the pops off, and `Leveler` the leveler.

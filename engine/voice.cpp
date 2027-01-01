@@ -81,6 +81,7 @@ void Voice::render(const grw::SynthOut& o, int n, const grw::EngineParams& p) {
     throttle_ = throttle;
   }
   const double dr = (rpm - rpm_) / n, dt = (throttle - throttle_) / n;
+  if (throttle > throttle_ + 0.01) level_.FootDown();
   if (!ready_) {
     waited_ += n;
     ready_ = std::fabs(engine_.rpm() - rpm) < 0.03 * rpm || waited_ > 0.5 * fs_;

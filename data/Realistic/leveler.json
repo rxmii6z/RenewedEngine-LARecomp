@@ -13,6 +13,7 @@
     "bass_Hz, bass_dB": "to taste: the lows under bass_Hz. 0 = neutral",
     "clear_dB": "to taste: the clarity, around 3000 Hz. 0 = neutral",
     "peak": "the highest peak let out. Too low, a loud exhaust is turned down and tuning is not heard any more",
+    "jump": "when the foot goes down, how much of the first bang is heard coming: the volume goes down with it. 0 = not at all, a thump from idle",
     "ear_Hz": "under it, the ear is taken to hear less. 40 = right, 300 pushes the deep idles too far"
   },
   "squeeze": 0.62,
@@ -31,5 +32,6 @@
   "bass_dB": 0,
   "clear_dB": 0,
   "peak": 4,
+  "jump": 0.75,
   "ear_Hz": 40
 }
